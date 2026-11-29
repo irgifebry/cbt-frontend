@@ -16,3 +16,41 @@ export function tampilkanTombolKumpulkan(indeksSoal, jumlahSoal) {
   }
   return indeksSoal === jumlahSoal - 1;
 }
+
+/**
+ * Status tampilan satu nomor soal pada sidebar. Nomor yang sedang dibuka
+ * selalu menang atas status jawabannya.
+ *
+ * @param {number} indeks
+ * @param {number} indeksAktif
+ * @param {unknown} jawaban
+ * @returns {'aktif'|'terisi'|'belum'}
+ */
+export function statusNavigasiSoal(indeks, indeksAktif, jawaban) {
+  if (!Number.isInteger(indeks) || !Number.isInteger(indeksAktif)) {
+    return 'belum';
+  }
+  if (indeks === indeksAktif) return 'aktif';
+  return jawaban != null ? 'terisi' : 'belum';
+}
+
+const LABEL_STATUS = {
+  aktif: 'Sedang dikerjakan',
+  terisi: 'Sudah dijawab',
+  belum: 'Belum dijawab',
+};
+
+/** Label tekstual agar status tidak hanya dibedakan oleh warna. */
+export function labelStatusNavigasi(status) {
+  return LABEL_STATUS[status] ?? LABEL_STATUS.belum;
+}
+
+const KELAS_STATUS = {
+  aktif: 'border border-[#167A61] bg-[#167A61] text-white',
+  terisi: 'border border-[#167A61]/30 bg-[#167A61]/10 text-[#167A61]',
+  belum: 'border border-gray-200 bg-white text-gray-500',
+};
+
+export function kelasStatusNavigasi(status) {
+  return KELAS_STATUS[status] ?? KELAS_STATUS.belum;
+}

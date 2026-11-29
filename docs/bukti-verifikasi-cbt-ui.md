@@ -525,11 +525,22 @@ Temuan jawaban unggah sudah diperbaiki dengan `src/lib/jawabanUpload.js`: `File`
 
 ## Perubahan tombol pengumpulan — 28 November 2026
 
-Aturan tampilan dipindah ke fungsi murni `tampilkanTombolKumpulkan(indeksSoal, jumlahSoal)` di `src/lib/navigasiSoal.js`: tombol **Kumpulkan** hanya dirender pada soal terakhir. Uji murni: `node --test src/lib/*.test.js src/services/cbt/*.test.js` → **46/46 lulus** saat ini. Browser: soal 1 tidak memiliki tombol Kumpulkan (`Selanjutnya` tersedia); soal 3 memiliki tombol Kumpulkan dan submit menghasilkan "Jawaban berhasil dikumpulkan." Bukti: `screenshots/28-11-2026-kumpulkan-soal1.png` dan `screenshots/28-11-2026-kumpulkan-soal-akhir.png`. Tidak ada perubahan status attempt, timer, atau aturan Q01–Q12.
+Aturan tampilan dipindah ke fungsi murni `tampilkanTombolKumpulkan(indeksSoal, jumlahSoal)` di `src/lib/navigasiSoal.js`: tombol **Kumpulkan** hanya dirender pada soal terakhir. Uji murni: `node --test src/lib/*.test.js src/services/cbt/*.test.js` → **50/50 lulus** saat ini. Browser: soal 1 tidak memiliki tombol Kumpulkan (`Selanjutnya` tersedia); soal 3 memiliki tombol Kumpulkan dan submit menghasilkan "Jawaban berhasil dikumpulkan." Bukti: `screenshots/28-11-2026-kumpulkan-soal1.png` dan `screenshots/28-11-2026-kumpulkan-soal-akhir.png`. Tidak ada perubahan status attempt, timer, atau aturan Q01–Q12.
 
 
 ---
 
 ## Hitung mundur tampilan — 29 November 2026
 
-Sisa waktu semula statis dari adapter. Sekarang `src/lib/waktuUjian.js` menyediakan `kurangiDetik()` murni, dan `PengerjaanUjianPage` menjalankan interval 1 detik hanya saat attempt aktif dan belum selesai. Uji murni: **46/46 lulus**. Browser: sebelum Mulai `01:00:00`, sesaat setelah Mulai `01:00:00`, setelah 2,5 detik `00:59:58` (`screenshots/28-11-2026-timer-berjalan.png`). Ini hanya tampilan: tidak ada expiry, auto-submit, peringatan, atau perubahan status saat angka mencapai nol — semuanya masih menunggu Q10. Nilai kembali ke awal setelah reload karena adapter contoh menyimpan `sisaDetik` statis.
+Sisa waktu semula statis dari adapter. Sekarang `src/lib/waktuUjian.js` menyediakan `kurangiDetik()` murni, dan `PengerjaanUjianPage` menjalankan interval 1 detik hanya saat attempt aktif dan belum selesai. Uji murni: **50/50 lulus** saat ini. Browser: sebelum Mulai `01:00:00`, sesaat setelah Mulai `01:00:00`, setelah 2,5 detik `00:59:58` (`screenshots/28-11-2026-timer-berjalan.png`). Ini hanya tampilan: tidak ada expiry, auto-submit, peringatan, atau perubahan status saat angka mencapai nol — semuanya masih menunggu Q10. Nilai kembali ke awal setelah reload karena adapter contoh menyimpan `sisaDetik` statis.
+
+
+---
+
+## Sidebar navigasi soal — 29 November 2026
+
+Navigasi yang semula deretan tombol di atas soal kini menjadi card `<aside>` dengan `<nav aria-label="Navigasi soal">`, progres `n/total dijawab`, dan legenda tekstual. Status dihitung oleh `statusNavigasiSoal()` di `src/lib/navigasiSoal.js`: `aktif` (hijau padat), `terisi` (hijau 10% + teks hijau), `belum` (putih + border abu). Warna tidak jadi satu-satunya penanda: setiap tombol punya `aria-label` berisi label status.
+
+Kontras terukur: putih/#167A61 = 5.26:1; #167A61 pada tint 10% (#e8f2ef) = 4.61:1; gray-500/putih = 4.83:1.
+
+Uji murni: **50/50 lulus**. Browser: setelah menjawab soal 1, status `["Sedang dikerjakan","Belum dijawab","Belum dijawab"]`; setelah pindah ke soal 2, `["Sudah dijawab","Sedang dikerjakan","Belum dijawab"]`. Layout: `scrollWidth === innerWidth` pada 375 px dan 320 px; navigasi tetap `row` dan wrap di mobile, menjadi kolom di desktop. Bukti: `screenshots/28-11-2026-sidebar-navigasi.png` dan `screenshots/28-11-2026-sidebar-mobile.png`. Belum diverifikasi: mirror RTL dan zoom 200%.

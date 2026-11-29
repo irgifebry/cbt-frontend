@@ -7,7 +7,12 @@ import {
   Loader2,
   Send,
 } from 'lucide-react';
-import { tampilkanTombolKumpulkan } from '../../lib/navigasiSoal.js';
+import {
+  kelasStatusNavigasi,
+  labelStatusNavigasi,
+  statusNavigasiSoal,
+  tampilkanTombolKumpulkan,
+} from '../../lib/navigasiSoal.js';
 import { kurangiDetik } from '../../lib/waktuUjian.js';
 import SoalInput from '../../components/peserta/SoalInput.jsx';
 import { useAutoSave } from '../../hooks/useAutoSave.js';
@@ -125,10 +130,11 @@ export default function PengerjaanUjianPage() {
 
   const daftarSoal = attempt?.soal ?? [];
   const soalSekarang = daftarSoal[indeksSoal];
+  const jumlahTerisi = daftarSoal.filter((soal) => jawaban[soal.id] != null).length;
 
   return (
     <div className="min-h-screen bg-[#F4F7F6] px-5 py-10">
-      <div className="max-w-3xl mx-auto flex flex-col gap-5">
+      <div className={`mx-auto flex flex-col gap-5 ${aktif && !selesai ? "max-w-5xl" : "max-w-3xl"}`}>
         <Link
           to="/cbt"
           className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#167A61] hover:underline w-fit"
@@ -192,27 +198,48 @@ export default function PengerjaanUjianPage() {
               </div>
             ) : (
               <>
-                <nav className="flex flex-wrap gap-2" aria-label="Navigasi soal">
-                  {daftarSoal.map((soal, indeks) => (
-                    <button
-                      key={soal.id}
-                      type="button"
-                      onClick={() => setIndeksSoal(indeks)}
-                      aria-current={indeks === indeksSoal ? 'step' : undefined}
-                      className={`w-9 h-9 rounded-lg text-[12px] font-bold transition-colors ${
-                        indeks === indeksSoal
-                          ? 'bg-[#167A61] text-white'
-                          : jawaban[soal.id] != null
-                            ? 'bg-[#167A61]/10 text-[#167A61]'
-                            : 'bg-white text-gray-500 border border-gray-200'
-                      }`}
+                <div className="grid gap-5 lg:grid-cols-[232px_minmax(0,1fr)] lg:items-start">
+                  <aside className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 lg:sticky lg:top-6">
+                    <div className="flex items-center justify-between gap-2">
+                      <h2 className="text-[13px] font-bold text-[#1E293B]">Navigasi soal</h2>
+                      <span className="text-[11px] font-semibold text-gray-400">
+                        {jumlahTerisi}/{daftarSoal.length} dijawab
+                      </span>
+                    </div>
+                    <nav
+                      aria-label="Navigasi soal"
+                      className="mt-4 flex flex-wrap gap-2 lg:flex-col"
                     >
-                      {soal.nomor}
-                    </button>
-                  ))}
-                </nav>
-
-                {soalSekarang ? (
+                      {daftarSoal.map((soal, indeks) => {
+                        const status = statusNavigasiSoal(indeks, indeksSoal, jawaban[soal.id]);
+                        return (
+                          <button
+                            key={soal.id}
+                            type="button"
+                            onClick={() => setIndeksSoal(indeks)}
+                            aria-current={indeks === indeksSoal ? 'step' : undefined}
+                            aria-label={`Soal ${soal.nomor}: ${labelStatusNavigasi(status)}`}
+                            className={`w-10 h-10 rounded-lg text-[12px] font-bold transition-colors ${kelasStatusNavigasi(status)}`}
+                          >
+                            {soal.nomor}
+                          </button>
+                        );
+                      })}
+                    </nav>
+                    <ul className="mt-4 hidden flex-col gap-2 border-t border-gray-100 pt-4 text-[11px] text-gray-500 lg:flex">
+                      {['aktif', 'terisi', 'belum'].map((status) => (
+                        <li key={status} className="flex items-center gap-2">
+                          <span
+                            aria-hidden="true"
+                            className={`h-3 w-3 rounded ${kelasStatusNavigasi(status)}`}
+                          />
+                          {labelStatusNavigasi(status)}
+                        </li>
+                      ))}
+                    </ul>
+                  </aside>
+                  <div className="flex min-w-0 flex-col gap-5">
+                    {soalSekarang ? (
                   <SoalInput
                     soal={soalSekarang}
                     jawaban={jawaban[soalSekarang.id]}
@@ -284,11 +311,13 @@ export default function PengerjaanUjianPage() {
                   </div>
                 </div>
 
-                {pesanGagalKumpulkan && (
-                  <p role="alert" className="text-[13px] text-red-600 text-right">
-                    {pesanGagalKumpulkan}
-                  </p>
-                )}
+                    {pesanGagalKumpulkan && (
+                      <p role="alert" className="text-[13px] text-red-600 text-right">
+                        {pesanGagalKumpulkan}
+                      </p>
+                    )}
+                  </div>
+                </div>
               </>
             )}
           </>

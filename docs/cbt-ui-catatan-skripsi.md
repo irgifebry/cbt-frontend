@@ -188,7 +188,7 @@ Tiga temuan di atas diperbaiki tanpa menunggu keputusan pembimbing karena semuan
 
 Error `Gagal mengambil data profil` **tidak** diubah: berasal dari layout LMS lama dan hanya muncul karena backend LMS tidak dijalankan saat pengujian. Memperbaikinya berarti mengubah `lms-backend`/kode LMS, yang berada di luar batas skripsi CBT mandiri.
 
-Verifikasi setelah perbaikan: 25/25 uji murni lulus, `npm run build` lulus, dan uji browser membuktikan jawaban tetap terbaca setelah reload, ketiga label proctor tampil, serta attempt berubah menjadi "Selesai" setelah dikumpulkan. Verifikasi lanjutan 28 November menambah 12 uji edge case menjadi **37/37 lulus**, menambahkan label aksesibilitas non-visual pada input jawaban, dan mengambil screenshot terbaru; rincian ada di [bukti verifikasi](bukti-verifikasi-cbt-ui.md). Uji E2E browser lanjutan pada hari yang sama: 13 dari 14 skenario lulus dengan satu temuan penyimpanan jawaban unggah; temuan tersebut diperbaiki lewat `src/lib/jawabanUpload.js` dan diuji ulang di browser, sehingga seluruh 15 skenario lulus. Uji lanjutan memastikan tombol **Kumpulkan** hanya muncul di soal terakhir (skenario ke-16). Skenario ke-17 membuktikan hitung mundur tampilan berjalan setelah ujian dimulai; tidak ada auto-submit atau expiry (Q10). Rincian ada di [laporan E2E](e2e-browser-28-11-2026.md).
+Verifikasi setelah perbaikan: 25/25 uji murni lulus, `npm run build` lulus, dan uji browser membuktikan jawaban tetap terbaca setelah reload, ketiga label proctor tampil, serta attempt berubah menjadi "Selesai" setelah dikumpulkan. Verifikasi lanjutan 28 November menambah 12 uji edge case menjadi **37/37 lulus**, menambahkan label aksesibilitas non-visual pada input jawaban, dan mengambil screenshot terbaru; rincian ada di [bukti verifikasi](bukti-verifikasi-cbt-ui.md). Uji E2E browser lanjutan pada hari yang sama: 13 dari 14 skenario lulus dengan satu temuan penyimpanan jawaban unggah; temuan tersebut diperbaiki lewat `src/lib/jawabanUpload.js` dan diuji ulang di browser, sehingga seluruh 15 skenario lulus. Uji lanjutan memastikan tombol **Kumpulkan** hanya muncul di soal terakhir (skenario ke-16). Skenario ke-17 membuktikan hitung mundur tampilan berjalan setelah ujian dimulai; tidak ada auto-submit atau expiry (Q10). Skenario ke-18 membuktikan navigasi soal menjadi card sidebar dengan tiga status berlabel. Rincian ada di [laporan E2E](e2e-browser-28-11-2026.md).
 
 ### Catatan pengambilan bukti
 
@@ -233,7 +233,7 @@ npm run dev -- --host 127.0.0.1
 - [Rencana implementasi peserta](superpowers/plans/2026-11-25-cbt-web-ui-peserta.md) dan [rencana implementasi instruktur](superpowers/plans/2026-11-25-cbt-web-ui-instruktur.md).
 - [README frontend](../README.md) — petunjuk pengembangan umum.
 - [Bukti verifikasi](bukti-verifikasi-cbt-ui.md) — laporan lengkap uji, build, dan skenario browser.
-- [Uji E2E browser 28–29 November](e2e-browser-28-11-2026.md) — 17 skenario peserta dan instruktur.
+- [Uji E2E browser 28–29 November](e2e-browser-28-11-2026.md) — 18 skenario peserta dan instruktur.
 - [Peta integrasi LMS–CBT](peta-integrasi-lms-cbt.md) — acuan teknis bila integrasi diizinkan; bukan keputusan pembimbing.
 
 ## 8. Lampiran tampilan
@@ -256,3 +256,5 @@ Tampilan berikut diambil dari uji menyeluruh dengan `agent-browser` (browser ter
 | Tombol Kumpulkan tidak tampil di soal 1 | ![Soal pertama](screenshots/28-11-2026-kumpulkan-soal1.png) |
 | Tombol Kumpulkan tampil di soal terakhir | ![Soal akhir](screenshots/28-11-2026-kumpulkan-soal-akhir.png) |
 | Sisa waktu berjalan saat ujian aktif | ![Timer](screenshots/28-11-2026-timer-berjalan.png) |
+| Sidebar navigasi soal (desktop) | ![Sidebar](screenshots/28-11-2026-sidebar-navigasi.png) |
+| Sidebar navigasi soal (mobile 375 px) | ![Sidebar mobile](screenshots/28-11-2026-sidebar-mobile.png) |
