@@ -539,8 +539,8 @@ Sisa waktu semula statis dari adapter. Sekarang `src/lib/waktuUjian.js` menyedia
 
 ## Sidebar navigasi soal — 29 November 2026
 
-Navigasi yang semula deretan tombol di atas soal kini menjadi card `<aside>` dengan `<nav aria-label="Navigasi soal">`, progres `n/total dijawab`, dan legenda tekstual. Status dihitung oleh `statusNavigasiSoal()` di `src/lib/navigasiSoal.js`: `aktif` (hijau padat), `terisi` (hijau 10% + teks hijau), `belum` (putih + border abu). Warna tidak jadi satu-satunya penanda: setiap tombol punya `aria-label` berisi label status.
+Navigasi yang semula deretan tombol di atas soal kini menjadi card `<aside>` dengan `<nav aria-label="Navigasi soal">`, progres `n/total dijawab`, dan legenda tekstual. Status dihitung oleh `statusNavigasiSoal()` di `src/lib/navigasiSoal.js`: `aktif` (hijau padat), `terisi` (hijau 10% + teks hijau), `belum` (kuning: `bg-amber-50`, `border-amber-300`, teks `amber-800`). Warna tidak jadi satu-satunya penanda: setiap tombol punya `aria-label` berisi label status.
 
-Kontras terukur: putih/#167A61 = 5.26:1; #167A61 pada tint 10% (#e8f2ef) = 4.61:1; gray-500/putih = 4.83:1.
+Kontras terukur: putih/#167A61 = 5.26:1; #167A61 pada tint 10% (#e8f2ef) = 4.61:1; amber-800/amber-50 = 6.84:1.
 
-Uji murni: **50/50 lulus**. Browser: setelah menjawab soal 1, status `["Sedang dikerjakan","Belum dijawab","Belum dijawab"]`; setelah pindah ke soal 2, `["Sudah dijawab","Sedang dikerjakan","Belum dijawab"]`. Layout: `scrollWidth === innerWidth` pada 375 px dan 320 px; navigasi tetap `row` dan wrap di mobile, menjadi kolom di desktop. Bukti: `screenshots/28-11-2026-sidebar-navigasi.png` dan `screenshots/28-11-2026-sidebar-mobile.png`. Belum diverifikasi: mirror RTL dan zoom 200%.
+Uji murni: **50/50 lulus**. Browser: setelah menjawab soal 1, status `["Sedang dikerjakan","Belum dijawab","Belum dijawab"]`; setelah pindah ke soal 2, `["Sudah dijawab","Sedang dikerjakan","Belum dijawab"]`. Layout: `scrollWidth === innerWidth` pada 375 px dan 320 px; navigasi tetap `row` dan wrap di mobile, menjadi kolom di desktop. Bukti: `screenshots/28-11-2026-sidebar-navigasi.png`, `screenshots/28-11-2026-sidebar-mobile.png`, dan `screenshots/28-11-2026-sidebar-kuning.png` (tiga status terlihat sekaligus). Belum diverifikasi: mirror RTL dan zoom 200%.

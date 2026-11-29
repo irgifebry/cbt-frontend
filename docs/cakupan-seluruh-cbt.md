@@ -87,7 +87,7 @@ UI website/mobile CBT, sistem autentikasi baru, pengembangan LMS keseluruhan, we
 | Autosave per soal + idempotensi + `flush()` saat submit | Selesai (mock) | Status hanya muncul setelah adapter merespons |
 | Tombol **Kumpulkan** di akhir ujian | Selesai | Hanya dirender pada soal terakhir; navigasi memakai `Selanjutnya` |
 | Hitung mundur sisa waktu | Selesai (tampilan) | Berjalan setelah ujian dimulai; tanpa expiry/auto-submit (Q10) |
-| Navigasi soal sidebar | Selesai | Card dengan status aktif/sudah dijawab/belum dijawab, legenda tekstual, responsif |
+| Navigasi soal sidebar | Selesai | Card dengan status aktif hijau, sudah dijawab hijau muda, belum dijawab kuning; legenda tekstual, responsif |
 | Proctoring browser | Selesai (pencatatan) | `tab_hidden`, `fullscreen_exit`, `window_blur`; label Indonesia; tanpa konsekuensi |
 | Kelola ujian & soal instruktur | Selesai (demo) | Enam route di bawah `/dosen/cbt/...` dengan `ProtectedRoute` dosen |
 | Validasi bobot > 100 dan bobot negatif | Selesai | Sesuai CBT-R05; untuk total < 100 UI sengaja **tidak menormalisasi** sebagai asumsi kerja — Q02 masih terbuka dan belum diputuskan dosen |

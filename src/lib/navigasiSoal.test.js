@@ -44,5 +44,5 @@ test('label status dipakai untuk legenda dan nama tombol', () => {
 test('kelas status memakai tiga treatment yang berbeda', () => {
   assert.match(kelasStatusNavigasi('aktif'), /bg-\[#167A61\] text-white/);
   assert.match(kelasStatusNavigasi('terisi'), /bg-\[#167A61\]\/10 text-\[#167A61\]/);
-  assert.match(kelasStatusNavigasi('belum'), /bg-white text-gray-500/);
+  assert.match(kelasStatusNavigasi('belum'), /border-amber-300 bg-amber-50 text-amber-800/);
 });

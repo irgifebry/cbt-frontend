@@ -48,7 +48,7 @@ export function labelStatusNavigasi(status) {
 const KELAS_STATUS = {
   aktif: 'border border-[#167A61] bg-[#167A61] text-white',
   terisi: 'border border-[#167A61]/30 bg-[#167A61]/10 text-[#167A61]',
-  belum: 'border border-gray-200 bg-white text-gray-500',
+  belum: 'border border-amber-300 bg-amber-50 text-amber-800',
 };
 
 export function kelasStatusNavigasi(status) {

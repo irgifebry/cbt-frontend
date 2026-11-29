@@ -258,3 +258,4 @@ Tampilan berikut diambil dari uji menyeluruh dengan `agent-browser` (browser ter
 | Sisa waktu berjalan saat ujian aktif | ![Timer](screenshots/28-11-2026-timer-berjalan.png) |
 | Sidebar navigasi soal (desktop) | ![Sidebar](screenshots/28-11-2026-sidebar-navigasi.png) |
 | Sidebar navigasi soal (mobile 375 px) | ![Sidebar mobile](screenshots/28-11-2026-sidebar-mobile.png) |
+| Tiga status sidebar, belum berwarna kuning | ![Sidebar kuning](screenshots/28-11-2026-sidebar-kuning.png) |
