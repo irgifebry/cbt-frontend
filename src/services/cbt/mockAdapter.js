@@ -1,3 +1,5 @@
+import { migrasiStateCbt } from '../../lib/migrasiStateCbt.js';
+
 // Data contoh untuk alur peserta CBT. Field `kunci` sengaja disimpan di sumber
 // agar pengujian bisa memastikan kunci tidak pernah dikirim ke peserta.
 const SOAL = [
@@ -186,7 +188,7 @@ const muatState = () => {
       Array.isArray(data.proctorEvents) &&
       Array.isArray(data.asesmen) &&
       Number.isInteger(data.nomorAsesmenBerikutnya);
-    return sah ? data : stateAwal();
+    return sah ? migrasiStateCbt(data, SOAL) : stateAwal();
   } catch {
     return stateAwal();
   }

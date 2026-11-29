@@ -97,7 +97,7 @@ UI website/mobile CBT, sistem autentikasi baru, pengembangan LMS keseluruhan, we
 | Halaman hasil / publikasi hasil | **Sengaja tidak diaktifkan** | Menunggu Q04 |
 | Client HTTP ke `cbt-api` | Disiapkan | `src/config/cbtApi.js`; belum dipakai karena endpoint belum ada |
 | Autentikasi/enrollment LMS | **Belum** | Menunggu Q12 |
-| Verifikasi | Selesai | 51/51 test murni, build, lint ter-scoped, E2E Orca CLI + agent-browser; 19 skenario browser 28–29 Nov (semua lulus) |
+| Verifikasi | Selesai | 54/54 test murni, build, lint ter-scoped, E2E Orca CLI + agent-browser; 20 skenario browser 28–29 Nov (semua lulus) |
 
 ### 3.3 Integrasi dengan LMS yang sudah ada
 
@@ -227,6 +227,6 @@ PRD menargetkan: endpoint berfungsi, database dan relasi konsisten, proses bisni
 - [Rencana peserta](superpowers/plans/2026-11-25-cbt-web-ui-peserta.md) dan [rencana instruktur](superpowers/plans/2026-11-25-cbt-web-ui-instruktur.md).
 - [Catatan skripsi](cbt-ui-catatan-skripsi.md) — ringkasan, batas, bukti verifikasi, dan [lampiran tampilan](screenshots/).
 - [Bukti verifikasi](bukti-verifikasi-cbt-ui.md) — laporan uji/build/skenario browser.
-- [Uji E2E browser](e2e-browser-28-11-2026.md) — 19 skenario peserta/instruktur, semua lulus.
+- [Uji E2E browser](e2e-browser-28-11-2026.md) — 20 skenario peserta/instruktur, semua lulus.
 - [Peta integrasi LMS–CBT](peta-integrasi-lms-cbt.md) — alur user dan kontrak produksi yang jadi acuan bila Q12 dijawab.
 - [README frontend](../README.md) — cara menjalankan.

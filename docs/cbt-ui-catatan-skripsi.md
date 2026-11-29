@@ -233,7 +233,7 @@ npm run dev -- --host 127.0.0.1
 - [Rencana implementasi peserta](superpowers/plans/2026-11-25-cbt-web-ui-peserta.md) dan [rencana implementasi instruktur](superpowers/plans/2026-11-25-cbt-web-ui-instruktur.md).
 - [README frontend](../README.md) — petunjuk pengembangan umum.
 - [Bukti verifikasi](bukti-verifikasi-cbt-ui.md) — laporan lengkap uji, build, dan skenario browser.
-- [Uji E2E browser 28–29 November](e2e-browser-28-11-2026.md) — 19 skenario peserta dan instruktur.
+- [Uji E2E browser 28–29 November](e2e-browser-28-11-2026.md) — 20 skenario peserta dan instruktur.
 - [Peta integrasi LMS–CBT](peta-integrasi-lms-cbt.md) — acuan teknis bila integrasi diizinkan; bukan keputusan pembimbing.
 
 ## 8. Lampiran tampilan
