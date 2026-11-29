@@ -208,7 +208,7 @@ export default function PengerjaanUjianPage() {
                     </div>
                     <nav
                       aria-label="Navigasi soal"
-                      className="mt-4 flex flex-wrap gap-2 lg:flex-col"
+                      className="mt-4 grid grid-cols-4 gap-2"
                     >
                       {daftarSoal.map((soal, indeks) => {
                         const status = statusNavigasiSoal(indeks, indeksSoal, jawaban[soal.id]);

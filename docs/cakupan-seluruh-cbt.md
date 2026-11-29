@@ -87,7 +87,7 @@ UI website/mobile CBT, sistem autentikasi baru, pengembangan LMS keseluruhan, we
 | Autosave per soal + idempotensi + `flush()` saat submit | Selesai (mock) | Status hanya muncul setelah adapter merespons |
 | Tombol **Kumpulkan** di akhir ujian | Selesai | Hanya dirender pada soal terakhir; navigasi memakai `Selanjutnya` |
 | Hitung mundur sisa waktu | Selesai (tampilan) | Berjalan setelah ujian dimulai; tanpa expiry/auto-submit (Q10) |
-| Navigasi soal sidebar | Selesai | Card dengan status aktif hijau, sudah dijawab hijau muda, belum dijawab kuning; legenda tekstual, responsif |
+| Navigasi soal sidebar | Selesai | Card dengan status aktif hijau, sudah dijawab hijau muda, belum dijawab kuning; grid 4 kolom agar tidak panjang, legenda tekstual, responsif |
 | Proctoring browser | Selesai (pencatatan) | `tab_hidden`, `fullscreen_exit`, `window_blur`; label Indonesia; tanpa konsekuensi |
 | Kelola ujian & soal instruktur | Selesai (demo) | Enam route di bawah `/dosen/cbt/...` dengan `ProtectedRoute` dosen |
 | Validasi bobot > 100 dan bobot negatif | Selesai | Sesuai CBT-R05; untuk total < 100 UI sengaja **tidak menormalisasi** sebagai asumsi kerja — Q02 masih terbuka dan belum diputuskan dosen |
@@ -97,7 +97,7 @@ UI website/mobile CBT, sistem autentikasi baru, pengembangan LMS keseluruhan, we
 | Halaman hasil / publikasi hasil | **Sengaja tidak diaktifkan** | Menunggu Q04 |
 | Client HTTP ke `cbt-api` | Disiapkan | `src/config/cbtApi.js`; belum dipakai karena endpoint belum ada |
 | Autentikasi/enrollment LMS | **Belum** | Menunggu Q12 |
-| Verifikasi | Selesai | 54/54 test murni, build, lint ter-scoped, E2E Orca CLI + agent-browser; 20 skenario browser 28–29 Nov (semua lulus) |
+| Verifikasi | Selesai | 54/54 test murni, build, lint ter-scoped, E2E Orca CLI + agent-browser; 21 skenario browser 28–29 Nov (semua lulus) |
 
 ### 3.3 Integrasi dengan LMS yang sudah ada
 
@@ -227,6 +227,6 @@ PRD menargetkan: endpoint berfungsi, database dan relasi konsisten, proses bisni
 - [Rencana peserta](superpowers/plans/2026-11-25-cbt-web-ui-peserta.md) dan [rencana instruktur](superpowers/plans/2026-11-25-cbt-web-ui-instruktur.md).
 - [Catatan skripsi](cbt-ui-catatan-skripsi.md) — ringkasan, batas, bukti verifikasi, dan [lampiran tampilan](screenshots/).
 - [Bukti verifikasi](bukti-verifikasi-cbt-ui.md) — laporan uji/build/skenario browser.
-- [Uji E2E browser](e2e-browser-28-11-2026.md) — 20 skenario peserta/instruktur, semua lulus.
+- [Uji E2E browser](e2e-browser-28-11-2026.md) — 21 skenario peserta/instruktur, semua lulus.
 - [Peta integrasi LMS–CBT](peta-integrasi-lms-cbt.md) — alur user dan kontrak produksi yang jadi acuan bila Q12 dijawab.
 - [README frontend](../README.md) — cara menjalankan.

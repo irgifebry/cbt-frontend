@@ -562,3 +562,10 @@ Uji murni: **51/51 lulus**, termasuk test baru yang memeriksa 10 nomor berurutan
 `sessionStorage` lama (`cbt-mock-state-v1`) yang masih berisi 3 soal dianggap valid sehingga pengguna melihat 3 soal walau data contoh sudah diperluas. `src/lib/migrasiStateCbt.js` kini dipanggil oleh `muatState()`: setiap attempt dibangun ulang dari daftar 10 soal terbaru, sedangkan `jawabanTersimpan` lama dipertahankan berdasarkan `id` soal. Proctor events, asesmen, dan nomor berikutnya tidak diubah.
 
 Uji murni: **54/54 lulus** (3 test migrasi baru: jumlah soal, jawaban lama, non-mutasi data lain). Simulasi browser: state dengan 3 soal dan jawaban `A` disimpan ke `sessionStorage`, halaman di-reload → header "10 soal", navigasi 10 tombol, jawaban `A` tetap tercentang. Tidak ada screenshot baru karena tampilan identik dengan bukti 10 soal sebelumnya.
+
+
+---
+
+## Navigasi grid ringkas — 29 November 2026
+
+Menindaklanjuti feedback bahwa 10 tombol dalam satu kolom terlalu panjang, `<nav aria-label="Navigasi soal">` kini memakai `grid grid-cols-4 gap-2`. Di viewport 1440×900 tinggi nav terukur **136 px** (3 baris) dan tinggi sidebar **312 px**; sebelumnya nav berupa kolom 10 baris. Di 320 px lebar dokumen sama dengan viewport (tidak ada overflow horizontal) dan grid tetap 4 kolom. Status dan legenda tidak berubah. Bukti: `screenshots/28-11-2026-navigasi-grid.png`, `screenshots/28-11-2026-navigasi-grid-mobile.png`; screenshot 10 soal lama sudah ditimpa agar tidak menampilkan tampilan usang.

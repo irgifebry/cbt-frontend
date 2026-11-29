@@ -43,7 +43,7 @@ Jika `npm ci` gagal karena izin cache npm (`EACCES`), pakai ulang `node_modules`
 
 ## Verifikasi terakhir
 
-54/54 test murni lulus, build lulus, uji end-to-end Orca CLI/`agent-browser` berhasil, dan 20 skenario browser 28–29 Nov semua lulus; 10 soal contoh campuran empat tipe; navigasi sidebar berstatus, tombol Kumpulkan hanya di soal terakhir, sisa waktu dihitung mundur sebagai tampilan (lihat `docs/e2e-browser-28-11-2026.md`). Bukti: `docs/bukti-verifikasi-cbt-ui.md` dan `docs/screenshots/`.
+54/54 test murni lulus, build lulus, uji end-to-end Orca CLI/`agent-browser` berhasil, dan 21 skenario browser 28–29 Nov semua lulus; navigasi 10 soal memakai grid 4 kolom; 10 soal contoh campuran empat tipe; navigasi sidebar berstatus, tombol Kumpulkan hanya di soal terakhir, sisa waktu dihitung mundur sebagai tampilan (lihat `docs/e2e-browser-28-11-2026.md`). Bukti: `docs/bukti-verifikasi-cbt-ui.md` dan `docs/screenshots/`.
 
 ## Kewajiban pembaruan menyeluruh
 
