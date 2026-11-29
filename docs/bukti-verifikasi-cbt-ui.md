@@ -525,14 +525,14 @@ Temuan jawaban unggah sudah diperbaiki dengan `src/lib/jawabanUpload.js`: `File`
 
 ## Perubahan tombol pengumpulan — 28 November 2026
 
-Aturan tampilan dipindah ke fungsi murni `tampilkanTombolKumpulkan(indeksSoal, jumlahSoal)` di `src/lib/navigasiSoal.js`: tombol **Kumpulkan** hanya dirender pada soal terakhir. Uji murni: `node --test src/lib/*.test.js src/services/cbt/*.test.js` → **50/50 lulus** saat ini. Browser: soal 1 tidak memiliki tombol Kumpulkan (`Selanjutnya` tersedia); soal 3 memiliki tombol Kumpulkan dan submit menghasilkan "Jawaban berhasil dikumpulkan." Bukti: `screenshots/28-11-2026-kumpulkan-soal1.png` dan `screenshots/28-11-2026-kumpulkan-soal-akhir.png`. Tidak ada perubahan status attempt, timer, atau aturan Q01–Q12.
+Aturan tampilan dipindah ke fungsi murni `tampilkanTombolKumpulkan(indeksSoal, jumlahSoal)` di `src/lib/navigasiSoal.js`: tombol **Kumpulkan** hanya dirender pada soal terakhir. Uji murni: `node --test src/lib/*.test.js src/services/cbt/*.test.js` → **51/51 lulus** saat ini. Browser: soal 1 tidak memiliki tombol Kumpulkan (`Selanjutnya` tersedia); soal 10 memiliki tombol Kumpulkan dan submit menghasilkan "Jawaban berhasil dikumpulkan." Bukti: `screenshots/28-11-2026-kumpulkan-soal1.png` dan `screenshots/28-11-2026-kumpulkan-soal-akhir.png`. Tidak ada perubahan status attempt, timer, atau aturan Q01–Q12.
 
 
 ---
 
 ## Hitung mundur tampilan — 29 November 2026
 
-Sisa waktu semula statis dari adapter. Sekarang `src/lib/waktuUjian.js` menyediakan `kurangiDetik()` murni, dan `PengerjaanUjianPage` menjalankan interval 1 detik hanya saat attempt aktif dan belum selesai. Uji murni: **50/50 lulus** saat ini. Browser: sebelum Mulai `01:00:00`, sesaat setelah Mulai `01:00:00`, setelah 2,5 detik `00:59:58` (`screenshots/28-11-2026-timer-berjalan.png`). Ini hanya tampilan: tidak ada expiry, auto-submit, peringatan, atau perubahan status saat angka mencapai nol — semuanya masih menunggu Q10. Nilai kembali ke awal setelah reload karena adapter contoh menyimpan `sisaDetik` statis.
+Sisa waktu semula statis dari adapter. Sekarang `src/lib/waktuUjian.js` menyediakan `kurangiDetik()` murni, dan `PengerjaanUjianPage` menjalankan interval 1 detik hanya saat attempt aktif dan belum selesai. Uji murni: **51/51 lulus** saat ini. Browser: sebelum Mulai `01:00:00`, sesaat setelah Mulai `01:00:00`, setelah 2,5 detik `00:59:58` (`screenshots/28-11-2026-timer-berjalan.png`). Ini hanya tampilan: tidak ada expiry, auto-submit, peringatan, atau perubahan status saat angka mencapai nol — semuanya masih menunggu Q10. Nilai kembali ke awal setelah reload karena adapter contoh menyimpan `sisaDetik` statis.
 
 
 ---
@@ -543,4 +543,13 @@ Navigasi yang semula deretan tombol di atas soal kini menjadi card `<aside>` den
 
 Kontras terukur: putih/#167A61 = 5.26:1; #167A61 pada tint 10% (#e8f2ef) = 4.61:1; amber-800/amber-50 = 6.84:1.
 
-Uji murni: **50/50 lulus**. Browser: setelah menjawab soal 1, status `["Sedang dikerjakan","Belum dijawab","Belum dijawab"]`; setelah pindah ke soal 2, `["Sudah dijawab","Sedang dikerjakan","Belum dijawab"]`. Layout: `scrollWidth === innerWidth` pada 375 px dan 320 px; navigasi tetap `row` dan wrap di mobile, menjadi kolom di desktop. Bukti: `screenshots/28-11-2026-sidebar-navigasi.png`, `screenshots/28-11-2026-sidebar-mobile.png`, dan `screenshots/28-11-2026-sidebar-kuning.png` (tiga status terlihat sekaligus). Belum diverifikasi: mirror RTL dan zoom 200%.
+Uji murni: **51/51 lulus**. Browser: setelah menjawab soal 1, status `["Sedang dikerjakan","Belum dijawab","Belum dijawab"]`; setelah pindah ke soal 2, `["Sudah dijawab","Sedang dikerjakan","Belum dijawab"]`. Layout: `scrollWidth === innerWidth` pada 375 px dan 320 px; navigasi tetap `row` dan wrap di mobile, menjadi kolom di desktop. Bukti: `screenshots/28-11-2026-sidebar-navigasi.png`, `screenshots/28-11-2026-sidebar-mobile.png`, dan `screenshots/28-11-2026-sidebar-kuning.png` (tiga status terlihat sekaligus). Belum diverifikasi: mirror RTL dan zoom 200%.
+
+
+---
+
+## Sepuluh soal contoh — 29 November 2026
+
+Data contoh `src/services/cbt/mockAdapter.js` diperluas dari 3 menjadi **10 soal** dengan campuran empat tipe: pilihan tunggal (3), pilihan ganda (2), esai (3), dan unggah (2). ID `soal-1` sampai `soal-3` dipertahankan agar uji lama tetap relevan; kunci jawaban tetap dibuang oleh `soalUntukPeserta()`.
+
+Uji murni: **51/51 lulus**, termasuk test baru yang memeriksa 10 nomor berurutan, empat tipe, dan tidak ada `kunci` pada payload peserta. Browser: header menampilkan "10 soal", sidebar menampilkan nomor 1–10, setelah menjawab soal 1 statusnya "Sudah dijawab", dan pada soal 10 tombol **Kumpulkan** muncul dengan **Selanjutnya** disabled. Bukti: `screenshots/28-11-2026-10-soal-sidebar.png` dan `screenshots/28-11-2026-10-soal-pilihan-ganda.png`.

@@ -40,3 +40,15 @@ test('attempt ditandai selesai setelah dikumpulkan', async () => {
   const daftar = await mockAdapter.listAttempts({ idPeserta: 'peserta-contoh-1' });
   assert.equal(daftar.find((item) => item.id === 'attempt-1').status, 'selesai');
 });
+
+test('data contoh memuat sepuluh soal dengan empat tipe', async () => {
+  const attempt = await mockAdapter.getAttempt({ idAttempt: 'attempt-1' });
+
+  assert.equal(attempt.soal.length, 10);
+  assert.deepEqual(attempt.soal.map((soal) => soal.nomor), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  assert.deepEqual(
+    [...new Set(attempt.soal.map((soal) => soal.tipe))].sort(),
+    ['esai', 'pilihan_ganda', 'pilihan_tunggal', 'unggah'],
+  );
+  for (const soal of attempt.soal) assert.equal('kunci' in soal, false);
+});

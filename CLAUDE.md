@@ -41,7 +41,7 @@ npx eslint src/lib src/services/cbt src/pages/peserta src/pages/dosen/cbt src/co
 
 ## Verifikasi terakhir
 
-50/50 test murni lulus, build lulus, uji end-to-end Orca CLI/`agent-browser` berhasil, dan 18 skenario browser 28–29 Nov semua lulus; navigasi sidebar berstatus, tombol Kumpulkan hanya di soal terakhir, sisa waktu dihitung mundur sebagai tampilan (lihat `docs/e2e-browser-28-11-2026.md`). Bukti: `docs/bukti-verifikasi-cbt-ui.md` dan `docs/screenshots/`.
+51/51 test murni lulus, build lulus, uji end-to-end Orca CLI/`agent-browser` berhasil, dan 19 skenario browser 28–29 Nov semua lulus; 10 soal contoh campuran empat tipe; navigasi sidebar berstatus, tombol Kumpulkan hanya di soal terakhir, sisa waktu dihitung mundur sebagai tampilan (lihat `docs/e2e-browser-28-11-2026.md`). Bukti: `docs/bukti-verifikasi-cbt-ui.md` dan `docs/screenshots/`.
 
 ## Kewajiban pembaruan menyeluruh
 
