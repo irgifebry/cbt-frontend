@@ -8,6 +8,7 @@ import {
   Send,
 } from 'lucide-react';
 import { tampilkanTombolKumpulkan } from '../../lib/navigasiSoal.js';
+import { kurangiDetik } from '../../lib/waktuUjian.js';
 import SoalInput from '../../components/peserta/SoalInput.jsx';
 import { useAutoSave } from '../../hooks/useAutoSave.js';
 import { useProctorEvents } from '../../hooks/useProctorEvents.js';
@@ -39,11 +40,18 @@ export default function PengerjaanUjianPage() {
   const [sedangMengumpulkan, setSedangMengumpulkan] = useState(false);
   const [selesai, setSelesai] = useState(null);
   const [pesanGagalKumpulkan, setPesanGagalKumpulkan] = useState(null);
+  const [sisaDetik, setSisaDetik] = useState(null);
 
   const { status, waktuTersimpan, simpan, cobaLagi, flush } = useAutoSave({
     idAttempt: id,
   });
   useProctorEvents({ idAttempt: id, aktif: aktif && !selesai });
+
+  useEffect(() => {
+    if (!aktif || selesai || sisaDetik === null) return undefined;
+    const penghitung = setInterval(() => setSisaDetik(kurangiDetik), 1000);
+    return () => clearInterval(penghitung);
+  }, [aktif, selesai, sisaDetik]);
 
   useEffect(() => {
     let masihTerpasang = true;
@@ -54,6 +62,7 @@ export default function PengerjaanUjianPage() {
         if (!masihTerpasang) return;
         setAttempt(data);
         if (!data) return;
+        setSisaDetik(data.sisaDetik ?? null);
 
         const awal = {};
         data.soal.forEach((soal) => {
@@ -153,7 +162,7 @@ export default function PengerjaanUjianPage() {
               <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#167A61]/10 text-[#167A61]">
                 <Clock size={16} />
                 <span className="text-[13px] font-bold">
-                  Sisa waktu: {formatSisaWaktu(attempt.sisaDetik)}
+                  Sisa waktu: {formatSisaWaktu(sisaDetik ?? attempt.sisaDetik ?? 0)}
                 </span>
               </div>
             </header>

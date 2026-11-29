@@ -59,7 +59,7 @@ Jawaban disimpan dengan debounce 800 ms per soal. Tombol **Kumpulkan** mengosong
 
 ### Verifikasi lokal
 
-Laporan uji end-to-end browser: [16 skenario 28 November 2026](docs/e2e-browser-28-11-2026.md). Tombol **Kumpulkan** hanya muncul pada soal terakhir.
+Laporan uji end-to-end browser: [17 skenario 28–29 November 2026](docs/e2e-browser-28-11-2026.md). Tombol **Kumpulkan** hanya muncul pada soal terakhir. Sisa waktu hanya dihitung mundur untuk tampilan; tidak ada auto-submit atau expiry (Q10).
 
 Jalankan dari direktori `lms-frontend/`:
 

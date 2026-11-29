@@ -525,4 +525,11 @@ Temuan jawaban unggah sudah diperbaiki dengan `src/lib/jawabanUpload.js`: `File`
 
 ## Perubahan tombol pengumpulan — 28 November 2026
 
-Aturan tampilan dipindah ke fungsi murni `tampilkanTombolKumpulkan(indeksSoal, jumlahSoal)` di `src/lib/navigasiSoal.js`: tombol **Kumpulkan** hanya dirender pada soal terakhir. Uji murni: `node --test src/lib/*.test.js src/services/cbt/*.test.js` → **43/43 lulus**. Browser: soal 1 tidak memiliki tombol Kumpulkan (`Selanjutnya` tersedia); soal 3 memiliki tombol Kumpulkan dan submit menghasilkan "Jawaban berhasil dikumpulkan." Bukti: `screenshots/28-11-2026-kumpulkan-soal1.png` dan `screenshots/28-11-2026-kumpulkan-soal-akhir.png`. Tidak ada perubahan status attempt, timer, atau aturan Q01–Q12.
+Aturan tampilan dipindah ke fungsi murni `tampilkanTombolKumpulkan(indeksSoal, jumlahSoal)` di `src/lib/navigasiSoal.js`: tombol **Kumpulkan** hanya dirender pada soal terakhir. Uji murni: `node --test src/lib/*.test.js src/services/cbt/*.test.js` → **46/46 lulus** saat ini. Browser: soal 1 tidak memiliki tombol Kumpulkan (`Selanjutnya` tersedia); soal 3 memiliki tombol Kumpulkan dan submit menghasilkan "Jawaban berhasil dikumpulkan." Bukti: `screenshots/28-11-2026-kumpulkan-soal1.png` dan `screenshots/28-11-2026-kumpulkan-soal-akhir.png`. Tidak ada perubahan status attempt, timer, atau aturan Q01–Q12.
+
+
+---
+
+## Hitung mundur tampilan — 29 November 2026
+
+Sisa waktu semula statis dari adapter. Sekarang `src/lib/waktuUjian.js` menyediakan `kurangiDetik()` murni, dan `PengerjaanUjianPage` menjalankan interval 1 detik hanya saat attempt aktif dan belum selesai. Uji murni: **46/46 lulus**. Browser: sebelum Mulai `01:00:00`, sesaat setelah Mulai `01:00:00`, setelah 2,5 detik `00:59:58` (`screenshots/28-11-2026-timer-berjalan.png`). Ini hanya tampilan: tidak ada expiry, auto-submit, peringatan, atau perubahan status saat angka mencapai nol — semuanya masih menunggu Q10. Nilai kembali ke awal setelah reload karena adapter contoh menyimpan `sisaDetik` statis.
