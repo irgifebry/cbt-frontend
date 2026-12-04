@@ -727,7 +727,7 @@ Daftar berikut merupakan kebutuhan entitas konseptual. Sebelum membuat migration
 | ID    | Aturan                                                     |
 | ----- | ---------------------------------------------------------- |
 | BR-01 | Hanya instruktur berwenang yang dapat membuat ujian        |
-| BR-02 | Peserta harus terdaftar pada kursus singkat terkait          |
+| BR-02 | Peserta terdaftar pada kursus internal                       |
 | BR-03 | Ujian harus dipublikasikan sebelum dapat dikerjakan        |
 | BR-04 | Peserta tidak dapat memulai ujian di luar jadwal           |
 | BR-05 | Jumlah sesi pengerjaan mengikuti batas yang ditentukan             |
