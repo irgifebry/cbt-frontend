@@ -233,7 +233,7 @@ npm run dev -- --host 127.0.0.1
 - [Rencana implementasi peserta](superpowers/plans/2026-11-25-cbt-web-ui-peserta.md) dan [rencana implementasi instruktur](superpowers/plans/2026-11-25-cbt-web-ui-instruktur.md).
 - [README frontend](../README.md) — petunjuk pengembangan umum.
 - [Bukti verifikasi](bukti-verifikasi-cbt-ui.md) — laporan lengkap uji, build, dan skenario browser.
-- [Uji E2E browser 28–29 November](e2e-browser-28-11-2026.md) — 21 skenario peserta dan instruktur.
+- [Uji E2E browser 28–29 November](e2e-browser-28-11-2026.md) — 22 skenario peserta dan instruktur.
 - [Peta integrasi LMS–CBT](peta-integrasi-lms-cbt.md) — acuan teknis bila integrasi diizinkan; bukan keputusan pembimbing.
 
 ## 8. Lampiran tampilan
@@ -261,4 +261,5 @@ Tampilan berikut diambil dari uji menyeluruh dengan `agent-browser` (browser ter
 | Tiga status sidebar, belum berwarna kuning | ![Sidebar kuning](screenshots/28-11-2026-sidebar-kuning.png) |
 | Sepuluh soal contoh di sidebar | ![Sidebar 10 soal](screenshots/28-11-2026-10-soal-sidebar.png) |
 | Navigasi 10 soal dalam grid 4 kolom | ![Grid navigasi](screenshots/28-11-2026-navigasi-grid.png) |
+| Tombol Selanjutnya berwarna hijau | ![Selanjutnya hijau](screenshots/28-11-2026-selanjutnya-hijau.png) |
 | Salah satu soal pilihan ganda dari 10 soal | ![Pilihan ganda](screenshots/28-11-2026-10-soal-pilihan-ganda.png) |

@@ -292,7 +292,7 @@ export default function PengerjaanUjianPage() {
                         setIndeksSoal((n) => Math.min(daftarSoal.length - 1, n + 1))
                       }
                       disabled={indeksSoal >= daftarSoal.length - 1}
-                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-gray-200 text-[13px] font-semibold text-gray-600 hover:bg-gray-50 disabled:opacity-40"
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#167A61] bg-[#167A61] text-[13px] font-bold text-white hover:bg-[#0E5C46] disabled:opacity-50"
                     >
                       Selanjutnya
                       <ArrowRight size={14} />

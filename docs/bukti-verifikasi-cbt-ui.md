@@ -569,3 +569,12 @@ Uji murni: **54/54 lulus** (3 test migrasi baru: jumlah soal, jawaban lama, non-
 ## Navigasi grid ringkas — 29 November 2026
 
 Menindaklanjuti feedback bahwa 10 tombol dalam satu kolom terlalu panjang, `<nav aria-label="Navigasi soal">` kini memakai `grid grid-cols-4 gap-2`. Di viewport 1440×900 tinggi nav terukur **136 px** (3 baris) dan tinggi sidebar **312 px**; sebelumnya nav berupa kolom 10 baris. Di 320 px lebar dokumen sama dengan viewport (tidak ada overflow horizontal) dan grid tetap 4 kolom. Status dan legenda tidak berubah. Bukti: `screenshots/28-11-2026-navigasi-grid.png`, `screenshots/28-11-2026-navigasi-grid-mobile.png`; screenshot 10 soal lama sudah ditimpa agar tidak menampilkan tampilan usang.
+
+
+---
+
+## Tombol Selanjutnya hijau — 4 Desember 2026
+
+Menindaklanjuti feedback, tombol **Selanjutnya** pada soal sebelum terakhir kini memakai `border`/`bg` `#167A61`, teks putih, hover `#0E5C46`. Ini menjaga satu aksi utama per layar: **Selanjutnya** hijau sampai soal 9, lalu **Kumpulkan** hijau di soal 10. **Sebelumnya** tetap netral. Kontras putih/#167A61 terukur 5.26:1.
+
+Browser: latar `rgb(22, 122, 97)`, teks `rgb(255, 255, 255)`, lebar 122 px; pada soal 10 tombol disabled dengan `opacity: 0.5`. Semua screenshot bukti yang menampilkan tombol lama sudah ditimpa dengan tampilan terbaru. Test tetap **54/54 lulus**, build sukses.
