@@ -204,7 +204,7 @@ Peta alur user dan kontrak LMS produksi: [peta integrasi LMS–CBT — referensi
 6. Aktifkan halaman hasil/publikasi hasil bila Q04 sudah diputuskan.
 7. Uji mesin internal di `cbt-api` + `cbt-frontend`; perbarui dokumentasi tiap langkah (CBT-R12).
 
-**Setelah pengujian selesai (migrasi, di luar fase ini):** jawab Q12, minta izin perubahan LMS secara eksplisit, lalu ikuti urutan di [peta integrasi — referensi migrasi aktif](peta-integrasi-lms-cbt.md) §7. Jalur `link_cbt`/`token_cbt`/`nilai_cbt` tetap dipertahankan sampai migrasi diizinkan.
+**Setelah pengujian selesai (migrasi, di luar fase ini):** jawab Q12, minta izin perubahan LMS secara eksplisit, lalu ikuti urutan di [peta integrasi — referensi migrasi aktif](peta-integrasi-lms-cbt.md) §7. Tabel pemetaan field/token/format yang dipakai saat LMS diubah ada di [kontrak migrasi LMS](kontrak-migrasi-lms.md). Jalur `link_cbt`/`token_cbt`/`nilai_cbt` tetap dipertahankan sampai migrasi diizinkan.
 
 ---
 
@@ -212,7 +212,7 @@ Peta alur user dan kontrak LMS produksi: [peta integrasi LMS–CBT — referensi
 
 PRD menargetkan mesin CBT internal yang dapat diuji secara terpisah melalui REST API `cbt-api` bersama klien `cbt-frontend`, **tanpa mengubah repositori LMS**. Targetnya: endpoint berfungsi, basis data dan relasi konsisten, proses bisnis tervalidasi, pengujian API, dokumentasi API, dan bukti *seam*/kontrak migrasi yang terdokumentasi.
 
-**Realisasi saat ini:** dokumentasi, pengujian fondasi, dan skema fisik skeleton terpenuhi; sebagian bukti *seam* migrasi sudah ada ([peta integrasi](peta-integrasi-lms-cbt.md)); endpoint bisnis dan autentikasi internal **belum** terpenuhi. UI demo tidak dapat dihitung sebagai pengganti kriteria tersebut. Integrasi LMS bukan target fase ini.
+**Realisasi saat ini:** dokumentasi, pengujian fondasi, dan skema fisik skeleton terpenuhi; sebagian bukti *seam* migrasi sudah ada ([peta integrasi](peta-integrasi-lms-cbt.md), [kontrak migrasi](kontrak-migrasi-lms.md)); endpoint bisnis dan autentikasi internal **belum** terpenuhi. UI demo tidak dapat dihitung sebagai pengganti kriteria tersebut. Integrasi LMS bukan target fase ini.
 
 ---
 
@@ -245,4 +245,5 @@ PRD menargetkan mesin CBT internal yang dapat diuji secara terpisah melalui REST
 - [Bukti verifikasi](bukti-verifikasi-cbt-ui.md) — laporan uji/build/skenario browser.
 - [Uji E2E browser](e2e-browser-28-11-2026.md) — 22 skenario peserta/instruktur, semua lulus.
 - [Peta integrasi LMS–CBT](peta-integrasi-lms-cbt.md) — **referensi migrasi aktif**; dipakai setelah pengujian untuk memindahkan CBT internal ke LMS, bukan keputusan pembimbing.
+- [Kontrak migrasi LMS](kontrak-migrasi-lms.md) — tabel pemetaan internal → LMS dan urutan perubahan LMS kelak; analisis penulis, bukan keputusan pembimbing.
 - [README frontend](../README.md) — cara menjalankan.

@@ -7,6 +7,7 @@ Frontend web untuk **CBT internal pengganti layanan/API CBT eksternal** U-Cademy
 - Layanan API: [`cbt-api`](https://github.com/irgifebry/cbt-api)
 - Catatan untuk skripsi: [Catatan skripsi — antarmuka web CBT](docs/cbt-ui-catatan-skripsi.md)
 - Peta integrasi LMS produksi: [referensi migrasi aktif](docs/peta-integrasi-lms-cbt.md)
+- Kontrak migrasi LMS: [tabel pemetaan field/token/format dan urutan perubahan](docs/kontrak-migrasi-lms.md)
 - Kebutuhan dan batas: [`CBT-API.md`](CBT-API.md) · [matriks kebutuhan](docs/cbt-requirements-matrix.md) · [catatan konsultasi](docs/pertanyaan-konfirmasi-dosen-pembimbing-cbt.md) · [lembar konsultasi 1 halaman](docs/lembar-konsultasi-cbt.md) · [cakupan seluruh CBT](docs/cakupan-seluruh-cbt.md)
 
 ## Diagram cakupan
