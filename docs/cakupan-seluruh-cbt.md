@@ -234,7 +234,7 @@ PRD menargetkan mesin CBT internal yang dapat diuji secara terpisah melalui REST
 
 ## 10. Dokumen dan bukti terkait
 
-- [Diagram cakupan](diagram-cakupan.html) — peta arsitektur tiga zona (skripsi, LMS, belum dibuat); versi [PNG](diagram-cakupan.png) dan [SVG](diagram-cakupan.svg). Belum diregenerasi pada revisi arah 4 Desember 2026; zona LMS kini dipakai sebagai acuan migrasi, Q01–Q11 tetap terbuka, dan Q12 menjadi pertanyaan migrasi.
+- [Diagram cakupan](diagram-cakupan.html) — diregenerasi 4 Desember 2026: dua blok produk CBT internal (`cbt-api` + `cbt-frontend`) sebagai cakupan utama, LMS sebagai target migrasi bersaris putus-putus yang **belum diintegrasikan, menunggu pengujian**, serta zona layanan/API eksternal yang tidak dipakai. Versi [PNG](diagram-cakupan.png) dan [SVG](diagram-cakupan.svg).
 - [PRD API CBT internal](../CBT-API.md) — kebutuhan, endpoint rancangan, aturan bisnis, Bab 17 dan Bab 18.
 - [Matriks kebutuhan](cbt-requirements-matrix.md) — arahan pembimbing, Q01–Q11 terbuka, usulan provisional, dan Q12 sebagai pertanyaan migrasi.
 - [Catatan konsultasi](pertanyaan-konfirmasi-dosen-pembimbing-cbt.md) — daftar topik konsultasi, termasuk No. 9; arahan 4 Desember 2026 di pembuka.

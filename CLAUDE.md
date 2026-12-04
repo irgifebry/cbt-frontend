@@ -7,7 +7,8 @@ Panduan untuk Claude Code saat bekerja di repositori `cbt-frontend` (antarmuka w
 - Repo: `github.com/irgifebry/cbt-frontend`, dibuat 26 November 2026 dari salinan aplikasi `lms-frontend` + fitur CBT.
 - Tujuan: **media demonstrasi skripsi**, bukan produksi. Memakai mock adapter, ID contoh, dan `sessionStorage`.
 - Backend `cbt-api` adalah repo terpisah dan saat ini hanya memiliki `GET /api/health`; endpoint bisnis belum ada.
-- **Pak Fitrah adalah dosen pembimbing.** Q01–Q12 masih terbuka — jangan menulis usulan catatan konsultasi sebagai keputusan beliau.
+- **Arah 4 Desember 2026** (sumber: penulis skripsi): CBT internal **pengganti layanan/API CBT eksternal**, fully internal, dibangun dan diuji terpisah di `cbt-api` + `cbt-frontend`; bukan platform kursus lengkap. Q01–Q11 tetap terbuka dan usulannya **provisional**. **Q12 adalah pertanyaan migrasi** ke LMS setelah pengujian, bukan penghalang fase ini.
+- **Pak Fitrah adalah dosen pembimbing.** Jangan menulis usulan catatan konsultasi sebagai keputusan beliau.
 - Alur lama `link_cbt` / `token_cbt` / `nilai_cbt` di LMS tetap berfungsi; UI ini **tidak** menggantikannya.
 
 ## Aturan kerja
@@ -16,7 +17,7 @@ Panduan untuk Claude Code saat bekerja di repositori `cbt-frontend` (antarmuka w
 2. Setiap perubahan kode harus disertai pembaruan dokumentasi yang sama (CBT-R12): README, OpenAPI/ERD bila relevan, contoh request/response, dan langkah verifikasi.
 3. Jangan menambah dependency npm tanpa kebutuhan nyata. Test memakai `node --test` bawaan Node.
 4. `npm run lint` penuh gagal karena ~103 error lama di luar CBT; gate yang benar adalah `npx eslint <berkas yang diubah>` + `npm run build`.
-5. Jangan mengubah `lms-backend/`, `lms-mobile/`, atau `cbt-api/` dari repo ini.
+5. Jangan mengubah `lms-backend/`, `lms-frontend/`, `lms-mobile/`, atau `cbt-api/` dari repo ini.
 6. Jangan mengaktifkan halaman hasil/publikasi hasil sebelum Q04 diputuskan. Jangan menambah peringatan, penghentian, atau penalti proctoring sebelum Q08/Q09 diputuskan.
 7. Jangan diam-diam menormalisasi bobot di bawah 100 (Q02), menambah aturan attempt (Q03), atau memvalidasi format unggahan (Q06).
 

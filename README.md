@@ -15,6 +15,8 @@ Frontend web untuk **CBT internal pengganti layanan/API CBT eksternal** U-Cademy
   <img src="docs/diagram-cakupan.png" alt="Diagram cakupan seluruh CBT U-Cademy" width="1280">
 </p>
 
+Diagram ini menampilkan `cbt-api` dan `cbt-frontend` sebagai blok produk CBT internal yang dibangun dan diuji terpisah. LMS tampil hanya sebagai **target migrasi** bersaris putus-putus — belum diintegrasikan, menunggu pengujian — bukan zona yang sudah terhubung.
+
 Versi sumber: [HTML](docs/diagram-cakupan.html) · [SVG](docs/diagram-cakupan.svg).
 
 ## Menjalankan secara lokal
