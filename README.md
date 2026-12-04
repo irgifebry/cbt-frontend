@@ -1,11 +1,13 @@
 # cbt-frontend — Antarmuka Web CBT U-Cademy
 
-Frontend web untuk layanan CBT mandiri U-Cademy. Fase ini difokuskan pada **pengembangan dan demonstrasi** antarmuka peserta serta instruktur dengan `cbt-api` melalui adapter contoh. Repositori ini **belum untuk produksi** dan tidak menggantikan alur CBT yang sudah ada di LMS.
+Frontend web untuk **CBT internal pengganti layanan/API CBT eksternal** U-Cademy. Sistemnya fully internal — tidak ada panggilan ke API CBT eksternal — dan berfokus pada penilaian, bukan platform kursus lengkap. Mesin ini **dibangun dan diuji terpisah** di `cbt-api` + `cbt-frontend` sebelum dipindahkan ke LMS saat migrasi kelak; fase ini **tidak mengubah** `lms-backend`, `lms-frontend`, atau `lms-mobile`. Repositori ini adalah media demonstrasi/pengujian, **bukan UI produksi**, dan belum menggantikan alur lama `link_cbt` / `token_cbt` / `nilai_cbt`.
+
+> **Arah 4 Desember 2026** (sumber: Irgi Febryansyah, penulis skripsi): `cbt-api` menjadi satu-satunya sumber identitas pada fase pengujian (akun internal, token `cbt_token`; mode `lms` hanya *seam* migrasi, belum diaktifkan). **Q01–Q11 tetap terbuka** dan usulannya bersifat **provisional, bukan keputusan Pak Fitrah**. **Q12 kini pertanyaan migrasi**, bukan penghalang fase pengujian. Pak Fitrah tetap dosen pembimbing.
 
 - Layanan API: [`cbt-api`](https://github.com/irgifebry/cbt-api)
 - Catatan untuk skripsi: [Catatan skripsi — antarmuka web CBT](docs/cbt-ui-catatan-skripsi.md)
-- Peta integrasi LMS produksi: [peta integrasi](docs/peta-integrasi-lms-cbt.md)
-- Kebutuhan dan batas: [`CBT-API.md`](CBT-API.md) · [matriks kebutuhan](docs/cbt-requirements-matrix.md) · [catatan konsultasi](docs/pertanyaan-konfirmasi-dosen-pembimbing-cbt.md) · [lembar konsultasi 1 halaman](docs/lembar-konsultasi-cbt.md)
+- Peta integrasi LMS produksi: [referensi migrasi aktif](docs/peta-integrasi-lms-cbt.md)
+- Kebutuhan dan batas: [`CBT-API.md`](CBT-API.md) · [matriks kebutuhan](docs/cbt-requirements-matrix.md) · [catatan konsultasi](docs/pertanyaan-konfirmasi-dosen-pembimbing-cbt.md) · [lembar konsultasi 1 halaman](docs/lembar-konsultasi-cbt.md) · [cakupan seluruh CBT](docs/cakupan-seluruh-cbt.md)
 
 ## Diagram cakupan
 
@@ -25,7 +27,7 @@ npm run dev -- --host 127.0.0.1
 
 ## Antarmuka CBT (pengembangan)
 
-Bagian ini mendokumentasikan antarmuka web CBT di repositori ini untuk keperluan **pengembangan dan demonstrasi**. Antarmuka ini **tidak untuk produksi** dan **tidak menggantikan** alur CBT yang sudah ada di LMS (`link_cbt` / `token_cbt` / `nilai_cbt`). Alur lama tetap menjadi satu-satunya jalur yang didukung untuk tugas CBT. Pekerjaan ini tidak mengubah `lms-backend/`, `lms-mobile/`, maupun `cbt-api/`.
+Bagian ini mendokumentasikan antarmuka web di repositori ini untuk **pengujian dan demonstrasi CBT internal pengganti layanan eksternal**. Antarmuka ini **bukan produksi** dan **belum menggantikan** alur CBT lama di LMS (`link_cbt` / `token_cbt` / `nilai_cbt`); alur lama tetap utuh dan menjadi **acuan migrasi** setelah pengujian selesai. Satu-satunya jalur yang dibangun pada fase ini adalah UI → `cbt-api` (Pendekatan A); tidak ada proxy melalui `lms-backend`. Pekerjaan di repo ini tidak mengubah `lms-backend/`, `lms-frontend/`, `lms-mobile/`, maupun `cbt-api/`.
 
 Ringkasan untuk keperluan skripsi — batas cabang, keputusan arsitektur, status kebutuhan, bukti verifikasi, dan keterbatasan — ada di [Catatan skripsi — antarmuka web CBT](docs/cbt-ui-catatan-skripsi.md). Peta menyeluruh seluruh cakupan CBT (PRD, API, UI, integrasi LMS, dan keputusan yang masih menunggu dosen) ada di [Dokumen cakupan seluruh CBT](docs/cakupan-seluruh-cbt.md) dan [diagram cakupannya](docs/diagram-cakupan.html).
 
@@ -74,4 +76,4 @@ npm run lint
 
 ### Batasan keputusan
 
-Pertanyaan `CBT-Q01` sampai `CBT-Q12` dalam `docs/cbt-requirements-matrix.md` **belum diputuskan**. Implementasi antarmuka ini hanya memakai asumsi kerja untuk keperluan pengembangan dan tidak boleh dibaca sebagai keputusan dosen pembimbing. Rincian asumsi dan usulan ada pada `docs/superpowers/specs/2026-11-25-cbt-web-ui-design.md`; konsultasikan kembali sebelum menetapkan perilaku akhir.
+Pertanyaan `CBT-Q01` sampai `CBT-Q11` dalam `docs/cbt-requirements-matrix.md` **masih terbuka**; usulannya bersifat **provisional, bukan keputusan Pak Fitrah**. Implementasi antarmuka ini hanya memakai asumsi kerja untuk keperluan pengembangan/pengujian. `CBT-Q12` sejak 4 Desember 2026 adalah **pertanyaan migrasi**, bukan penghalang fase pengujian — rinciannya di [peta integrasi](docs/peta-integrasi-lms-cbt.md). Rincian asumsi dan usulan ada pada `docs/superpowers/specs/2026-11-25-cbt-web-ui-design.md`; konsultasikan kembali sebelum menetapkan perilaku akhir.

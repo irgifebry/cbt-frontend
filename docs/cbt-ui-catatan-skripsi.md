@@ -2,16 +2,29 @@
 
 Dokumen ini menyertai hasil pekerjaan antarmuka web CBT pada cabang `feat/cbt-web-ui`. Tujuannya adalah memudahkan penulisan skripsi dan pemeriksaan bukti: apa yang dibuat, apa yang menjadi batasan, apa yang sudah diarahkan pembimbing, apa yang masih terbuka, dan bagaimana hasilnya diverifikasi. Dokumen ini **bukan** dokumen persetujuan pembimbing dan tidak menggantikan [PRD CBT](../CBT-API.md), [matriks kebutuhan](cbt-requirements-matrix.md), atau [desain antarmuka](superpowers/specs/2026-11-25-cbt-web-ui-design.md).
 
+## Perubahan arah — 4 Desember 2026
+
+**Sumber perubahan:** Irgi Febryansyah (penulis skripsi). **Dosen pembimbing:** Pak Fitrah (tidak berubah). Ringkasan ini mengubah cara bagian lain dokumen ini dibaca; rinciannya ada di [matriks kebutuhan](cbt-requirements-matrix.md) bagian "Perubahan arah" dan [PRD](../CBT-API.md) Bab 1.1/Bab 18.
+
+| Aspek | Sebelum | Sejak 4 Desember 2026 |
+|---|---|---|
+| Tujuan | API CBT mandiri untuk U-Cademy | **CBT internal pengganti layanan/API CBT eksternal**; fully internal, tanpa panggilan ke API eksternal, fokus pada CBT, bukan platform kursus lengkap |
+| Tempat pengujian | Fondasi API dengan data contoh | Dibangun dan diuji terpisah di `cbt-api` + `cbt-frontend`; **tidak mengubah** `lms-backend`, `lms-frontend`, atau `lms-mobile` |
+| Identitas | ID contoh, rencana memakai akun Ucademy | `cbt-api` satu-satunya sumber identitas (akun internal, token `cbt_token`); mode `lms` hanya *seam* migrasi, belum diaktifkan |
+| Q12 | Login/enrollment LMS masuk skripsi | Diubah menjadi **pertanyaan migrasi**, bukan penghalang fase pengujian; dijawab setelah pengujian selesai dan perubahan LMS diizinkan |
+| Q01–Q11 | Menunggu konfirmasi | Tetap terbuka; usulan bersifat **provisional, bukan keputusan Pak Fitrah** |
+| Peta integrasi LMS | Analisis teknis pendukung | **Referensi migrasi aktif** untuk memindahkan CBT internal ke LMS setelah pengujian ([peta integrasi](peta-integrasi-lms-cbt.md)) |
+
 ## 1. Tujuan dan batas skripsi
 
-Pekerjaan ini menambahkan **antarmuka web untuk API CBT mandiri** di dalam repositori frontend U-Cademy. Antarmuka ini dibuat untuk **keperluan pengembangan dan demonstrasi skripsi**, bukan untuk produksi.
+Pekerjaan ini menambahkan **antarmuka web untuk mesin CBT internal** di repositori `cbt-frontend`, sebagai klien `cbt-api` untuk **keperluan pengujian dan demonstrasi skripsi**, bukan untuk produksi.
 
 Batas yang berlaku:
 
 - Fase ini memakai **ID peserta, ID instruktur, dan ID kursus contoh** serta **mock adapter** lokal. Tidak ada autentikasi produksi, enrollment LMS, atau sinkronisasi nilai CBT baru.
-- Antarmuka ini **tidak menggantikan** alur CBT yang sudah berjalan di LMS, yaitu `tugas.link_cbt`, `tugas.token_cbt`, dan `nilai_cbt`. Alur lama tetap menjadi satu-satunya jalur CBT yang didukung untuk tugas.
-- Tidak ada perubahan pada `lms-backend/`, `lms-mobile/`, atau `cbt-api/`. Pekerjaan ini hanya menyentuh `lms-frontend/` dan dokumentasi terkait.
-- Karena `cbt-api` belum memiliki endpoint bisnis maupun autentikasi, permintaan apa pun dari antarmuka ini **tidak boleh dianggap aman untuk dipakai publik** pada tahap ini.
+- Antarmuka ini **belum menggantikan** alur CBT yang sudah berjalan di LMS, yaitu `tugas.link_cbt`, `tugas.token_cbt`, dan `nilai_cbt`. Alur lama tetap utuh dan menjadi **acuan migrasi**; pemindahan ke LMS dilakukan setelah pengujian selesai dan perubahan LMS diizinkan secara eksplisit.
+- Tidak ada perubahan pada `lms-backend/`, `lms-frontend/`, atau `lms-mobile/`. Pekerjaan UI ini berada di `cbt-frontend/`; perubahan pada `cbt-api/` dikelola di repositori terpisah.
+- Karena `cbt-api` belum memiliki endpoint bisnis maupun autentikasi internal, permintaan apa pun dari antarmuka ini **tidak boleh dianggap aman untuk dipakai publik** pada tahap ini.
 
 ## 2. Keputusan arsitektur yang sudah dibuat
 
@@ -19,11 +32,11 @@ Keputusan berikut adalah **keputusan implementasi penulis**, bukan keputusan dos
 
 | Keputusan | Penjelasan | Status |
 |---|---|---|
-| Web-first | Antarmuka dibuat untuk web karena peristiwa proctoring berasal dari browser dan autosave lebih mudah diuji. | **Usulan penulis**, bukan konfirmasi platform. Q05 masih terbuka (ditujukan kepada Pak Fitrah). |
-| Pendekatan A | UI di `lms-frontend` memanggil `cbt-api` secara langsung melalui **client HTTP kedua**, bukan lewat proxy `lms-backend`. | Dipilih untuk fase mandiri. Pendekatan B (proxy lewat backend) menunggu Q12 dan permintaan integrasi eksplisit. Frontend CBT terpisah (C) ditolak karena menggandakan sistem. |
+| Web-first | Antarmuka dibuat untuk web karena peristiwa proctoring berasal dari browser dan autosave lebih mudah diuji. | **Usulan provisional penulis**, bukan konfirmasi platform dan bukan keputusan Pak Fitrah. Q05 masih terbuka (ditujukan kepada Pak Fitrah). |
+| Pendekatan A | UI di `cbt-frontend` memanggil `cbt-api` secara langsung melalui **client HTTP kedua**, bukan lewat proxy `lms-backend`. | **Satu-satunya jalur pada fase pengujian.** Pendekatan B (proxy lewat `lms-backend`) dihapus dari arsitektur ini sejak 4 Des 2026; pemetaan LMS menjadi [referensi migrasi aktif](peta-integrasi-lms-cbt.md), bukan pekerjaan sekarang. |
 | Client kedua | `src/config/cbtApi.js` memakai `VITE_CBT_API_BASE_URL` dan tidak memasang interceptor Bearer milik client LMS. Identitas pada fase ini masih ID contoh. | Keputusan implementasi. |
 | `cbtAdapter` sebagai titik ganti | Seluruh UI memanggil `cbtAdapter` dari `src/services/cbt/index.js`, yang saat ini diekspor dari `mockAdapter.js`. Saat endpoint CBT tersedia, penggantian dilakukan di satu titik ekspor itu tanpa mengubah komponen. | Keputusan implementasi. Mock bukan kontrak API final. |
-| Batas perubahan | `lms-backend`, `lms-mobile`, dan `cbt-api` tidak diubah; klien LMS yang lama tidak dimodifikasi. | Keputusan implementasi, sesuai batas repositori. |
+| Batas perubahan | `lms-backend`, `lms-frontend`, dan `lms-mobile` tidak diubah; klien LMS yang lama tidak dimodifikasi. | Keputusan implementasi, sesuai batas repositori; `cbt-api` dikelola di repositori terpisah. |
 | Kunci jawaban | Kunci disimpan di lapisan adapter/instruktur dan **tidak pernah dikirim ke peserta**; ada uji otomatis yang memeriksanya. | Mengikuti batas aman PRD; aturan visibilitas hasil (Q04) masih terbuka. |
 | Soal setelah publikasi | Editor soal bersifat **read-only** setelah ujian berstatus `published`. | Mengikuti arahan yang sudah ada (No. 9 catatan konsultasi; CBT-R10 di matriks). Mekanisme koreksi (Q07) belum dibuat. |
 
@@ -44,6 +57,8 @@ Catatan penting: alur yang diimplementasikan adalah **daftar → pengerjaan** un
 ### Instruktur — enam route
 
 Semua route instruktur berada di dalam `ProtectedRoute` berperan `dosen` dan layout dosen yang sudah ada; login web LMS tetap dipakai untuk membuka halaman ini.
+
+**Catatan arah 4 Desember 2026:** penggunaan login web LMS di atas adalah **perilaku demo yang masih ada pada kode saat ini**, bukan desain identitas final. Sumber identitas yang direncanakan untuk fase pengujian adalah akun internal `cbt-api` (`cbt_token`); mode `lms` baru dipakai saat migrasi.
 
 | Route | Layar | Perilaku |
 |---|---|---|
@@ -71,7 +86,7 @@ Sumber status: [matriks kebutuhan CBT](cbt-requirements-matrix.md) dan [catatan 
 - **CBT-R05:** total bobot maksimal 100. Validasi menolak total lebih dari 100, menolak bobot negatif dan bobot yang bukan angka (termasuk `Infinity` dan teks), serta menerima total di bawah 100 **apa adanya tanpa normalisasi otomatis**. Arti nilai akhir ketika total di bawah 100 (Q02) tetap merupakan pertanyaan terbuka; ini adalah perilaku validasi UI, bukan keputusan penilaian pembimbing.
 - Arahan lain yang menjadi latar: empat tipe soal dalam satu ujian (CBT-R02), soal dibuat manual oleh pengajar (CBT-R03), bobot ditentukan pengajar (CBT-R04), pengaturan waktu (CBT-R06), pengacakan soal (CBT-R07), autosave dan kelanjutan attempt (CBT-R08), proctoring dasar (CBT-R09), dan dokumentasi setiap perubahan (CBT-R12). Detail yang masih bertanda "belum diputuskan" pada matriks tidak otomatis menjadi aturan.
 
-### Masih menunggu pembimbing — CBT-Q01 sampai CBT-Q12
+### Masih menunggu pembimbing — CBT-Q01 sampai CBT-Q11
 
 | ID | Ringkasan yang terbuka |
 |---|---|
@@ -86,9 +101,10 @@ Sumber status: [matriks kebutuhan CBT](cbt-requirements-matrix.md) dan [catatan 
 | Q09 | Tindakan jika peserta keluar dari mode layar penuh. |
 | Q10 | Kapan timer mulai, apa yang terjadi saat waktu habis, serta jadwal versus durasi. |
 | Q11 | Apakah opsi jawaban ikut diacak dan bagaimana urutan dipertahankan saat melanjutkan attempt. |
-| Q12 | Identitas pengajar/peserta, referensi kursus, dan batas integrasi autentikasi/enrollment LMS. |
 
-**Tegasan:** seluruh pilihan dalam rentang Q01–Q12 masih terbuka. Asumsi kerja yang dipakai agar UI dapat dibangun dan didemonstrasikan **tidak boleh ditulis sebagai keputusan dosen pembimbing** dalam skripsi. Sebelum menetapkan perilaku akhir, periksa kembali matriks dan catatan konsultasi, lalu catat sumber serta tanggal konfirmasinya sesuai CBT-R12.
+**Q12 — pertanyaan migrasi (4 Desember 2026, sumber: penulis skripsi):** bagaimana identitas dan kursus internal dipetakan ke struktur LMS saat migrasi kelak. **Bukan penghalang fase pengujian**; dijawab setelah pengujian selesai dan perubahan LMS diizinkan. Rincian kontrak ada di [peta integrasi — referensi migrasi aktif](peta-integrasi-lms-cbt.md).
+
+**Tegasan:** seluruh pilihan dalam rentang Q01–Q11 masih terbuka dan usulannya bersifat **provisional, bukan keputusan Pak Fitrah**. Asumsi kerja yang dipakai agar UI dapat dibangun dan didemonstrasikan **tidak boleh ditulis sebagai keputusan dosen pembimbing** dalam skripsi. Sebelum menetapkan perilaku akhir, periksa kembali matriks dan catatan konsultasi, lalu catat sumber serta tanggal konfirmasinya sesuai CBT-R12.
 
 ## 5. Bukti verifikasi
 
@@ -180,7 +196,7 @@ Console hanya mencatat error `Gagal mengambil data profil` dari layout LMS yang 
 
 ### Tindak lanjut temuan uji (26 November 2026)
 
-Tiga temuan di atas diperbaiki tanpa menunggu keputusan pembimbing karena semuanya berada di lapisan mock dan label tampilan, bukan aturan bisnis Q01–Q12:
+Tiga temuan di atas diperbaiki tanpa menunggu keputusan pembimbing karena semuanya berada di lapisan mock dan label tampilan, bukan aturan bisnis Q01–Q11:
 
 1. **`saveAnswer` kini menyimpan jawaban ke state contoh.** `getAttempt` mengembalikan `jawabanTersimpan` yang benar-benar terisi. Status "Tersimpan" tetap hanya diberikan setelah adapter merespons; tidak ada retry otomatis atau aturan penilaian baru.
 2. **Riwayat proktor memakai label Bahasa Indonesia.** `tab_hidden` → "Halaman tidak terlihat", `fullscreen_exit` → "Keluar dari layar penuh", `window_blur` → "Fokus jendela hilang". Ini hanya terjemahan kode event; jenis event wajib dan konsekuensinya tetap menunggu Q08/Q09.
@@ -201,7 +217,7 @@ Verifikasi setelah perbaikan: 25/25 uji murni lulus, `npm run build` lulus, dan 
 3. **`npm run lint` penuh memiliki sekitar 103 error lama** di luar CBT. Pemeriksaan CBT memakai `npx eslint` pada berkas yang diubah saja.
 4. **Penolakan fullscreen belum dicatat sebagai event:** ujian tetap berjalan, tetapi kondisi tersebut tidak menghasilkan catatan proctoring. Perilaku ini menunggu keputusan Q08/Q09.
 5. **Halaman hasil sengaja tidak diaktifkan:** `HasilUjianPage` tidak dirender/default sampai visibilitas hasil (Q04) diputuskan. Tidak ada klaim nilai atau kunci jawaban untuk peserta.
-6. **Integrasi belum ada:** autentikasi dan enrollment LMS, sinkronisasi nilai CBT baru, serta endpoint bisnis `cbt-api` belum tersedia. Client kedua dan adapter masih berupa persiapan untuk integrasi, bukan integrasi yang berjalan.
+6. **Integrasi LMS bukan target fase pengujian:** autentikasi internal (`cbt_token`), endpoint bisnis `cbt-api`, serta jembatan ke `link_cbt`/`token_cbt`/`nilai_cbt` belum tersedia. Client kedua dan adapter masih berupa persiapan, bukan integrasi yang berjalan; Q12 adalah pertanyaan migrasi ([peta integrasi — referensi migrasi aktif](peta-integrasi-lms-cbt.md)).
 7. **Editor soal belum memiliki identitas entitas suntingan:** dua kali **Simpan soal** menghasilkan dua entri dengan id berbeda. Jika nanti ada alur sunting soal, id perlu diambil dari state/data yang dimuat.
 
 ## 7. Cara menjalankan dan menunjukkan
@@ -226,7 +242,7 @@ npm run dev -- --host 127.0.0.1
 - [Dokumen cakupan seluruh CBT](cakupan-seluruh-cbt.md) — peta ekosistem, status implementasi, dan keputusan terbuka.
 - [Diagram cakupan](diagram-cakupan.html) — visualisasi arsitektur dan batas cakupan; versi [PNG](diagram-cakupan.png) dan [SVG](diagram-cakupan.svg).
 - [PRD API CBT](../CBT-API.md) — kebutuhan dan kontrak API.
-- [Matriks kebutuhan CBT](cbt-requirements-matrix.md) — status arahan pembimbing dan Q01–Q12.
+- [Matriks kebutuhan CBT](cbt-requirements-matrix.md) — status arahan pembimbing, Q01–Q11, dan Q12 sebagai pertanyaan migrasi.
 - [Catatan dan pertanyaan konsultasi](pertanyaan-konfirmasi-dosen-pembimbing-cbt.md) — sumber arahan, termasuk No. 9.
 - [Lembar konsultasi satu halaman](lembar-konsultasi-cbt.md) — 12 butir terbuka dengan ruang jawaban dan tanggal.
 - [Desain antarmuka web CBT](superpowers/specs/2026-11-25-cbt-web-ui-design.md) — keputusan arsitektur dan usulan penulis.
@@ -234,7 +250,7 @@ npm run dev -- --host 127.0.0.1
 - [README frontend](../README.md) — petunjuk pengembangan umum.
 - [Bukti verifikasi](bukti-verifikasi-cbt-ui.md) — laporan lengkap uji, build, dan skenario browser.
 - [Uji E2E browser 28–29 November](e2e-browser-28-11-2026.md) — 22 skenario peserta dan instruktur.
-- [Peta integrasi LMS–CBT](peta-integrasi-lms-cbt.md) — acuan teknis bila integrasi diizinkan; bukan keputusan pembimbing.
+- [Peta integrasi LMS–CBT](peta-integrasi-lms-cbt.md) — **referensi migrasi aktif**; dipakai setelah pengujian untuk memindahkan CBT internal ke LMS, bukan keputusan pembimbing.
 
 ## 8. Lampiran tampilan
 

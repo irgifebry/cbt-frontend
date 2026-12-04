@@ -1,10 +1,12 @@
 # Peta Integrasi LMS Produksi → CBT Mandiri
 
-**Tanggal:** 28 November 2026
-**Status:** Analisis teknis penulis, **bukan keputusan pembimbing**. Tidak mengubah status Q01–Q12, tidak mengubah arsitektur yang sudah dicatat, dan tidak memodifikasi repo LMS.
+> **REFERENSI MIGRASI AKTIF — dipakai untuk memindahkan CBT internal ke LMS setelah pengujian.** Sejak 4 Desember 2026 dokumen ini bukan lagi analisis pasif: ia adalah acuan migrasi yang dipakai setelah mesin internal di `cbt-api` + `cbt-frontend` selesai diuji. Fase pengujian **tidak mengubah** `lms-backend`, `lms-frontend`, atau `lms-mobile`; jalur lama `link_cbt` / `token_cbt` / `nilai_cbt` tetap utuh. Sumber perubahan arah: Irgi Febryansyah (penulis skripsi); Pak Fitrah tetap dosen pembimbing. Q01–Q11 terbuka dengan usulan provisional; **Q12 adalah pertanyaan migrasi, bukan penghalang fase pengujian**.
+
+**Tanggal:** 28 November 2026 · **Diperbarui:** 4 Desember 2026
+**Status:** Referensi migrasi aktif — analisis teknis penulis, **bukan keputusan pembimbing**. Tidak mengubah status Q01–Q11, tidak memodifikasi repo LMS, dan tidak dipakai sebagai jalur yang dibangun pada fase pengujian.
 **Sumber:** `lms-frontend/` dan `lms-backend/` (dibaca saja), `cbt-frontend/`, `cbt-api/`, `CBT-API.md`, `docs/cbt-requirements-matrix.md`.
 
-Dokumen ini menjawab: *"Alur user dan kontrak apa yang benar-benar dipakai LMS produksi, dan bagaimana `cbt-api`/`cbt-frontend` sebaiknya disesuaikan ketika integrasi diizinkan?"*
+Dokumen ini menjawab: *"Alur user dan kontrak apa yang benar-benar dipakai LMS produksi, dan bagaimana CBT internal dipindahkan ke LMS setelah pengujian selesai dan perubahan LMS diizinkan?"* Pemetaan field dan urutan integrasi di bawah tetap dipertahankan apa adanya sebagai kontrak acuan.
 
 ---
 
@@ -14,7 +16,7 @@ Dokumen ini menjawab: *"Alur user dan kontrak apa yang benar-benar dipakai LMS p
 2. **Identitas dan peran disimpan di localStorage** (`user_token`, `user_role`) dan dikirim sebagai Bearer oleh satu instance Axios. Tidak ada refresh token atau penanganan 401 (`lms-frontend/src/services/authService.js:20-22`, `lms-frontend/src/config/api.js:12-23`).
 3. **Alur CBT lama bukan mesin ujian**: dosen menyimpan `link_cbt` + `token_cbt` pada tugas; backend membuat launch URL dengan token di query string; nilai di-sync lewat `POST /nilai-cbt` (`lms-backend/app/Models/Tugas.php:57-81`, `lms-backend/app/Http/Controllers/NilaiCbtController.php:18-75`). Tidak ada validasi tanda tangan, kedaluwarsa, peran, atau kepemilikan pada jalur ini.
 
-Kesimpulan: integrasi CBT tidak bisa sekadar "memanggil endpoint lama". Perlu keputusan Q12 dulu, lalu jembatan baru yang aman.
+Kesimpulan: integrasi CBT tidak bisa sekadar "memanggil endpoint lama". Perlu keputusan Q12 — kini **pertanyaan migrasi**, dijawab setelah pengujian internal selesai dan izin perubahan LMS diberikan secara eksplisit — lalu jembatan baru yang aman.
 
 ---
 
@@ -56,7 +58,7 @@ Sumber: `lms-backend/app/Models/Pengguna.php:18-22`, `lms-backend/app/Models/Mas
 
 ---
 
-## 4. Pemetaan ke CBT (calon, **menunggu Q12**)
+## 4. Pemetaan ke CBT internal (acuan migrasi, **menunggu Q12 / izin perubahan LMS**)
 
 | LMS produksi | Kolom/artefak CBT saat ini | Tindakan bila Q12 disetujui |
 |---|---|---|
@@ -101,9 +103,9 @@ Ini pemetaan usulan. Tidak ada kolom yang diubah sekarang, dan tidak ada keputus
 
 ---
 
-## 7. Urutan integrasi bila diizinkan
+## 7. Urutan integrasi/migrasi bila diizinkan (setelah pengujian internal selesai)
 
-1. **Dapatkan keputusan Q12** (dan Q05 untuk platform peserta), catat sumber + tanggal di matriks kebutuhan dan PRD Bab 17.
+1. **Selesaikan pengujian internal** di `cbt-api` + `cbt-frontend`, lalu **dapatkan keputusan Q12** (dan Q05 untuk platform peserta); catat sumber + tanggal di matriks kebutuhan dan PRD Bab 17. Q12 bukan penghalang fase pengujian.
 2. **Minta izin perubah LMS secara eksplisit.** Jangan menyentuh `lms-backend/`, `lms-frontend/`, atau `lms-mobile/` sebelum ada permintaan.
 3. Kunci kontrak Bab 7 PRD, lalu tentukan satu referensi kursus (`id_mk` atau `id_jadwal`) dan relasi ke `id_tugas`.
 4. Di `cbt-api`, tambahkan autentikasi/otorisasi yang sesuai keputusan; pakai `ApiResponse`, Form Request, throttle, UUID, CORS, dan env yang jelas. Jangan pakai `token_cbt` lama.
@@ -129,7 +131,7 @@ Tidak ada langkah di atas yang dijalankan sekarang.
 ## 9. Dokumen terkait
 
 - [Dokumen cakupan seluruh CBT](cakupan-seluruh-cbt.md) — status dan batas cakupan.
-- [Matriks kebutuhan](cbt-requirements-matrix.md) — Q01–Q12 dan arahan pembimbing.
-- [Lembar konsultasi satu halaman](lembar-konsultasi-cbt.md) — 12 butir terbuka.
-- [PRD API CBT](../CBT-API.md) — Bab 5 (aktor), Bab 6.1 (autentikasi), Bab 17 (keputusan terbuka).
-- [Diagram cakupan](diagram-cakupan.html) — tidak diubah karena cakupan/arsitektur/status keputusan tidak berubah.
+- [Matriks kebutuhan](cbt-requirements-matrix.md) — Q01–Q11 terbuka, usulan provisional, dan Q12 sebagai pertanyaan migrasi.
+- [Lembar konsultasi satu halaman](lembar-konsultasi-cbt.md) — 11 butir terbuka; butir 12 lama kini pertanyaan migrasi.
+- [PRD CBT internal](../CBT-API.md) — Bab 5 (aktor), Bab 6.1 (autentikasi internal), Bab 17 (Q01–Q11), Bab 18 (batas keberhasilan fase pengujian).
+- [Diagram cakupan](diagram-cakupan.html) — tidak diregenerasi pada revisi arah 4 Desember 2026; tiga zona (skripsi, LMS, belum dibuat) tetap relevan, dengan zona LMS kini dipakai sebagai acuan migrasi, Q01–Q11 terbuka, dan Q12 menjadi pertanyaan migrasi.
