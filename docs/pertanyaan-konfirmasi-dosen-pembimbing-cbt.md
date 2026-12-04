@@ -6,6 +6,8 @@
 
 ---
 
+> **Catatan pembuka — 4 Desember 2026:** Arah skripsi sudah berubah menjadi **CBT internal pengganti layanan/API CBT eksternal**, dibangun dan diuji terpisah di `cbt-api` + `cbt-frontend` tanpa mengubah `lms-backend`, `lms-frontend`, atau `lms-mobile`. Karena itu, **butir lama nomor 12 dalam matriks kebutuhan / `CBT-API.md` Bab 17 (tentang login/enrollment LMS masuk skripsi) tidak lagi diajukan**; ia diubah menjadi pertanyaan migrasi dan bukan penghalang fase pengujian. Q01–Q11 tetap terbuka, dan seluruh contoh jawaban di bawah adalah usulan penulis, bukan keputusan Pak Fitrah. Penomoran 1–14 pada dokumen ini adalah daftar topik konsultasi, bukan nomor Q pada matriks.
+
 ## Arahan dosen yang sudah ada
 
 - Fokus skripsi: **CBT untuk ujian/penilaian peserta U-Cademy**.

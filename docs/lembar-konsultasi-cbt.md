@@ -4,6 +4,8 @@
 
 > **Catatan:** Kolom *Opsi usulan* hanya usulan penulis untuk memulai diskusi, **bukan keputusan dosen**. Jawaban dosen ditulis di kolom *Jawaban / catatan* beserta tanggalnya.
 
+**Perubahan arah — 4 Desember 2026:** skripsi sekarang membangun **CBT internal pengganti layanan/API CBT eksternal** yang diuji terpisah di `cbt-api` + `cbt-frontend`, tanpa mengubah `lms-backend`/`lms-frontend`/`lms-mobile`. Butir 12 lama (login/enrollment LMS masuk skripsi) **tidak lagi diajukan** dan diubah menjadi pertanyaan migrasi, bukan penghalang fase pengujian. Q01–Q11 tetap terbuka. Sumber perubahan arah: Irgi Febryansyah (penulis skripsi); Pak Fitrah tetap dosen pembimbing.
+
 **Sudah diarahkan sebelumnya** (tidak perlu diputus ulang): empat tipe soal (pilihan tunggal, pilihan ganda, esai, unggah dokumen); bobot ditentukan pengajar dengan total maksimal 100; ujian memiliki pengaturan waktu; urutan soal diacak; jawaban disimpan otomatis tiap diisi dan attempt dapat dilanjutkan; proctoring dasar; soal yang sudah dipublikasikan tidak diubah.
 
 | No / Q | Pertanyaan yang perlu diputus | Opsi usulan penulis | Jawaban / catatan dosen | Tgl |
@@ -19,7 +21,12 @@
 | 9 / Q09 | Keluar dari layar penuh: dicatat, peringatan, atau dihentikan? | Hanya dicatat. | | |
 | 10 / Q10 | Kapan timer mulai, apa saat habis, jadwal vs durasi? | Mulai saat peserta memulai; durasi per ujian; habis → dikumpulkan otomatis; jadwal terpisah. | | |
 | 11 / Q11 | Apakah opsi ikut diacak; urutan saat melanjutkan? | Urutan soal saja; urutan disimpan per attempt agar tetap sama saat lanjut. | | |
-| 12 / Q12 | Identitas pengajar/peserta & login/enrollment LMS masuk skripsi? | ID contoh; auth dan enrollment LMS menjadi tahap berikutnya. | | |
+
+**Ruang jawaban Q01–Q11** (isi sesuai ID; kosong berarti belum dijawab; dua kolom terakhir pada tabel di atas juga dipakai untuk catatan dan tanggal):
+
+Q01: __________________  Q02: __________________  Q03: __________________  Q04: __________________
+Q05: __________________  Q06: __________________  Q07: __________________  Q08: __________________
+Q09: __________________  Q10: __________________  Q11: __________________
 
 **Keputusan utama hasil konsultasi:**
 
@@ -36,4 +43,4 @@ Tanda tangan dosen: ______________________________  Tanggal: ______________
 
 ---
 
-Sumber butir: `CBT-API.md` Bab 17, `docs/cbt-requirements-matrix.md` bagian B, dan `docs/pertanyaan-konfirmasi-dosen-pembimbing-cbt.md`. Nomor Q mengikuti matriks kebutuhan; nomor Bab 17 berurutan 1–12 seperti tabel di atas.
+Sumber butir: `CBT-API.md` Bab 17, `docs/cbt-requirements-matrix.md` bagian B dan C, dan `docs/pertanyaan-konfirmasi-dosen-pembimbing-cbt.md`. Nomor Q mengikuti matriks kebutuhan; Bab 17 dan tabel di atas berurutan 1–11 (butir 12 lama diubah menjadi pertanyaan migrasi pada 4 Des 2026).

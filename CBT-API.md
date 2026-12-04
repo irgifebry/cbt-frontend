@@ -1,14 +1,16 @@
 # DOKUMEN PERSYARATAN PRODUK (PRD)
 
-## Pengembangan REST API Computer Based Test (CBT) Mandiri pada LMS Ucademy
+## Pengembangan REST API Computer Based Test (CBT) Internal Pengganti Layanan Eksternal U-Cademy
 
-**Versi:** 1.1  
-**Status:** Draf — kebutuhan diperbarui berdasarkan catatan pembimbing; keputusan terbuka tetap menunggu konfirmasi  
-**Tanggal pembaruan:** 19 November 2026  
-**Penanggung Jawab:** Irgi Febryansyah  
-**Jenis Pengembangan:** Pengembangan API backend  
-**Platform rencana:** Laravel 13 / PHP 8.3, aplikasi CBT terpisah  
+**Versi:** 1.2  
+**Status:** Draf revisi arah 4 Desember 2026 — CBT internal pengganti API eksternal; Q01–Q11 masih terbuka dan usulan bersifat provisional, bukan keputusan Pak Fitrah. Q12 lama diubah menjadi pertanyaan migrasi.  
+**Tanggal pembaruan:** 4 Desember 2026  
+**Penanggung Jawab:** Irgi Febryansyah (penulis skripsi)  
+**Dosen pembimbing:** Pak Fitrah  
+**Jenis Pengembangan:** Pengembangan mesin CBT internal (fase pengujian terpisah, bukan platform kursus lengkap)  
+**Platform rencana:** Laravel 13 / PHP 8.3 di `cbt-api`; klien web React 19 + Vite di `cbt-frontend`  
 **Repository API CBT:** [https://github.com/irgifebry/cbt-api](https://github.com/irgifebry/cbt-api)  
+**Repository klien CBT:** [https://github.com/irgifebry/cbt-frontend](https://github.com/irgifebry/cbt-frontend)  
 **Matriks status kebutuhan:** [`docs/cbt-requirements-matrix.md`](docs/cbt-requirements-matrix.md)
 
 ---
@@ -17,35 +19,39 @@
 
 ## 1.1 Latar Belakang
 
-Ucademy merupakan Sistem Manajemen Pembelajaran (LMS) yang digunakan untuk mendukung kegiatan pembelajaran berbasis kursus singkat untuk umum, tanpa bergantung pada struktur fakultas, program studi, atau mata kuliah. Salah satu fitur yang dibutuhkan dalam platform ini adalah Computer Based Test (CBT), yaitu sistem evaluasi pembelajaran yang memungkinkan peserta mengerjakan ujian secara daring.
+Tugas skripsi ini adalah menggantikan layanan/API CBT eksternal yang dipakai sistem lama U-Cademy dengan **mesin CBT buatan penulis**. Sistem yang dihasilkan bersifat **fully internal**: tidak ada panggilan ke API CBT eksternal. Fokusnya tetap CBT sebagai sarana penilaian, bukan platform kursus lengkap (video, materi, sertifikat, pembayaran, gamifikasi).
 
-Pada implementasi sebelumnya, fungsi CBT memanfaatkan layanan atau API eksternal. Ketergantungan tersebut dapat membatasi fleksibilitas pengembangan, pengelolaan data, dan integrasi dengan kebutuhan internal Ucademy.
+Karena sistem lama belum boleh diubah, pengembangan dan pengujian dilakukan lebih dulu di dua repositori terpisah: `cbt-api` (REST API dan basis data) dan `cbt-frontend` (klien web untuk demonstrasi). **Fase ini tidak mengubah `lms-backend`, `lms-frontend`, atau `lms-mobile`.** Jalur lama `link_cbt` / `token_cbt` / `nilai_cbt` tetap utuh dan menjadi acuan saat migrasi ke LMS kelak, setelah perubahan LMS diizinkan secara eksplisit.
 
-Oleh karena itu, diperlukan pengembangan REST API CBT mandiri yang terintegrasi langsung dengan backend Ucademy. API ini akan menangani seluruh proses bisnis CBT, mulai dari pengelolaan ujian dan soal, pelaksanaan ujian, penyimpanan jawaban, penilaian, hingga pengelolaan hasil dan aktivitas pemantauan ujian dasar.
+`cbt-api` menjadi satu-satunya sumber identitas pada fase pengujian: sistem memakai akun/login internal dengan token `cbt_token` dan peran `instruktur`/`peserta`. Mode `lms` yang membaca `user_token`/`user_role` LMS disiapkan hanya sebagai *seam* migrasi dan belum diaktifkan.
 
-Pengembangan dilakukan pada repositori backend Ucademy yang sudah tersedia agar sistem CBT dapat memanfaatkan autentikasi, pengguna, peran, serta data pembelajaran yang telah dimiliki platform.
+**Pernyataan penghapusan cakupan lama:** ketergantungan pada backend Ucademy, autentikasi Ucademy, dan login/enrollment LMS **sudah dihapus dari kewajiban fase pengujian ini**; ketiganya hanya dibahas sebagai acuan migrasi, bukan pekerjaan yang harus diselesaikan sekarang.
+
+API ini menangani seluruh proses bisnis CBT: pengelolaan ujian dan soal, pelaksanaan ujian, penyimpanan jawaban, penilaian, hasil, dan pemantauan ujian dasar. Detail perilaku yang bergantung pada Q01–Q11 masih menunggu konfirmasi Pak Fitrah; usulan dalam dokumen ini bersifat provisional.
 
 ## 1.2 Tujuan
 
-1. Mengembangkan REST API CBT mandiri pada backend Ucademy.
-2. Mengurangi ketergantungan terhadap API CBT eksternal.
-3. Menyediakan API untuk pengelolaan ujian dan bank soal.
-4. Mendukung empat tipe soal dalam satu ujian.
-5. Mengimplementasikan mekanisme pembobotan dan penilaian.
-6. Menyediakan API untuk pelaksanaan dan pengumpulan ujian.
-7. Mengimplementasikan pemantauan ujian dasar berbasis aktivitas peramban.
-8. Menyediakan API hasil ujian dan riwayat aktivitas peserta.
-9. Menghasilkan backend yang terdokumentasi dan siap diintegrasikan dengan antarmuka frontend.
+1. Menghasilkan mesin CBT internal yang sepenuhnya menggantikan API CBT eksternal (tanpa panggilan keluar ke layanan CBT eksternal).
+2. Membangun dan menguji mesin tersebut di `cbt-api` + `cbt-frontend` tanpa mengubah `lms-backend`, `lms-frontend`, atau `lms-mobile`.
+3. Menyediakan *seam* migrasi yang jelas: pemetaan identitas, kursus/tugas, launch ujian, dan nilai ke struktur LMS produksi.
+4. Menjaga kontrak API yang stabil dan seragam sehingga adapter LMS kelak hanya menerjemahkan, bukan menebak.
+5. Menyediakan API untuk pengelolaan ujian dan bank soal, termasuk empat tipe soal dalam satu ujian.
+6. Mengimplementasikan pembobotan dan penilaian sesuai arahan yang sudah diterima; detail Q01–Q11 ditunda sampai dikonfirmasi.
+7. Menyediakan API untuk pelaksanaan, penyimpanan jawaban otomatis, dan pengumpulan ujian dengan waktu server.
+8. Mengimplementasikan pemantauan ujian dasar berbasis aktivitas peramban serta API hasil ujian dan riwayat aktivitas peserta.
+9. Menghasilkan REST API yang terdokumentasi dan dapat diuji bersama klien `cbt-frontend` pada fase pengujian ini.
 
 ## 1.3 Sasaran Pengguna API
 
+Aktor sistem CBT internal adalah **Instruktur, Peserta, dan Sistem**. Peran LMS (Dosen/Mahasiswa/Admin) belum aktif pada fase pengujian; pemetaannya disiapkan sebagai bagian dari migrasi.
 
-| Pengguna         | Kebutuhan                                              |
-| ---------------- | ------------------------------------------------------ |
-| Admin/Instruktur | Mengelola ujian, soal, penilaian, dan hasil            |
-| Peserta          | Mengakses ujian, mengirim jawaban, dan melihat hasil   |
-| Frontend Ucademy | Mengonsumsi endpoint CBT                               |
-| Sistem backend   | Memvalidasi proses bisnis dan menjaga konsistensi data |
+| Pengguna    | Kebutuhan                                                             |
+| ----------- | --------------------------------------------------------------------- |
+| Instruktur  | Mengelola ujian, soal, penilaian, dan hasil miliknya                  |
+| Peserta     | Mengakses ujian, mengirim jawaban, dan melihat hasil sesuai kebijakan |
+| Sistem      | Memvalidasi proses bisnis dan menjaga konsistensi data                |
+
+Klien `cbt-frontend` mengonsumsi endpoint `cbt-api` atas nama Instruktur atau Peserta; tidak ada konsumen dari aplikasi LMS pada fase ini.
 
 
 ---
@@ -56,7 +62,7 @@ Pengembangan dilakukan pada repositori backend Ucademy yang sudah tersedia agar 
 
 Pengembangan API mencakup:
 
-1. Audit dan pemanfaatan backend Ucademy.
+1. Audit kontrak produksi LMS sebagai acuan migrasi (pemetaan field, peran, dan nilai) tanpa mengubah repositori LMS.
 2. Integrasi autentikasi dan otorisasi.
 3. Manajemen ujian.
 4. Manajemen bank soal.
@@ -79,7 +85,7 @@ Hal-hal berikut tidak termasuk dalam pengembangan tahap ini:
 
 - Pengembangan antarmuka website CBT.
 - Pengembangan antarmuka aplikasi mobile.
-- Pengembangan sistem autentikasi baru.
+- Mengaktifkan mode autentikasi LMS pada fase pengujian (seam migrasi, belum dipakai).
 - Pengembangan sistem LMS secara keseluruhan.
 - Pengembangan kamera atau webcam pemantauan ujian.
 - Face recognition dan face detection.
@@ -90,7 +96,7 @@ Hal-hal berikut tidak termasuk dalam pengembangan tahap ini:
 - Pengembangan layanan CBT eksternal baru.
 - Pengembangan fitur lanjutan pemantauan ujian.
 
-**Ketentuan:** Pemantauan ujian dasar merupakan kebutuhan yang diarahkan pembimbing, tetapi peristiwa, konsekuensi, dan batas kemampuannya harus menunggu konfirmasi. Pengembangan tahap awal difokuskan pada backend REST API; tidak ada antarmuka frontend CBT dalam tahap ini. API CBT dikembangkan sebagai aplikasi dan basis data terpisah menggunakan data contoh terlebih dahulu; integrasi autentikasi/enrollment LMS belum termasuk pekerjaan yang telah dikonfirmasi untuk tahap awal.
+**Ketentuan:** Pemantauan ujian dasar merupakan kebutuhan yang diarahkan pembimbing, tetapi peristiwa, konsekuensi, dan batas kemampuannya harus menunggu konfirmasi. Fase pengujian mencakup REST API di `cbt-api` dan klien demonstrasi di `cbt-frontend`; keduanya dibangun terpisah dari repositori LMS. Integrasi ke LMS bukan bagian dari fase ini dan menjadi pekerjaan setelah pengujian selesai serta diizinkan secara eksplisit. Detail yang bergantung pada Q01–Q11 bersifat provisional dan belum diimplementasikan sebagai keputusan dosen.
 
 ---
 
@@ -118,43 +124,44 @@ Frontend hanya berperan sebagai konsumen API dan tidak menjadi sumber kebenaran 
 ## 3.2 Arsitektur Konseptual
 
 ```
-                  UCADEMY FRONTEND
-                         |
-                         | HTTP Request
-                         | JSON Response
-                         v
-                  UCADEMY REST API
-                         |
-              Middleware Autentikasi
-                         |
-               Middleware Otorisasi
-                         |
-                  CBT API Module
-                         |
-       +-----------------+------------------+
-       |                 |                  |
-       v                 v                  v
- Ujian          Sesi Pengerjaan Ujian        Proctoring
- Pengelolaan          Pengelolaan          Pengelolaan
-       |                 |                  |
-       v                 v                  v
- Question            Answer &            Proctor
- Pengelolaan          Submission          Events
-       |                 |
-       v                 v
-       +------------ Grading -------------+
-                         |
-                         v
-                    Exam Results
-                         |
-                         v
-                    UCADEMY DATABASE
+                CBT FRONTEND (cbt-frontend)
+                          |
+                          | HTTP / JSON (klien fase pengujian)
+                          v
+                   CBT REST API (cbt-api)
+                          |
+              Middleware Autentikasi Internal
+                          |
+         Middleware Otorisasi (instruktur/peserta)
+                          |
+                   CBT API Module
+                          |
+        +-----------------+------------------+
+        |                 |                  |
+        v                 v                  v
+  Ujian          Sesi Pengerjaan Ujian        Proctoring
+  Pengelolaan          Pengelolaan          Pengelolaan
+        |                 |                  |
+        v                 v                  v
+  Question            Answer &            Proctor
+  Pengelolaan          Submission          Events
+        |                 |
+        v                 v
+        +------------ Grading -------------+
+                          |
+                          v
+                     Exam Results
+                          |
+                          v
+                 CBT DATABASE (SQLite lokal)
 ```
+
+LMS tidak muncul sebagai jalur aktif dalam diagram ini; ia adalah target migrasi yang dipetakan terpisah.
 
 ## 3.3 Prinsip Arsitektur
 
-1. CBT menjadi modul internal backend Ucademy.
-2. Sistem menggunakan autentikasi Ucademy yang telah tersedia.
+1. CBT menjadi sistem internal yang dibangun di repositori `cbt-api`, bukan modul dari repositori LMS.
+2. Sistem menggunakan akun/login internal `cbt-api` (token `cbt_token`); mode `lms` hanya disiapkan sebagai seam migrasi dan belum diaktifkan.
 3. Data pengguna tidak diduplikasi tanpa kebutuhan.
 4. Seluruh proses bisnis utama dijalankan di backend.
 5. Setiap endpoint memiliki validasi dan otorisasi.
@@ -172,8 +179,8 @@ Teknologi berikut menjadi acuan awal dan harus diverifikasi terhadap konfigurasi
 | ------------------ | ---------------------------------------------- |
 | Kerangka Kerja backend  | Laravel 13                                     |
 | Bahasa Pemrograman | PHP 8.3                                        |
-| Database           | Mengikuti basis data Ucademy yang sudah berjalan |
-| Autentikasi     | Mengikuti mekanisme autentikasi Ucademy        |
+| Database           | SQLite lokal di `cbt-api` untuk fase pengujian; struktur LMS menjadi acuan migrasi |
+| Autentikasi     | Internal: `cbt-api` + Laravel Sanctum, token `cbt_token`; mode `lms` sebagai seam, belum aktif |
 | Protokol API       | REST API                                       |
 | Pertukaran Data      | JSON                                           |
 | Dokumentasi API  | OpenAPI / Swagger                              |
@@ -181,11 +188,13 @@ Teknologi berikut menjadi acuan awal dan harus diverifikasi terhadap konfigurasi
 | Kendali Versi    | Git                                            |
 
 
-Penggunaan pustaka tambahan harus mempertimbangkan kompatibilitas dengan dependensi yang telah digunakan backend Ucademy.
+Penggunaan pustaka tambahan harus mempertimbangkan kompatibilitas dengan dependensi yang digunakan di `cbt-api`, bukan diasumsikan mengikuti dependensi repositori LMS.
 
 ---
 
 # 5. Aktor dan Hak Akses
+
+Aktor sistem CBT internal terdiri atas **Instruktur, Peserta, dan Sistem**. Istilah Dosen/Mahasiswa/Admin milik LMS baru dipakai saat kontrak migrasi disusun, bukan pada fase pengujian ini.
 
 ## 5.1 Instruktur
 
@@ -236,21 +245,23 @@ Sistem memiliki tanggung jawab untuk:
 
 ## 6.1 Autentikasi dan Otorisasi
 
-**FR-API-001: Integrasi Autentikasi**
+**FR-API-001: Autentikasi Internal**
 
-API CBT harus menggunakan mekanisme autentikasi Ucademy yang sudah tersedia.
+Pada fase pengujian, `cbt-api` adalah satu-satunya sumber identitas. Pengguna login melalui `cbt-frontend`, menerima token `cbt_token` dari `cbt-api` (Laravel Sanctum), dan memakai token tersebut pada setiap permintaan API. Mode `internal` adalah default; instruktur dibuat lewat seeder/proses internal dan peserta memakai registrasi internal.
 
 **FR-API-002: Validasi Peran**
 
-API harus membedakan hak akses instruktur dan peserta.
+API harus membedakan hak akses `instruktur` dan `peserta`. Pemetaan ke peran LMS (`instruktur → Dosen`, `peserta → Mahasiswa`) dicatat sebagai acuan migrasi, bukan diterapkan pada fase ini.
 
-**FR-API-003: Validasi Pendaftaran**
+**FR-API-003: Validasi Pendaftaran Internal**
 
-Peserta hanya dapat mengakses ujian yang terkait dengan kursus singkat tempat peserta terdaftar.
+Peserta hanya dapat mengakses ujian pada kursus internal tempat peserta terdaftar. Data peserta dan kursus berasal dari `cbt-api`; autentikasi Ucademy dan login/enrollment LMS **tidak dipakai** sebagai kewajiban fase pengujian ini.
 
 **FR-API-004: Validasi Kepemilikan Data**
 
 Peserta hanya dapat mengambil dan mengubah data sesi pengerjaan miliknya sendiri.
+
+*Seam migrasi:* mode `lms` disiapkan tetapi belum aktif. Bila diizinkan kelak, `cbt-frontend` dapat membaca `user_token`/`user_role` LMS dan mengirimkannya sebagai Bearer dengan `VITE_CBT_AUTH_MODE=lms`. Cara `cbt-api` memvalidasi token LMS (langsung atau lewat gateway) adalah keputusan migrasi, bukan pekerjaan fase pengujian.
 
 ## 6.2 Pengelolaan Ujian
 
@@ -261,7 +272,7 @@ Instruktur dapat membuat ujian dengan data:
 - Judul.
 - Deskripsi.
 - Petunjuk.
-- kursus singkat ID.
+- ID kursus internal.
 - Waktu mulai.
 - Waktu berakhir.
 - Durasi.
@@ -383,7 +394,7 @@ Arahan pembimbing menyebut ujian memiliki pengaturan waktu, soal diacak, jawaban
 Peserta dapat memulai ujian apabila:
 
 - Sudah terautentikasi.
-- Memiliki enrollment yang valid.
+- Terdaftar pada kursus internal yang valid.
 - Ujian sudah dipublikasikan.
 - Jadwal ujian mengizinkan pengerjaan.
 - Jumlah sesi pengerjaan belum melebihi batas.
@@ -522,7 +533,7 @@ Catatan: Peristiwa dikirim oleh antarmuka frontend melalui peramban API dan dica
 
 # 7. Rancangan Endpoint API
 
-Endpoint berikut merupakan spesifikasi awal. Prefix, penamaan, status HTTP, dan struktur respons final harus disesuaikan dengan konvensi backend Ucademy.
+Endpoint berikut merupakan spesifikasi awal. Prefix, penamaan, status HTTP, dan struktur respons final mengikuti konvensi `cbt-api`; format LMS dipetakan oleh adapter saat migrasi, bukan diubah pada fase pengujian ini.
 
 Jalur dasar konseptual:
 
@@ -737,7 +748,7 @@ Daftar berikut merupakan kebutuhan entitas konseptual. Sebelum membuat migration
 
 ## 11.1 Keamanan
 
-- Menggunakan autentikasi Ucademy.
+- Menggunakan autentikasi internal `cbt-api` (token `cbt_token`, Laravel Sanctum).
 - Menerapkan middleware otorisasi.
 - Memvalidasi kepemilikan sumber daya.
 - Melindungi kunci jawaban.
@@ -884,11 +895,11 @@ Menguji:
 
 Menguji integrasi CBT dengan:
 
-- Autentikasi Ucademy.
-- Peran dan izin.
-- kursus singkat.
-- Pendaftaran.
-- Database.
+- Autentikasi internal `cbt-api` (token `cbt_token`).
+- Peran `instruktur`/`peserta` dan izinnya.
+- Kursus internal.
+- Pendaftaran internal.
+- Database SQLite `cbt-api`.
 - File storage.
 
 ---
@@ -976,7 +987,7 @@ Hasil yang wajib dihasilkan dari pengembangan API CBT:
 
 Pengembangan API CBT dinyatakan selesai apabila:
 
-1. API CBT telah terintegrasi dengan backend Ucademy.
+1. Mesin CBT internal berjalan di `cbt-api`, tidak memanggil API CBT eksternal, dan tidak mengubah repositori LMS.
 2. Autentikasi dan otorisasi berjalan.
 3. Ujian dapat dibuat, diubah, dan dipublikasikan.
 4. Sistem mendukung empat jenis soal.
@@ -1012,14 +1023,14 @@ Butir di bawah tetap terbuka. Jangan menetapkan nilai bawaan atau mengimplementa
 | 9   | Apakah keluar layar penuh hanya dicatat atau memengaruhi status ujian?       | Kebijakan sesi pengerjaan                        |
 | 10  | Kapan pewaktu dimulai, kapan sesi pengerjaan berakhir, dan bagaimana pengumpulan otomatis bekerja? | Timer dan pengumpulan                  |
 | 11  | Apakah opsi jawaban ikut diacak, dan bagaimana urutan dipertahankan saat melanjutkan? | Penyajian soal dan melanjutkan             |
-| 12  | Apakah fase penelitian memerlukan login/enrollment LMS atau cukup data uji dan integrasi terdokumentasi? | Batas penelitian dan otorisasi |
 
+**Catatan:** Q01–Q11 masih terbuka; seluruh usulan dalam PRD ini dan catatan konsultasi bersifat **provisional**, bukan keputusan Pak Fitrah. Butir 12 lama tentang login/enrollment LMS **tidak lagi diajukan** — ia diubah menjadi pertanyaan migrasi pada 4 Desember 2026 (sumber: penulis skripsi), bukan penghalang fase pengujian. Lihat [`docs/cbt-requirements-matrix.md`](docs/cbt-requirements-matrix.md).
 
 ---
 
 # 18. Batas Keberhasilan Tahap Ini
 
-Target utama pengembangan adalah menghasilkan backend CBT yang dapat digunakan secara independen melalui REST API.
+Target utama pengembangan adalah menghasilkan mesin CBT internal yang dapat diuji secara terpisah melalui REST API `cbt-api` bersama klien `cbt-frontend`, tanpa mengubah repositori LMS.
 
 Tahap ini tidak menargetkan penyelesaian antarmuka pengguna atau integrasi visual antarmuka frontend.
 
@@ -1030,10 +1041,10 @@ Keberhasilan tahap ini dibuktikan melalui:
 - Proses bisnis yang tervalidasi.
 - Pengujian API.
 - Dokumentasi API.
-- Bukti integrasi dengan backend Ucademy.
+- Bukti seam/kontrak migrasi yang terdokumentasi (tanpa mengubah repositori LMS pada fase ini).
 
-Dengan tercapainya target tersebut, backend CBT dinyatakan siap menjadi fondasi integrasi antarmuka frontend Ucademy.
+Dengan tercapainya target tersebut, CBT internal dinyatakan siap diuji lebih lanjut dan dipindahkan ke LMS setelah perubahan LMS diizinkan secara eksplisit.
 
 ---
 
-**Dokumen ini merupakan PRD khusus pengembangan REST API CBT mandiri oleh Irgi Febryansyah sebagai bagian dari penelitian skripsi. Seluruh implementasi harus mengacu pada kebutuhan yang telah dikonfirmasi dan hasil audit repositori backend Ucademy.**
+**Dokumen ini merupakan PRD pengembangan REST API CBT internal pengganti layanan eksternal oleh Irgi Febryansyah sebagai bagian dari penelitian skripsi. Seluruh implementasi fase pengujian mengacu pada kebutuhan yang telah dikonfirmasi; audit kode produksi LMS dipakai hanya sebagai acuan kontrak migrasi, bukan untuk mengubah repositori LMS pada fase ini.**
