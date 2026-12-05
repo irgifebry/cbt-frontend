@@ -54,5 +54,5 @@ Pemetaan inti, verbatim: `instruktur→Dosen`, `peserta→Mahasiswa`; `users.id`
 - [Peta integrasi LMS–CBT](peta-integrasi-lms-cbt.md) — **referensi migrasi aktif**; analisis penulis, bukan keputusan pembimbing.
 - `cbt-frontend/docs/cakupan-seluruh-cbt.md` — cakupan kanonik dan status implementasi.
 - `docs/superpowers/specs/2026-12-04-cbt-independen-design.md` (workspace) — desain Bab 8.2–8.5 yang menjadi sumber seam.
-- `docs/cbt-requirements-matrix.md` — status Q01–Q12 dan arahan pembimbing.
+- `docs/cbt-requirements-matrix.md` — status Q01–Q11 dan Q12 sebagai pertanyaan migrasi, serta arahan pembimbing.
 - `CBT-API.md` — PRD CBT internal, Bab 7 (kontrak), Bab 17 (keputusan terbuka), Bab 18 (kriteria).

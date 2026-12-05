@@ -134,4 +134,4 @@ Tidak ada langkah di atas yang dijalankan sekarang.
 - [Matriks kebutuhan](cbt-requirements-matrix.md) — Q01–Q11 terbuka, usulan provisional, dan Q12 sebagai pertanyaan migrasi.
 - [Lembar konsultasi satu halaman](lembar-konsultasi-cbt.md) — 11 butir terbuka; butir 12 lama kini pertanyaan migrasi.
 - [PRD CBT internal](../CBT-API.md) — Bab 5 (aktor), Bab 6.1 (autentikasi internal), Bab 17 (Q01–Q11), Bab 18 (batas keberhasilan fase pengujian).
-- [Diagram cakupan](diagram-cakupan.html) — tidak diregenerasi pada revisi arah 4 Desember 2026; tiga zona (skripsi, LMS, belum dibuat) tetap relevan, dengan zona LMS kini dipakai sebagai acuan migrasi, Q01–Q11 terbuka, dan Q12 menjadi pertanyaan migrasi.
+- [Diagram cakupan](diagram-cakupan.html) — diregenerasi 4 Desember 2026: dua blok produk CBT internal (`cbt-api` + `cbt-frontend`) sebagai cakupan utama, LMS sebagai target migrasi bersaris putus-putus yang **belum diintegrasikan, menunggu pengujian**, serta zona layanan/API eksternal yang tidak dipakai. Versi [PNG](diagram-cakupan.png) dan [SVG](diagram-cakupan.svg).
