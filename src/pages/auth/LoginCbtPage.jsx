@@ -46,8 +46,17 @@ export default function LoginCbtPage() {
       // /me dipanggil lewat interceptor Bearer: membuktikan token CBT dipakai.
       const profil = await cbtApi.get("/me");
       const peranProfil = profil?.data?.data?.role;
-      if (!peranDiizinkan(peranProfil, DAFTAR_PERAN)) {
-        throw new Error("Profil CBT tidak valid");
+
+      // /me adalah sumber kebenaran peran. Guard rute membaca `cbt_peran` yang
+      // disimpan saat login, jadi jika peran /me berbeda, tujuan navigasi akan
+      // langsung dipantulkan guard. Hentikan, hapus sesi, laporkan peran invalid.
+      if (
+        !peranDiizinkan(peranProfil, DAFTAR_PERAN) ||
+        peranProfil !== peran
+      ) {
+        hapusSesiCbt(window.localStorage);
+        setPesanError("Peran CBT tidak valid.");
+        return;
       }
 
       navigate(tujuanPeran(peranProfil), { replace: true });
