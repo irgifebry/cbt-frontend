@@ -38,7 +38,16 @@ Ringkasan untuk keperluan skripsi — batas cabang, keputusan arsitektur, status
 
 Salin `.env.example` menjadi `.env`, lalu atur:
 
-- `VITE_CBT_API_BASE_URL` — URL dasar API CBT (nilai contoh: `http://127.0.0.1:8001/api`). Klien HTTP terpisah di `src/config/cbtApi.js` memakai variabel ini dan **tidak** memasang interceptor Bearer, karena identitas peserta pada fase ini masih menggunakan ID sampel, bukan token LMS.
+- `VITE_CBT_API_BASE_URL` — URL dasar API CBT (nilai contoh: `http://127.0.0.1:8000/api`). Klien HTTP terpisah di `src/config/cbtApi.js` memakai variabel ini dan memasang header `Authorization: Bearer <cbt_token>` dari sesi CBT sendiri.
+- `VITE_CBT_AUTH_MODE` — `internal` (default) memakai `cbt_token`/`cbt_peran` dari `src/lib/sesiCbt.js`. Cabang `lms` hanya *seam* migrasi yang membaca `user_token` dan **belum diaktifkan/diuji**; alur CBT tidak boleh memakai `user_token`/`user_role` LMS.
+
+### Autentikasi internal untuk pengujian
+
+Pintu masuk CBT adalah `/cbt/login` (`/` mengarah ke sana). Halaman ini memanggil `POST /api/login` di `cbt-api`, menyimpan `cbt_token` dan `cbt_peran` lewat `simpanSesiCbt()` **hanya saat respons sukses**, lalu memanggil `GET /api/me` dengan Bearer untuk memverifikasi token dan mengarahkan ke `/cbt` (peserta) atau `/dosen/cbt/ujian` (instruktur). Login gagal menampilkan pesan dari server dan tidak menyimpan token.
+
+Rute `/cbt/*` dan `/dosen/cbt/*` dijaga `ProtectedRouteCbt`: tanpa sesi diarahkan ke `/cbt/login`; peran yang tidak sesuai diarahkan ke halaman sesuai perannya. Kunci yang dipakai adalah `cbt_token` dan `cbt_peran` di `localStorage` — **bukan** `user_token`/`user_role` milik LMS. `src/config/api.js` (client LMS lama) tidak diubah.
+
+Autentikasi ini **hanya untuk pengujian internal**: `cbt-api` adalah satu-satunya sumber identitas pada fase ini dan mode `lms` belum aktif. Ini bukan autentikasi produksi dan tidak mengubah alur `link_cbt`/`token_cbt`/`nilai_cbt`. Batasan demo yang masih ada: respons profil/peran yang malformed menampilkan pesan koneksi generik; rute yang tidak dikenal masih dialihkan ke `/login-admin` (login LMS lama); layout instruktur masih memakai `ProfileProvider` LMS yang memanggil `/profile` dengan `user_token`, sehingga profil kosong pada sesi CBT murni. Rincian, skenario uji, dan bukti tampilan ada di [catatan skripsi](docs/cbt-ui-catatan-skripsi.md) dan [bukti verifikasi](docs/bukti-verifikasi-cbt-ui.md).
 
 ### Adapter data dan rute
 
@@ -64,9 +73,9 @@ Jawaban disimpan dengan debounce 800 ms per soal. Tombol **Kumpulkan** mengosong
 
 ### Verifikasi lokal
 
-Laporan uji end-to-end browser: [22 skenario 28 November–4 Desember 2026](docs/e2e-browser-28-11-2026.md). Data contoh: 10 soal campuran empat tipe; state lama 3 soal di sessionStorage otomatis dimigrasikan. Navigasi soal berupa card sidebar dengan penanda aktif hijau, sudah dijawab hijau muda, belum dijawab kuning; tombol **Kumpulkan** hanya muncul pada soal terakhir. Sisa waktu hanya dihitung mundur untuk tampilan; tidak ada auto-submit atau expiry (Q10).
+Laporan uji end-to-end browser: [22 skenario 28 November–4 Desember 2026](docs/e2e-browser-28-11-2026.md). Data contoh: 10 soal campuran empat tipe; state lama 3 soal di sessionStorage otomatis dimigrasikan. Navigasi soal berupa card sidebar dengan penanda aktif hijau, sudah dijawab hijau muda, belum dijawab kuning; tombol **Kumpulkan** hanya muncul pada soal terakhir. Sisa waktu hanya dihitung mundur untuk tampilan; tidak ada auto-submit atau expiry (Q10). Untuk alur login/guard, jalankan `cbt-api` terlebih dahulu; bukti login gagal, login peserta sukses, dan login instruktur ada di [lampiran catatan skripsi](docs/cbt-ui-catatan-skripsi.md#8-lampiran-tampilan) serta [bukti verifikasi](docs/bukti-verifikasi-cbt-ui.md).
 
-Jalankan dari direktori `lms-frontend/`:
+Jalankan dari direktori `cbt-frontend/`:
 
 ```bash
 npm install

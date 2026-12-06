@@ -4,6 +4,8 @@
 **Workspace kode:** `/Volumes/Backup/Irgi/NyobaNyobaBikinAplikasiWeb/U-Cademy/lms-frontend-cbt-ui`
 **Lingkup:** empat temuan Important dari review seluruh cabang. Tidak ada perubahan `lms-backend`, `lms-mobile`, `cbt-api`, `package.json`, `package-lock.json`, alur `link_cbt`/`token_cbt`/`nilai_cbt`, atau perilaku Q01–Q12.
 
+> **Catatan pembacaan:** angka 22/22, 37/37, dan 54/54 di bagian bertanggal di bawah adalah jumlah uji pada tanggal masing-masing. Jumlah terbaru setelah helper sesi/otorisasi CBT dan login internal adalah **62/62** — lihat bagian terakhir, [Autentikasi internal frontend](#autentikasi-internal-frontend--46-desember-2026).
+
 ## Ringkasan komit
 
 | SHA singkat | Subjek |
@@ -578,3 +580,57 @@ Menindaklanjuti feedback bahwa 10 tombol dalam satu kolom terlalu panjang, `<nav
 Menindaklanjuti feedback, tombol **Selanjutnya** pada soal sebelum terakhir kini memakai `border`/`bg` `#167A61`, teks putih, hover `#0E5C46`. Ini menjaga satu aksi utama per layar: **Selanjutnya** hijau sampai soal 9, lalu **Kumpulkan** hijau di soal 10. **Sebelumnya** tetap netral. Kontras putih/#167A61 terukur 5.26:1.
 
 Browser: latar `rgb(22, 122, 97)`, teks `rgb(255, 255, 255)`, lebar 122 px; pada soal 10 tombol disabled dengan `opacity: 0.5`. Semua screenshot bukti yang menampilkan tombol lama sudah ditimpa dengan tampilan terbaru. Test tetap **54/54 lulus**, build sukses.
+
+---
+
+## Autentikasi internal frontend — 4/6 Desember 2026
+
+**Lingkup:** rencana `docs/superpowers/plans/2026-12-04-cbt-independen-frontend.md`, Task 1–3. Klien web memakai akun/token `cbt-api`, bukan sesi LMS. Kunci yang dipakai adalah `cbt_token` dan `cbt_peran`; `user_token`/`user_role` **tidak dipakai** alur CBT. Mode `lms` hanya *seam* migrasi lewat `VITE_CBT_AUTH_MODE` dan **belum diaktifkan/diuji**. Q01–Q11 tetap terbuka, halaman hasil tidak diaktifkan, dan tidak ada perubahan pada `lms-backend/`, `lms-frontend/`, `lms-mobile/`, atau alur `link_cbt`/`token_cbt`/`nilai_cbt`.
+
+### Perintah dan hasil (dijalankan sekali dari `cbt-frontend/`)
+
+```bash
+node --test src/lib/*.test.js src/services/cbt/*.test.js
+npm run build
+```
+
+```
+ℹ tests 62
+ℹ pass 62
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+✓ 2282 modules transformed.
+✓ built in 1.86s
+```
+
+Peringatan `[plugin builtin:vite-reporter] Some chunks are larger than 500 kB` sudah ada sebelumnya dan bukan regresi. Gate lint ter-scoped yang dijalankan saat kode auth ditulis (Task 2): `npx eslint src/config/cbtApi.js src/pages/auth/LoginCbtPage.jsx src/components/routes/ProtectedRouteCbt.jsx src/App.jsx` → tanpa keluaran, kode keluar 0. Perubahan Task 3 hanya dokumentasi, sehingga lint kode tidak diulang; `npm run lint` penuh tetap tidak dipakai karena ~103 error lama di luar CBT.
+
+### Skenario browser (dengan `cbt-api` dan akun seeder internal berjalan)
+
+| Skenario | Hasil |
+|---|---|
+| Login dengan kata sandi salah | Alert "Email atau kata sandi tidak valid."; `localStorage.getItem("cbt_token") === null` dan `cbt_peran === null`; pesan berasal dari server (tidak dipetakan dua kali). |
+| Login peserta sukses | Jaringan mencatat `POST /api/login` 200 lalu `GET /api/me` 200 dengan header Bearer `cbt_token`; URL `/cbt`; `cbt_token` terisi, `cbt_peran = peserta`, `user_token = null`. |
+| Peserta membuka `/dosen/cbt/ujian` | `ProtectedRouteCbt` mengalihkan ke `/cbt`; peserta tidak dapat mengakses rute instruktur. |
+| Login instruktur sukses | URL `/dosen/cbt/ujian`; `cbt_peran = instruktur`. |
+| Uji murni sesi/otorisasi | `simpanSesiCbt` memakai `cbt_token`/`cbt_peran` dan tidak menulis `user_token`/`user_role`; `hapusSesiCbt` menghapus token dan peran; `peranDiizinkan` menolak peran bukan anggota daftar. |
+
+### Bukti tampilan
+
+| Layar | Screenshot |
+|---|---|
+| Login CBT — kata sandi salah | [2026-12-04-login-cbt-gagal.png](screenshots/2026-12-04-login-cbt-gagal.png) |
+| Login CBT — peserta sukses | [2026-12-04-login-cbt-sukses.png](screenshots/2026-12-04-login-cbt-sukses.png) |
+| Login CBT — instruktur sukses | [2026-12-04-login-cbt-instruktur.png](screenshots/2026-12-04-login-cbt-instruktur.png) |
+
+Ketiga berkas juga dirujuk di [lampiran catatan skripsi](cbt-ui-catatan-skripsi.md#8-lampiran-tampilan).
+
+### Keterbatasan yang diketahui (bukan diperbaiki di Task 3)
+
+1. Respons profil/peran yang malformed (login atau `/me`) menampilkan pesan koneksi generik "Gagal terhubung ke layanan CBT", bukan pesan spesifik.
+2. Rute catch-all masih mengarah ke `/login-admin` (halaman login LMS lama), bukan `/cbt/login`.
+3. Layout instruktur masih memakai `ProfileProvider` LMS yang memanggil `/profile` dengan `user_token`; pada sesi CBT murni panggilan gagal dan profil tampil kosong. Ini sengaja dibiarkan agar konsumen LMS lama tidak rusak.
+
+Autentikasi ini **hanya untuk pengujian internal** di `cbt-api`; bukan autentikasi produksi dan bukan bukti integrasi LMS. Mode `lms` masih nonaktif.

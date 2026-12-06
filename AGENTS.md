@@ -6,7 +6,8 @@ Panduan untuk agen AI yang bekerja di repositori `cbt-frontend` (antarmuka web C
 
 - Repo: `github.com/irgifebry/cbt-frontend`, dibuat 26 November 2026 dari salinan aplikasi `lms-frontend` + fitur CBT.
 - Tujuan: **media demonstrasi skripsi**, bukan produksi. Memakai mock adapter, ID contoh, dan `sessionStorage`.
-- Backend `cbt-api` adalah repo terpisah dan saat ini hanya memiliki `GET /api/health`; endpoint bisnis belum ada.
+- Backend `cbt-api` adalah repo terpisah: `GET /api/health` dan endpoint auth internal `/register`, `/login`, `/logout`, `/me` untuk pengujian; endpoint bisnis ujian belum ada.
+- **Identitas alur CBT** berasal dari akun internal `cbt-api` lewat `/cbt/login`. Kunci sesi `cbt_token`/`cbt_peran` (`src/lib/sesiCbt.js`) disimpan di `localStorage`; **`user_token`/`user_role` LMS tidak dipakai** alur CBT. `VITE_CBT_AUTH_MODE=internal` adalah default; cabang `lms` hanya *seam* migrasi, **belum diaktifkan/diuji**. Autentikasi ini **hanya untuk pengujian**, bukan produksi.
 - **Arah 4 Desember 2026** (sumber: penulis skripsi): CBT internal **pengganti layanan/API CBT eksternal**, fully internal, dibangun dan diuji terpisah di `cbt-api` + `cbt-frontend`; bukan platform kursus lengkap. Q01–Q11 tetap terbuka dan usulannya **provisional**. **Q12 adalah pertanyaan migrasi** ke LMS setelah pengujian, bukan penghalang fase ini.
 - **Pak Fitrah adalah dosen pembimbing.** Jangan menulis usulan catatan konsultasi sebagai keputusan beliau.
 - Alur lama `link_cbt` / `token_cbt` / `nilai_cbt` di LMS tetap berfungsi; UI ini **tidak** menggantikannya.
@@ -20,6 +21,8 @@ Panduan untuk agen AI yang bekerja di repositori `cbt-frontend` (antarmuka web C
 5. Jangan mengubah `lms-backend/`, `lms-frontend/`, `lms-mobile/`, atau `cbt-api/` dari repo ini.
 6. Jangan mengaktifkan halaman hasil/publikasi hasil sebelum Q04 diputuskan. Jangan menambah peringatan, penghentian, atau penalti proctoring sebelum Q08/Q09 diputuskan.
 7. Jangan diam-diam menormalisasi bobot di bawah 100 (Q02), menambah aturan attempt (Q03), atau memvalidasi format unggahan (Q06).
+8. Jangan memakai `user_token`/`user_role` LMS untuk alur CBT dan jangan mengaktifkan `VITE_CBT_AUTH_MODE=lms` tanpa izin eksplisit. Jangan menyebut autentikasi internal ini sebagai autentikasi produksi.
+9. Jangan mengubah halaman login LMS lama, rute catch-all `/login-admin`, atau `ProfileProvider` layout dosen tanpa izin: mengubahnya dapat merusak konsumen LMS yang masih ada.
 
 ## Perintah
 
@@ -36,7 +39,10 @@ Jika `npm ci` gagal karena izin cache npm (`EACCES`), pakai ulang `node_modules`
 ## Struktur penting
 
 - `src/config/api.js` — client LMS lama (jangan diubah).
-- `src/config/cbtApi.js` — client kedua ke `cbt-api` (belum dipakai karena endpoint belum ada).
+- `src/config/cbtApi.js` — client kedua ke `cbt-api`; interceptor Bearer memilih token dari `bacaSesiCbt(localStorage)` pada mode `internal` (default), atau `user_token` hanya pada cabang `lms` yang belum aktif. Endpoint auth (`/login`, `/me`) dipakai halaman login; endpoint bisnis lain belum ada.
+- `src/lib/sesiCbt.js` — sesi CBT murni (`cbt_token`/`cbt_peran`); `src/lib/otorisasiCbt.js` — `peranDiizinkan`.
+- `src/pages/auth/LoginCbtPage.jsx` — login internal (`POST /login`, verifikasi `/me`, simpan sesi hanya saat sukses).
+- `src/components/routes/ProtectedRouteCbt.jsx` — guard `/cbt/*` (peserta) dan `/dosen/cbt/*` (instruktur).
 - `src/services/cbt/index.js` — titik ganti `cbtAdapter` dari mock ke HTTP.
 - `src/lib/` — logika murni: `autosave.js`, `bobot.js`, `cbtErrors.js`, `proctorEvents.js`, `jawabanUpload.js` (normalisasi `File` jadi nama berkas), `navigasiSoal.js` (tombol Kumpulkan di soal terakhir + status sidebar), `waktuUjian.js` (hitung mundur tampilan), `migrasiStateCbt.js` (state lama 3 soal naik ke 10).
 - `src/pages/peserta/`, `src/pages/dosen/cbt/` — layar CBT.
@@ -44,7 +50,9 @@ Jika `npm ci` gagal karena izin cache npm (`EACCES`), pakai ulang `node_modules`
 
 ## Verifikasi terakhir
 
-54/54 test murni lulus, build lulus, uji end-to-end Orca CLI/`agent-browser` berhasil, dan 22 skenario browser 28 Nov–4 Des semua lulus; tombol Selanjutnya hijau sebagai aksi utama; navigasi 10 soal memakai grid 4 kolom; 10 soal contoh campuran empat tipe; navigasi sidebar berstatus, tombol Kumpulkan hanya di soal terakhir, sisa waktu dihitung mundur sebagai tampilan (lihat `docs/e2e-browser-28-11-2026.md`). Bukti: `docs/bukti-verifikasi-cbt-ui.md` dan `docs/screenshots/`.
+62/62 test murni lulus, build lulus, uji end-to-end Orca CLI/`agent-browser` berhasil, dan 22 skenario browser 28 Nov–4 Des semua lulus; tombol Selanjutnya hijau sebagai aksi utama; navigasi 10 soal memakai grid 4 kolom; 10 soal contoh campuran empat tipe; navigasi sidebar berstatus, tombol Kumpulkan hanya di soal terakhir, sisa waktu dihitung mundur sebagai tampilan (lihat `docs/e2e-browser-28-11-2026.md`). E2E login internal: login gagal tidak menyimpan `cbt_token`; peserta dialihkan dari rute instruktur; instruktur masuk ke `/dosen/cbt/ujian` dengan `cbt_peran = instruktur`; `user_token` tetap null. Bukti: `docs/bukti-verifikasi-cbt-ui.md`, `docs/cbt-ui-catatan-skripsi.md` (lampiran tiga screenshot login), dan `docs/screenshots/`.
+
+Batasan demo autentikasi (sengaja tidak diperbaiki): respons profil/peran malformed memakai pesan koneksi generik; catch-all masih ke `/login-admin`; layout instruktur memakai `ProfileProvider` LMS yang memanggil `/profile` dengan `user_token`, sehingga profil kosong pada sesi CBT murni.
 
 ## Kewajiban pembaruan menyeluruh
 

@@ -82,7 +82,7 @@ Peran Dosen/Mahasiswa/Admin milik LMS **belum aktif** pada fase pengujian; pemet
 | Verifikasi lokal | Selesai | `cbt-api/scripts/verify-local.sh` (CI GitHub dihapus 28 Nov 2026 karena akun terkunci billing) |
 | Migrasi tabel CBT | Selesai sebagai *schema skeleton* — tanpa kebijakan Q01–Q11 | `../../cbt-api/database/migrations/2026_11_28_000001_create_cbt_schema_skeleton.php`, `../../cbt-api/tests/Feature/CbtSchemaSkeletonTest.php` (workspace) |
 | Endpoint bisnis (ujian, soal, attempt, jawaban, nilai, hasil, proctor) | **Belum** | Hanya rancangan PRD Bab 7 |
-| Autentikasi internal (`cbt_token`, akun Instruktur/Peserta) | **Belum** | Arah internal ditetapkan 4 Des 2026; mode `lms` hanya *seam* migrasi, belum diaktifkan |
+| Autentikasi internal (`cbt_token`, akun Instruktur/Peserta) | **Selesai untuk pengujian** | Endpoint `/register`, `/login`, `/logout`, `/me` (Sanctum, akun seeder internal). Mode `lms` hanya *seam* migrasi, belum diaktifkan; ini bukan autentikasi produksi |
 
 ### 3.2 `cbt-frontend` — antarmuka web (repo ini)
 
@@ -101,9 +101,11 @@ Peran Dosen/Mahasiswa/Admin milik LMS **belum aktif** pada fase pengujian; pemet
 | Monitoring attempt + riwayat proctor | Selesai | Tanpa label kecurangan/tindakan otomatis |
 | Penilaian manual esai/dokumen | Selesai | Nilai kosong ditolak; tidak ada penilaian PG otomatis (Q01) |
 | Halaman hasil / publikasi hasil | **Sengaja tidak diaktifkan** | Menunggu Q04 |
-| Client HTTP ke `cbt-api` | Disiapkan | `src/config/cbtApi.js`; belum dipakai karena endpoint bisnis belum ada |
+| Client HTTP ke `cbt-api` | Selesai (auth) | `src/config/cbtApi.js` memasang interceptor Bearer dari sesi CBT; endpoint bisnis lain belum ada sehingga data ujian tetap mock |
+| Login CBT internal (`/cbt/login`) | Selesai (demo) | `POST /api/login` + `GET /api/me`; `cbt_token`/`cbt_peran` disimpan hanya saat sukses, login gagal tidak menyimpan token, pesan error dari server ditampilkan; khusus pengujian, mode `lms` tidak aktif |
+| Guard rute CBT | Selesai | `ProtectedRouteCbt` memakai `bacaSesiCbt()` + `peranDiizinkan()` untuk `/cbt/*` (peserta) dan `/dosen/cbt/*` (instruktur); tanpa sesi → `/cbt/login`, peran salah → halaman sesuai peran; tidak memakai `user_token`/`user_role` LMS |
 | Autentikasi/enrollment LMS | **Belum** | Bukan target fase pengujian — Q12 kini pertanyaan migrasi (lihat §7 dan peta integrasi) |
-| Verifikasi | Selesai | 54/54 test murni, build, lint ter-scoped, E2E Orca CLI + agent-browser; 22 skenario browser 28 Nov–4 Des (semua lulus) |
+| Verifikasi | Selesai | 62/62 test murni, build, lint ter-scoped, E2E Orca CLI + agent-browser; 22 skenario browser 28 Nov–4 Des (semua lulus); E2E login peserta/instruktur + login gagal 4 Des 2026 dengan tiga screenshot (lihat [bukti verifikasi](bukti-verifikasi-cbt-ui.md)) |
 
 ### 3.3 Jalur LMS lama — acuan migrasi, tidak lagi dipakai untuk CBT
 
@@ -126,7 +128,7 @@ Peran Dosen/Mahasiswa/Admin milik LMS **belum aktif** pada fase pengujian; pemet
 | Penilaian otomatis + manual | `/attempts/{id}/grading...` | Belum ada | Manual saja (mock); aturan Q01 provisional |
 | Hasil ujian | `/attempts/{id}/result`, `/assessments/{id}/results` | Belum ada | Sengaja nonaktif (Q04) |
 | Pemantauan ujian | `/attempts/{id}/proctor-events` | Belum ada | Pencatatan browser (mock); konsekuensi Q08/Q09 provisional |
-| Autentikasi + otorisasi | Akun internal `cbt-api` dengan token `cbt_token`; mode `lms` sebagai *seam* migrasi (Q12 kini pertanyaan migrasi) | Belum ada | Token contoh; tidak untuk produksi |
+| Autentikasi + otorisasi | Akun internal `cbt-api` dengan token `cbt_token`; mode `lms` sebagai *seam* migrasi (Q12 kini pertanyaan migrasi) | Endpoint auth internal `/register`, `/login`, `/logout`, `/me` tersedia untuk pengujian; otorisasi endpoint bisnis belum ada | Login `/cbt/login`, guard peran, sesi `cbt_token`/`cbt_peran`; **bukan** sesi LMS; hanya pengujian, bukan produksi |
 
 ---
 
@@ -191,8 +193,8 @@ Peta alur user dan kontrak LMS produksi: [peta integrasi LMS–CBT — referensi
 **Keputusan penulis (bukan dosen):**
 - Web-first, UI di `cbt-frontend`, alur peserta + instruktur; masih usulan karena Q05 terbuka.
 - **Pendekatan A (tunggal):** UI → `cbt-api` langsung lewat client kedua (`VITE_CBT_API_BASE_URL`) dengan ID contoh. Pendekatan B via `lms-backend` **tidak lagi dipakai**; pemetaan LMS dibahas sebagai migrasi di peta integrasi, bukan jalur yang dibangun sekarang.
-- `cbt-api` satu-satunya sumber identitas pada fase pengujian: akun internal dengan token `cbt_token`; mode `lms` (`user_token`/`user_role`) hanya *seam* migrasi, **belum diaktifkan**.
-- Mock adapter dipakai sampai endpoint bisnis ada; state disimpan di `sessionStorage`.
+- `cbt-api` satu-satunya sumber identitas pada fase pengujian: akun internal dengan token `cbt_token`; mode `lms` (`user_token`/`user_role`) hanya *seam* migrasi, **belum diaktifkan**. Klien menyimpan sesi di kunci `cbt_token`/`cbt_peran` dan memilih sumber token lewat `VITE_CBT_AUTH_MODE` (`internal` default; cabang `lms` tidak diuji).
+- Mock adapter dipakai untuk data ujian sampai endpoint bisnis ada; state disimpan di `sessionStorage`. Identitas peserta/instruktur pada alur login berasal dari akun internal `cbt-api`, bukan ID contoh LMS.
 - Tidak mengubah `lms-backend`, `lms-frontend`, `lms-mobile`, atau alur `link_cbt`/`token_cbt`/`nilai_cbt`.
 
 **Urutan kerja fase pengujian (sebelum migrasi):**
@@ -212,7 +214,7 @@ Peta alur user dan kontrak LMS produksi: [peta integrasi LMS–CBT — referensi
 
 PRD menargetkan mesin CBT internal yang dapat diuji secara terpisah melalui REST API `cbt-api` bersama klien `cbt-frontend`, **tanpa mengubah repositori LMS**. Targetnya: endpoint berfungsi, basis data dan relasi konsisten, proses bisnis tervalidasi, pengujian API, dokumentasi API, dan bukti *seam*/kontrak migrasi yang terdokumentasi.
 
-**Realisasi saat ini:** dokumentasi, pengujian fondasi, dan skema fisik skeleton terpenuhi; sebagian bukti *seam* migrasi sudah ada ([peta integrasi](peta-integrasi-lms-cbt.md), [kontrak migrasi](kontrak-migrasi-lms.md)); endpoint bisnis dan autentikasi internal **belum** terpenuhi. UI demo tidak dapat dihitung sebagai pengganti kriteria tersebut. Integrasi LMS bukan target fase ini.
+**Realisasi saat ini:** dokumentasi, pengujian fondasi, skema fisik skeleton, dan autentikasi internal untuk pengujian terpenuhi; sebagian bukti *seam* migrasi sudah ada ([peta integrasi](peta-integrasi-lms-cbt.md), [kontrak migrasi](kontrak-migrasi-lms.md)); **endpoint bisnis masih belum** terpenuhi. Autentikasi internal dan UI demo tidak dapat dihitung sebagai pengganti kriteria endpoint bisnis. Integrasi LMS bukan target fase ini.
 
 ---
 
@@ -220,7 +222,9 @@ PRD menargetkan mesin CBT internal yang dapat diuji secara terpisah melalui REST
 
 | Pernyataan | Benar? |
 |---|---|
-| CBT siap produksi | **Tidak** — mock, tanpa auth dan endpoint bisnis |
+| CBT siap produksi | **Tidak** — data ujian mock, autentikasi internal baru untuk pengujian, endpoint bisnis belum ada |
+| Klien CBT memakai sesi LMS (`user_token`/`user_role`) | **Tidak** — alur CBT memakai `cbt_token`/`cbt_peran`; cabang `VITE_CBT_AUTH_MODE=lms` hanya *seam* yang belum diaktifkan/diuji |
+| Autentikasi CBT adalah autentikasi produksi | **Tidak** — akun dan token internal `cbt-api` hanya untuk pengujian terpisah sebelum migrasi |
 | CBT internal menggantikan layanan eksternal pada fase pengujian | **Ya, sebagai arah** — fully internal, tanpa panggilan ke API CBT eksternal; diuji terpisah di `cbt-api` + `cbt-frontend` |
 | UI menggantikan alur `link_cbt`/`token_cbt`/`nilai_cbt` | **Belum** — jalur lama tetap utuh; pemindahan ke LMS adalah pekerjaan migrasi setelah pengujian dan izin eksplisit |
 | Fase pengujian mengubah repositori LMS | **Tidak** — `lms-backend`, `lms-frontend`, `lms-mobile` tidak disentuh |
