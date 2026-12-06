@@ -3,15 +3,18 @@ import {
   Routes,
   Route,
   Navigate,
+  Outlet,
 } from "react-router-dom";
 // Import ProtectedRoute
 import ProtectedRoute from "./components/routes/ProtectedRoute";
+import ProtectedRouteCbt from "./components/routes/ProtectedRouteCbt.jsx";
 
 import AuthLayout from "./layouts/auth/AuthLayout";
 import AdminDashboardLayout from "./layouts/admin/DashboardLayout";
 import DosenDashboardLayout from "./layouts/dosen/DashboardLayout";
 import LoginForm from "./components/auth/LoginForm";
 import RegisterForm from "./components/auth/RegistrasiForm";
+import LoginCbtPage from "./pages/auth/LoginCbtPage.jsx";
 import ForgotPassword from "./pages/auth/ForgotPassword";
 import ResetPassword from "./pages/auth/ResetPassword";
 import AuthCallback from "./pages/auth/AuthCallback";
@@ -57,11 +60,12 @@ function App() {
   return (
     <Router>
       <Routes>
-        {/* 1. Alur Otomatis ke Login Admin */}
-        <Route path="/" element={<Navigate to="/login-admin" replace />} />
+        {/* 1. Pintu masuk CBT mandiri */}
+        <Route path="/" element={<Navigate to="/cbt/login" replace />} />
 
         {/* 2. Grouping Halaman Authentication (Public) */}
         <Route element={<AuthLayout />}>
+          <Route path="/cbt/login" element={<LoginCbtPage />} />
           <Route path="/login" element={<LoginForm role="dosen" />} />
           <Route path="/login-admin" element={<LoginForm role="admin" />} />
           <Route path="/sso-redirect" element={<RedirectToEportal />} />
@@ -115,20 +119,23 @@ function App() {
           />
           <Route path="hasil-evaluasi" element={<HasilEvaluasi />} />
           <Route path="profil" element={<ProfilPengajar />} />
+        </Route>
 
-          {/* Alur CBT instruktur (tetap di dalam ProtectedRoute dosen) */}
-          <Route path="cbt/ujian" element={<DaftarUjianCbtPage />} />
-          <Route path="cbt/ujian/:id/edit" element={<EditorUjianPage />} />
-          <Route path="cbt/ujian/:id/soal" element={<EditorSoalPage />} />
-          <Route
-            path="cbt/ujian/:id/attempt"
-            element={<MonitoringAttemptPage />}
-          />
-          <Route
-            path="cbt/attempt/:id/proctor"
-            element={<RiwayatProctorPage />}
-          />
-          <Route path="cbt/attempt/:id/nilai" element={<PenilaianPage />} />
+        {/* 3a. Alur CBT instruktur — memakai sesi CBT, bukan sesi LMS */}
+        <Route
+          path="/dosen/cbt"
+          element={
+            <ProtectedRouteCbt peran="instruktur">
+              <DosenDashboardLayout />
+            </ProtectedRouteCbt>
+          }
+        >
+          <Route path="ujian" element={<DaftarUjianCbtPage />} />
+          <Route path="ujian/:id/edit" element={<EditorUjianPage />} />
+          <Route path="ujian/:id/soal" element={<EditorSoalPage />} />
+          <Route path="ujian/:id/attempt" element={<MonitoringAttemptPage />} />
+          <Route path="attempt/:id/proctor" element={<RiwayatProctorPage />} />
+          <Route path="attempt/:id/nilai" element={<PenilaianPage />} />
         </Route>
 
         {/* 4. Grouping Halaman Admin (Protected) */}
@@ -175,13 +182,22 @@ function App() {
           <Route path="profil" element={<ProfilAdmin />} />
         </Route>
 
-        {/* 5. Alur peserta CBT (fase mandiri, identitas contoh) */}
-        <Route path="/cbt" element={<DaftarUjianPage />} />
+        {/* 5. Alur peserta CBT — memakai sesi CBT */}
         <Route
-          path="/cbt/attempt/:id/konfirmasi"
-          element={<KonfirmasiUjianPage />}
-        />
-        <Route path="/cbt/attempt/:id" element={<PengerjaanUjianPage />} />
+          path="/cbt"
+          element={
+            <ProtectedRouteCbt peran="peserta">
+              <Outlet />
+            </ProtectedRouteCbt>
+          }
+        >
+          <Route index element={<DaftarUjianPage />} />
+          <Route
+            path="attempt/:id/konfirmasi"
+            element={<KonfirmasiUjianPage />}
+          />
+          <Route path="attempt/:id" element={<PengerjaanUjianPage />} />
+        </Route>
 
         {/* Catch All - Jika user nyasar ke URL yang tidak ada */}
         <Route path="*" element={<Navigate to="/login-admin" replace />} />
