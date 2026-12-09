@@ -94,6 +94,7 @@ Peran Dosen/Mahasiswa/Admin milik LMS **belum aktif** pada fase pengujian; pemet
 | Tombol **Kumpulkan** di akhir ujian | Selesai | Hanya dirender pada soal terakhir; **Selanjutnya** berwarna hijau sebagai aksi utama sebelumnya |
 | Hitung mundur sisa waktu | Selesai (tampilan) | Berjalan setelah ujian dimulai; tanpa expiry/auto-submit (Q10) |
 | Navigasi soal sidebar | Selesai | Card dengan status aktif hijau, sudah dijawab hijau muda, belum dijawab kuning; grid 4 kolom agar tidak panjang, legenda tekstual, responsif |
+| Aksesibilitas dasar | Selesai | Label input terasosiasi (`htmlFor`/`useId`), `aria-invalid`, indikator `:focus-visible` global, urutan Tab terverifikasi |
 | Proctoring browser | Selesai (pencatatan) | `tab_hidden`, `fullscreen_exit`, `window_blur`; label Indonesia; tanpa konsekuensi (Q08/Q09) |
 | Kelola ujian & soal instruktur | Selesai (demo) | Enam route di bawah `/dosen/cbt/...` dengan `ProtectedRouteCbt` (sesi CBT, bukan sesi LMS) |
 | Validasi bobot > 100 dan bobot negatif | Selesai | Sesuai CBT-R05; untuk total < 100 UI sengaja **tidak menormalisasi** sebagai asumsi kerja — Q02 masih terbuka dan belum diputuskan dosen |
@@ -105,7 +106,7 @@ Peran Dosen/Mahasiswa/Admin milik LMS **belum aktif** pada fase pengujian; pemet
 | Login CBT internal (`/cbt/login`) | Selesai (demo) | `POST /api/login` + `GET /api/me`; `cbt_token`/`cbt_peran` disimpan hanya saat sukses, login gagal tidak menyimpan token, pesan error dari server ditampilkan; khusus pengujian, mode `lms` tidak aktif |
 | Guard rute CBT | Selesai | `ProtectedRouteCbt` memakai `bacaSesiCbt()` + `peranDiizinkan()` untuk `/cbt/*` (peserta) dan `/dosen/cbt/*` (instruktur); tanpa sesi → `/cbt/login`, peran salah → halaman sesuai peran; tidak memakai `user_token`/`user_role` LMS |
 | Autentikasi/enrollment LMS | **Belum** | Bukan target fase pengujian — Q12 kini pertanyaan migrasi (lihat §7 dan peta integrasi) |
-| Verifikasi | Selesai | 64/64 test murni, build, lint ter-scoped, E2E Orca CLI + agent-browser; 22 skenario browser 28 Nov–4 Des (semua lulus); E2E login peserta/instruktur + login gagal 4 Des 2026 dengan tiga screenshot (lihat [bukti verifikasi](bukti-verifikasi-cbt-ui.md)) |
+| Verifikasi | Selesai | 64/64 test murni, build, lint ter-scoped, E2E Orca CLI + agent-browser; 24 skenario browser 28 Nov–9 Des (semua lulus); E2E login peserta/instruktur + login gagal 4 Des 2026 dengan tiga screenshot (lihat [bukti verifikasi](bukti-verifikasi-cbt-ui.md)) |
 
 ### 3.3 Jalur LMS lama — acuan migrasi, tidak lagi dipakai untuk CBT
 
@@ -247,7 +248,7 @@ PRD menargetkan mesin CBT internal yang dapat diuji secara terpisah melalui REST
 - [Rencana peserta](superpowers/plans/2026-11-25-cbt-web-ui-peserta.md) dan [rencana instruktur](superpowers/plans/2026-11-25-cbt-web-ui-instruktur.md).
 - [Catatan skripsi](cbt-ui-catatan-skripsi.md) — ringkasan, batas, bukti verifikasi, perubahan arah 4 Des 2026, dan [lampiran tampilan](screenshots/).
 - [Bukti verifikasi](bukti-verifikasi-cbt-ui.md) — laporan uji/build/skenario browser.
-- [Uji E2E browser](e2e-browser-28-11-2026.md) — 22 skenario peserta/instruktur, semua lulus.
+- [Uji E2E browser](e2e-browser-28-11-2026.md) — 24 skenario peserta/instruktur, semua lulus.
 - [Peta integrasi LMS–CBT](peta-integrasi-lms-cbt.md) — **referensi migrasi aktif**; dipakai setelah pengujian untuk memindahkan CBT internal ke LMS, bukan keputusan pembimbing.
 - [Kontrak migrasi LMS](kontrak-migrasi-lms.md) — tabel pemetaan internal → LMS dan urutan perubahan LMS kelak; analisis penulis, bukan keputusan pembimbing.
 - [README frontend](../README.md) — cara menjalankan.

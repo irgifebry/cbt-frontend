@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 
 export default function Input({
@@ -9,18 +9,22 @@ export default function Input({
   ...props
 }) {
   const [showPassword, setShowPassword] = useState(false);
+  const idOtomatis = useId();
+  const inputId = props.id ?? `input-${idOtomatis}`;
   const isPassword = type === "password";
   const inputType = isPassword ? (showPassword ? "text" : "password") : type;
 
   return (
     <div className="w-full text-left">
-      <label className="text-sm text-gray-500 font-semibold ml-1 tracking-tight">
+      <label htmlFor={inputId} className="text-sm text-gray-500 font-semibold ml-1 tracking-tight">
         {label}
       </label>
 
       <div className="relative">
         <input
           {...props}
+          id={inputId}
+          aria-invalid={error && touched ? true : undefined}
           type={inputType}
           className={`
             w-full mt-1.5 px-4 py-3 

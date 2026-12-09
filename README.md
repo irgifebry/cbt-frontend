@@ -73,7 +73,7 @@ Jawaban disimpan dengan debounce 800 ms per soal. Tombol **Kumpulkan** mengosong
 
 ### Verifikasi lokal
 
-Laporan uji end-to-end browser: [22 skenario 28 November–4 Desember 2026](docs/e2e-browser-28-11-2026.md). Data contoh: 10 soal campuran empat tipe; state lama 3 soal di sessionStorage otomatis dimigrasikan. Navigasi soal berupa card sidebar dengan penanda aktif hijau, sudah dijawab hijau muda, belum dijawab kuning; tombol **Kumpulkan** hanya muncul pada soal terakhir. Sisa waktu hanya dihitung mundur untuk tampilan; tidak ada auto-submit atau expiry (Q10). Untuk alur login/guard, jalankan `cbt-api` terlebih dahulu; bukti login gagal, login peserta sukses, dan login instruktur ada di [lampiran catatan skripsi](docs/cbt-ui-catatan-skripsi.md#8-lampiran-tampilan) serta [bukti verifikasi](docs/bukti-verifikasi-cbt-ui.md).
+Laporan uji end-to-end browser: [24 skenario 28 November–9 Desember 2026](docs/e2e-browser-28-11-2026.md). Data contoh: 10 soal campuran empat tipe; state lama 3 soal di sessionStorage otomatis dimigrasikan. Navigasi soal berupa card sidebar dengan penanda aktif hijau, sudah dijawab hijau muda, belum dijawab kuning; tombol **Kumpulkan** hanya muncul pada soal terakhir. Sisa waktu hanya dihitung mundur untuk tampilan; tidak ada auto-submit atau expiry (Q10). Untuk alur login/guard, jalankan `cbt-api` terlebih dahulu; bukti login gagal, login peserta sukses, dan login instruktur ada di [lampiran catatan skripsi](docs/cbt-ui-catatan-skripsi.md#8-lampiran-tampilan) serta [bukti verifikasi](docs/bukti-verifikasi-cbt-ui.md).
 
 Jalankan dari direktori `cbt-frontend/`:
 

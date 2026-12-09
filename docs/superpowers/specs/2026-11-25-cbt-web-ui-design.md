@@ -1,7 +1,7 @@
 # Desain: Antarmuka Web CBT U-Cademy (Peserta & Instruktur)
 
 **Tanggal:** 25 November 2026
-**Status:** Draf setuju pendekatan — menunggu persetujuan dokumen sebelum implementasi
+**Status:** **Arsip** — dokumen historis. Perilaku login CBT kini mengikuti `cbt-frontend` (login internal `/cbt/login`, sesi `cbt_token`/`cbt_peran`); lihat `docs/bukti-verifikasi-cbt-ui.md` dan `AGENTS.md` untuk keadaan terbaru. Bagian yang menyebut login LMS untuk instruktur tidak lagi berlaku.
 **Cakupan:** Antarmuka web di `lms-frontend` yang memanggil `cbt-api` secara langsung, tanpa mengubah `lms-backend` maupun `lms-mobile`.
 
 ## 1. Maksud dan Tujuan

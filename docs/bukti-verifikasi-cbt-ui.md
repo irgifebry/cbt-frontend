@@ -647,3 +647,18 @@ Empat minor yang ditunda dari review sebelumnya dikerjakan dalam satu batch:
 4. Dokumentasi: deskripsi guard rute instruktur di `cakupan-seluruh-cbt.md` diperbarui ke `ProtectedRouteCbt`, dan header provenance laporan ini dijelaskan.
 
 Verifikasi: **64/64 test murni lulus**, ESLint scoped bersih, build sukses. Browser: login peserta → daftar ujian → klik **Keluar** → kembali ke `/cbt/login` dengan `cbt_token` dan `cbt_peran` null; membuka `/cbt` tanpa sesi dialihkan ke `/cbt/login`.
+
+
+---
+
+## E2E lanjutan dan audit aksesibilitas — 9 Desember 2026
+
+**Empat tipe soal + resume.** Dengan sesi peserta (`peserta@cbt-demo.test`): soal 1 pilihan tunggal dijawab `A`; soal 2 esai diisi; soal 3 unggah memilih `e2e-bukti-lanjutan.txt`; soal 5 pilihan ganda memilih `B` dan `C`. State adapter menunjukkan keempat nilai tersimpan, lalu setelah **reload** dan **Mulai** ulang: `A`, teks esai, `e2e-bukti-lanjutan.txt`, `null` (soal 4 belum dijawab), dan `["B","C"]` tetap sama; radio `A` dan checkbox `B`,`C` kembali tercentang. Bukti: `screenshots/2026-12-09-resume-setelah-reload.png`.
+
+**Aksesibilitas.** Dua masalah nyata ditemukan dan diperbaiki:
+1. `src/components/ui/Input.jsx` merender `<label>` tanpa `htmlFor` dan `<input>` tanpa `id`, sehingga pembaca layar tidak mengaitkan label dengan input (placeholder bukan label). Sekarang memakai `useId()` (atau `id` dari props) dan `aria-invalid` saat error.
+2. Tidak ada indikator fokus keyboard yang eksplisit. Ditambahkan `:focus-visible { outline: 2px solid #0E5C46; outline-offset: 2px; }` di `src/index.css`.
+
+Verifikasi browser: ketiga elemen fokus di halaman login memiliki nama aksesibel (`Email`, `Kata sandi`, `Masuk`), Tab berurutan benar, dan outline terukur `rgb(14, 92, 70) solid 2px` saat fokus keyboard.
+
+**Diagram.** Sublabel Q01–Q11 diubah dari "provisional · Pak Fitrah" menjadi "provisional · menunggu Pak Fitrah"; `self_check.py` dan `verify_geometry.py` bersih, SVG diekspor ulang, dan PNG kini persis **1280×720**.
