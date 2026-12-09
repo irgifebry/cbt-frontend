@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ClipboardList, Clock, Loader2 } from 'lucide-react';
 import { cbtAdapter } from '../../services/cbt/index.js';
+import TombolKeluarCbt from '../../components/cbt/TombolKeluarCbt.jsx';
 
 // Identitas contoh untuk fase mandiri CBT (belum ada login LMS di sisi ini).
 const ID_PESERTA = 'peserta-contoh-1';
@@ -51,6 +52,7 @@ export default function DaftarUjianPage() {
               Pilih ujian yang sedang berjalan untuk mulai mengerjakan.
             </p>
           </div>
+          <TombolKeluarCbt className="ml-auto" />
         </header>
 
         {memuat ? (

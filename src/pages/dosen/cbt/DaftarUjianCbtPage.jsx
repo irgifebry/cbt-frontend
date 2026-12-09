@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ClipboardList, FilePenLine, Loader2, Plus, Settings2, Users } from 'lucide-react';
 import { cbtAdapter } from '../../../services/cbt/index.js';
+import TombolKeluarCbt from '../../../components/cbt/TombolKeluarCbt.jsx';
 
 // Identitas contoh untuk sisi CBT: login web dosen tetap memakai mekanisme yang ada.
 const ID_INSTRUKTUR = 'instruktur-contoh-1';
@@ -62,13 +63,16 @@ export default function DaftarUjianCbtPage() {
             </p>
           </div>
         </div>
-        <Link
-          to="/dosen/cbt/ujian/baru/edit"
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#167A61] text-white text-[13px] font-bold hover:bg-[#0E5C46] transition-colors w-fit"
-        >
-          <Plus size={15} />
-          Buat ujian baru
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <TombolKeluarCbt />
+          <Link
+            to="/dosen/cbt/ujian/baru/edit"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#167A61] text-white text-[13px] font-bold hover:bg-[#0E5C46] transition-colors w-fit"
+          >
+            <Plus size={15} />
+            Buat ujian baru
+          </Link>
+        </div>
       </header>
 
       {memuat ? (

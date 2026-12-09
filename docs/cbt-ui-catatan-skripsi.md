@@ -128,7 +128,7 @@ cd /Volumes/Backup/Irgi/NyobaNyobaBikinAplikasiWeb/U-Cademy/lms-frontend-cbt-ui
 node --test src/lib/*.test.js src/services/cbt/*.test.js
 ```
 
-Ringkasan output saat itu: `ℹ tests 22`, `ℹ pass 22`, `ℹ fail 0`. Uji mencakup mesin status autosave dan `flushAntrean`, validasi bobot, pemetaan error `cbt-api`, pemetaan peristiwa proctoring, larangan mengubah soal setelah publikasi, pengiriman kunci hanya ke instruktur, id soal unik dan salinan opsi, serta pemeriksaan bahwa `getAttempt` tidak mengirim kunci jawaban ke peserta. **Jumlah terbaru setelah helper sesi/otorisasi CBT: 62/62 lulus, 0 gagal** (lihat butir 7 di bawah).
+Ringkasan output saat itu: `ℹ tests 22`, `ℹ pass 22`, `ℹ fail 0`. Uji mencakup mesin status autosave dan `flushAntrean`, validasi bobot, pemetaan error `cbt-api`, pemetaan peristiwa proctoring, larangan mengubah soal setelah publikasi, pengiriman kunci hanya ke instruktur, id soal unik dan salinan opsi, serta pemeriksaan bahwa `getAttempt` tidak mengirim kunci jawaban ke peserta. **Jumlah terbaru setelah helper sesi/otorisasi CBT dan perapian minor: 64/64 lulus, 0 gagal** (lihat butir 7 di bawah).
 
 ### 2. Build produksi — lulus dengan peringatan bawaan
 

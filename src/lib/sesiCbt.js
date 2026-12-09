@@ -7,8 +7,21 @@
 const KUNCI_TOKEN = 'cbt_token';
 const KUNCI_PERAN = 'cbt_peran';
 
-/** @param {{getItem: Function, setItem: Function, removeItem: Function}} storage */
-export function simpanSesiCbt(storage, { token, peran }) {
+/**
+ * Hanya menyimpan sesi yang utuh: token dan peran harus string tidak kosong.
+ * Payload sebagian tidak ditulis sama sekali agar tidak ada sesi menyesatkan.
+ *
+ * @param {{getItem: Function, setItem: Function, removeItem: Function}} storage
+ * @param {{token: string, peran: string}} sesi
+ */
+export function simpanSesiCbt(storage, { token, peran } = {}) {
+  if (typeof token !== 'string' || token === '') {
+    throw new TypeError('Token sesi CBT wajib berupa string tidak kosong.');
+  }
+  if (typeof peran !== 'string' || peran === '') {
+    throw new TypeError('Peran sesi CBT wajib berupa string tidak kosong.');
+  }
+
   storage.setItem(KUNCI_TOKEN, token);
   storage.setItem(KUNCI_PERAN, peran);
 }

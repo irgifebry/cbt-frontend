@@ -1,10 +1,9 @@
-# Laporan perbaikan akhir — UI web CBT (`feat/cbt-web-ui`)
+# Laporan verifikasi UI web CBT
 
-**Base perbaikan:** `d6bc91b`
-**Workspace kode:** `/Volumes/Backup/Irgi/NyobaNyobaBikinAplikasiWeb/U-Cademy/lms-frontend-cbt-ui`
+> **Provenance:** dokumen ini berawal dari laporan perbaikan pada branch lama `feat/cbt-web-ui` (base `d6bc91b`) di workspace sementara `lms-frontend-cbt-ui`. Bagian lama itu dipertahankan sebagai riwayat; pekerjaan CBT saat ini berada di repo `cbt-frontend` (dan `cbt-api`).
 **Lingkup:** empat temuan Important dari review seluruh cabang. Tidak ada perubahan `lms-backend`, `lms-mobile`, `cbt-api`, `package.json`, `package-lock.json`, alur `link_cbt`/`token_cbt`/`nilai_cbt`, atau perilaku Q01–Q12.
 
-> **Catatan pembacaan:** angka 22/22, 37/37, dan 54/54 di bagian bertanggal di bawah adalah jumlah uji pada tanggal masing-masing. Jumlah terbaru setelah helper sesi/otorisasi CBT dan login internal adalah **62/62** — lihat bagian terakhir, [Autentikasi internal frontend](#autentikasi-internal-frontend--46-desember-2026).
+> **Catatan pembacaan:** angka 22/22, 37/37, dan 54/54 di bagian bertanggal di bawah adalah jumlah uji pada tanggal masing-masing. Jumlah terbaru setelah helper sesi/otorisasi CBT, login internal, dan perapian minor adalah **64/64** — lihat bagian terakhir, [Autentikasi internal frontend](#autentikasi-internal-frontend--46-desember-2026).
 
 ## Ringkasan komit
 
@@ -634,3 +633,17 @@ Ketiga berkas juga dirujuk di [lampiran catatan skripsi](cbt-ui-catatan-skripsi.
 3. Layout instruktur masih memakai `ProfileProvider` LMS yang memanggil `/profile` dengan `user_token`; pada sesi CBT murni panggilan gagal dan profil tampil kosong. Ini sengaja dibiarkan agar konsumen LMS lama tidak rusak.
 
 Autentikasi ini **hanya untuk pengujian internal** di `cbt-api`; bukan autentikasi produksi dan bukan bukti integrasi LMS. Mode `lms` masih nonaktif.
+
+
+---
+
+## Perapian minor pasca-review — 9 Desember 2026
+
+Empat minor yang ditunda dari review sebelumnya dikerjakan dalam satu batch:
+
+1. `src/lib/sesiCbt.js` menolak payload sesi sebagian atau bertipe salah dengan `TypeError` sebelum menulis apa pun ke storage (uji baru: payload tanpa peran, tanpa token, dan token non-string tidak mengubah storage).
+2. `src/lib/otorisasiCbt.js` hanya mengenal `instruktur`/`peserta`; `admin` selalu ditolak meski keliru dimasukkan ke daftar peran (uji baru).
+3. `src/components/cbt/TombolKeluarCbt.jsx` ditambahkan di halaman daftar ujian peserta dan instruktur; hanya menghapus `cbt_token`/`cbt_peran`, tidak menyentuh `user_token`/`user_role`.
+4. Dokumentasi: deskripsi guard rute instruktur di `cakupan-seluruh-cbt.md` diperbarui ke `ProtectedRouteCbt`, dan header provenance laporan ini dijelaskan.
+
+Verifikasi: **64/64 test murni lulus**, ESLint scoped bersih, build sukses. Browser: login peserta → daftar ujian → klik **Keluar** → kembali ke `/cbt/login` dengan `cbt_token` dan `cbt_peran` null; membuka `/cbt` tanpa sesi dialihkan ke `/cbt/login`.

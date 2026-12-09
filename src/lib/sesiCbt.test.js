@@ -54,3 +54,12 @@ test('bacaSesiCbt mengembalikan null bila storage kosong atau salah satu kunci k
   hanyaPeran.setItem('cbt_peran', 'peserta');
   assert.equal(bacaSesiCbt(hanyaPeran), null);
 });
+
+test('payload tidak lengkap ditolak dan tidak mengubah storage', () => {
+  const storage = buatStoragePalsu();
+  assert.throws(() => simpanSesiCbt(storage, { token: 'abc' }), TypeError);
+  assert.throws(() => simpanSesiCbt(storage, { peran: 'peserta' }), TypeError);
+  assert.throws(() => simpanSesiCbt(storage, { token: 123, peran: 'peserta' }), TypeError);
+  assert.equal(storage.getItem('cbt_token'), null);
+  assert.equal(storage.getItem('cbt_peran'), null);
+});
