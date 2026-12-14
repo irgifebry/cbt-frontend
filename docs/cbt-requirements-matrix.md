@@ -4,10 +4,10 @@ Matriks ini merangkum arahan pembimbing yang telah diterima dan hal-hal yang mas
 
 ## Perubahan arah — 4 Desember 2026
 
-- Arah skripsi: **CBT internal pengganti layanan/API CBT eksternal**, bersifat fully internal (tanpa panggilan ke API eksternal). Fokus tetap CBT, bukan platform kursus lengkap.
+- Arah proyek: **CBT internal pengganti layanan/API CBT eksternal**, bersifat fully internal (tanpa panggilan ke API eksternal). Fokus tetap CBT, bukan platform kursus lengkap.
 - Fase pengujian dibangun terpisah di `cbt-api` + `cbt-frontend`; **tidak mengubah** `lms-backend`, `lms-frontend`, atau `lms-mobile`. Jalur `link_cbt`/`token_cbt`/`nilai_cbt` tetap utuh dan menjadi acuan migrasi.
 - `cbt-api` adalah satu-satunya sumber identitas pada fase ini (akun internal, token `cbt_token`); mode `lms` disiapkan sebagai seam, belum diaktifkan.
-- **Q12 diubah menjadi pertanyaan migrasi pada 4 Desember 2026** (sumber: Irgi Febryansyah, penulis skripsi). Q12 bukan penghalang fase pengujian; detail migrasi dibahas setelah pengujian selesai dan perubahan LMS diizinkan.
+- **Q12 diubah menjadi pertanyaan migrasi pada 4 Desember 2026** (sumber: Irgi Febryansyah). Q12 bukan penghalang fase pengujian; detail migrasi dibahas setelah pengujian selesai dan perubahan LMS diizinkan.
 - **Q01–Q11 tetap terbuka.** Usulan pada bagian C bersifat provisional, bukan keputusan Pak Fitrah. Pak Fitrah tetap dosen pembimbing.
 
 ## A. Kebutuhan yang sudah diarahkan pembimbing
@@ -42,7 +42,7 @@ Matriks ini merangkum arahan pembimbing yang telah diterima dan hal-hal yang mas
 | CBT-Q09 | Jika peserta keluar dari mode layar penuh, apakah kejadian itu hanya dicatat, peserta diberi peringatan, atau ada tindakan lain? | Menentukan perilaku proctoring secara spesifik dan perubahan status. |
 | CBT-Q10 | Untuk timer: kapan waktu mulai dihitung, apa yang terjadi ketika waktu habis, dan apakah waktu absolut jadwal berbeda dari durasi attempt? | Menentukan validasi server, kedaluwarsa, pengumpulan otomatis, dan pemulihan. |
 | CBT-Q11 | Untuk pengacakan: apakah pilihan jawaban juga diacak, dan bagaimana urutan dipertahankan ketika peserta melanjutkan attempt? | Mencegah soal/opsi berubah bagi peserta setelah melanjutkan attempt dan menentukan data urutan attempt. |
-| CBT-Q12 | **Diubah menjadi pertanyaan migrasi (4 Des 2026, sumber: penulis skripsi):** bagaimana identitas dan kursus internal dipetakan ke struktur LMS saat migrasi kelak? | Bukan penghalang fase pengujian; dijawab setelah pengujian selesai dan perubahan LMS diizinkan. |
+| CBT-Q12 | **Diubah menjadi pertanyaan migrasi (4 Des 2026, sumber: Irgi Febryansyah):** bagaimana identitas dan kursus internal dipetakan ke struktur LMS saat migrasi kelak? | Bukan penghalang fase pengujian; dijawab setelah pengujian selesai dan perubahan LMS diizinkan. |
 
 ## C. Usulan provisional Q01–Q11
 

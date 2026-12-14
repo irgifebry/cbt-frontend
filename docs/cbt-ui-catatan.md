@@ -1,23 +1,23 @@
-# Catatan Skripsi — Antarmuka Web CBT U-Cademy
+# Catatan Antarmuka Web CBT U-Cademy
 
-Dokumen ini menyertai hasil pekerjaan antarmuka web CBT pada cabang `feat/cbt-web-ui`. Tujuannya adalah memudahkan penulisan skripsi dan pemeriksaan bukti: apa yang dibuat, apa yang menjadi batasan, apa yang sudah diarahkan pembimbing, apa yang masih terbuka, dan bagaimana hasilnya diverifikasi. Dokumen ini **bukan** dokumen persetujuan pembimbing dan tidak menggantikan [PRD CBT](../CBT-API.md), [matriks kebutuhan](cbt-requirements-matrix.md), atau [desain antarmuka](superpowers/specs/2026-11-25-cbt-web-ui-design.md).
+Dokumen ini menyertai hasil pekerjaan antarmuka web CBT pada cabang `feat/cbt-web-ui`. Tujuannya adalah memudahkan pemeriksaan bukti dan penelusuran hasil pekerjaan: apa yang dibuat, apa yang menjadi batasan, apa yang sudah diarahkan pembimbing, apa yang masih terbuka, dan bagaimana hasilnya diverifikasi. Dokumen ini **bukan** dokumen persetujuan pembimbing dan tidak menggantikan [PRD CBT](../CBT-API.md), [matriks kebutuhan](cbt-requirements-matrix.md), atau [desain antarmuka](superpowers/specs/2026-11-25-cbt-web-ui-design.md).
 
 ## Perubahan arah — 4 Desember 2026
 
-**Sumber perubahan:** Irgi Febryansyah (penulis skripsi). **Dosen pembimbing:** Pak Fitrah (tidak berubah). Ringkasan ini mengubah cara bagian lain dokumen ini dibaca; rinciannya ada di [matriks kebutuhan](cbt-requirements-matrix.md) bagian "Perubahan arah" dan [PRD](../CBT-API.md) Bab 1.1/Bab 18.
+**Sumber perubahan:** Irgi Febryansyah (pengembang). **Dosen pembimbing:** Pak Fitrah (tidak berubah). Ringkasan ini mengubah cara bagian lain dokumen ini dibaca; rinciannya ada di [matriks kebutuhan](cbt-requirements-matrix.md) bagian "Perubahan arah" dan [PRD](../CBT-API.md) Bab 1.1/Bab 18.
 
 | Aspek | Sebelum | Sejak 4 Desember 2026 |
 |---|---|---|
 | Tujuan | API CBT mandiri untuk U-Cademy | **CBT internal pengganti layanan/API CBT eksternal**; fully internal, tanpa panggilan ke API eksternal, fokus pada CBT, bukan platform kursus lengkap |
 | Tempat pengujian | Fondasi API dengan data contoh | Dibangun dan diuji terpisah di `cbt-api` + `cbt-frontend`; **tidak mengubah** `lms-backend`, `lms-frontend`, atau `lms-mobile` |
 | Identitas | ID contoh, rencana memakai akun Ucademy | `cbt-api` satu-satunya sumber identitas (akun internal, token `cbt_token`); mode `lms` hanya *seam* migrasi, belum diaktifkan |
-| Q12 | Login/enrollment LMS masuk skripsi | Diubah menjadi **pertanyaan migrasi**, bukan penghalang fase pengujian; dijawab setelah pengujian selesai dan perubahan LMS diizinkan |
+| Q12 | Login/enrollment LMS masuk lingkup proyek | Diubah menjadi **pertanyaan migrasi**, bukan penghalang fase pengujian; dijawab setelah pengujian selesai dan perubahan LMS diizinkan |
 | Q01–Q11 | Menunggu konfirmasi | Tetap terbuka; usulan bersifat **provisional, bukan keputusan Pak Fitrah** |
 | Peta integrasi LMS | Analisis teknis pendukung | **Referensi migrasi aktif** untuk memindahkan CBT internal ke LMS setelah pengujian ([peta integrasi](peta-integrasi-lms-cbt.md)) |
 
-## 1. Tujuan dan batas skripsi
+## 1. Tujuan dan batas proyek
 
-Pekerjaan ini menambahkan **antarmuka web untuk mesin CBT internal** di repositori `cbt-frontend`, sebagai klien `cbt-api` untuk **keperluan pengujian dan demonstrasi skripsi**, bukan untuk produksi.
+Pekerjaan ini menambahkan **antarmuka web untuk mesin CBT internal** di repositori `cbt-frontend`, sebagai klien `cbt-api` untuk **keperluan pengujian dan demonstrasi internal**, bukan untuk produksi.
 
 Batas yang berlaku:
 
@@ -113,9 +113,9 @@ Sumber status: [matriks kebutuhan CBT](cbt-requirements-matrix.md) dan [catatan 
 | Q10 | Kapan timer mulai, apa yang terjadi saat waktu habis, serta jadwal versus durasi. |
 | Q11 | Apakah opsi jawaban ikut diacak dan bagaimana urutan dipertahankan saat melanjutkan attempt. |
 
-**Q12 — pertanyaan migrasi (4 Desember 2026, sumber: penulis skripsi):** bagaimana identitas dan kursus internal dipetakan ke struktur LMS saat migrasi kelak. **Bukan penghalang fase pengujian**; dijawab setelah pengujian selesai dan perubahan LMS diizinkan. Rincian kontrak ada di [peta integrasi — referensi migrasi aktif](peta-integrasi-lms-cbt.md).
+**Q12 — pertanyaan migrasi (4 Desember 2026, sumber: Irgi Febryansyah):** bagaimana identitas dan kursus internal dipetakan ke struktur LMS saat migrasi kelak. **Bukan penghalang fase pengujian**; dijawab setelah pengujian selesai dan perubahan LMS diizinkan. Rincian kontrak ada di [peta integrasi — referensi migrasi aktif](peta-integrasi-lms-cbt.md).
 
-**Tegasan:** seluruh pilihan dalam rentang Q01–Q11 masih terbuka dan usulannya bersifat **provisional, bukan keputusan Pak Fitrah**. Asumsi kerja yang dipakai agar UI dapat dibangun dan didemonstrasikan **tidak boleh ditulis sebagai keputusan dosen pembimbing** dalam skripsi. Sebelum menetapkan perilaku akhir, periksa kembali matriks dan catatan konsultasi, lalu catat sumber serta tanggal konfirmasinya sesuai CBT-R12.
+**Tegasan:** seluruh pilihan dalam rentang Q01–Q11 masih terbuka dan usulannya bersifat **provisional, bukan keputusan Pak Fitrah**. Asumsi kerja yang dipakai agar UI dapat dibangun dan didemonstrasikan **tidak boleh ditulis sebagai keputusan dosen pembimbing** dalam dokumentasi ini. Sebelum menetapkan perilaku akhir, periksa kembali matriks dan catatan konsultasi, lalu catat sumber serta tanggal konfirmasinya sesuai CBT-R12.
 
 ## 5. Bukti verifikasi
 
@@ -213,7 +213,7 @@ Tiga temuan di atas diperbaiki tanpa menunggu keputusan pembimbing karena semuan
 2. **Riwayat proktor memakai label Bahasa Indonesia.** `tab_hidden` → "Halaman tidak terlihat", `fullscreen_exit` → "Keluar dari layar penuh", `window_blur` → "Fokus jendela hilang". Ini hanya terjemahan kode event; jenis event wajib dan konsekuensinya tetap menunggu Q08/Q09.
 3. **State mock bertahan saat reload** lewat `sessionStorage` (kunci `cbt-mock-state-v1`), termasuk jawaban, event proctor, dan status attempt yang sudah dikumpulkan.
 
-Error `Gagal mengambil data profil` **tidak** diubah: berasal dari layout LMS lama dan hanya muncul karena backend LMS tidak dijalankan saat pengujian. Memperbaikinya berarti mengubah `lms-backend`/kode LMS, yang berada di luar batas skripsi CBT mandiri.
+Error `Gagal mengambil data profil` **tidak** diubah: berasal dari layout LMS lama dan hanya muncul karena backend LMS tidak dijalankan saat pengujian. Memperbaikinya berarti mengubah `lms-backend`/kode LMS, yang berada di luar batas proyek CBT mandiri.
 
 Verifikasi setelah perbaikan: 25/25 uji murni lulus, `npm run build` lulus, dan uji browser membuktikan jawaban tetap terbaca setelah reload, ketiga label proctor tampil, serta attempt berubah menjadi "Selesai" setelah dikumpulkan. Verifikasi lanjutan 28 November menambah 12 uji edge case menjadi **37/37 lulus**, menambahkan label aksesibilitas non-visual pada input jawaban, dan mengambil screenshot terbaru; rincian ada di [bukti verifikasi](bukti-verifikasi-cbt-ui.md). Uji E2E browser lanjutan pada hari yang sama: 13 dari 14 skenario lulus dengan satu temuan penyimpanan jawaban unggah; temuan tersebut diperbaiki lewat `src/lib/jawabanUpload.js` dan diuji ulang di browser, sehingga seluruh 15 skenario lulus. Uji lanjutan memastikan tombol **Kumpulkan** hanya muncul di soal terakhir (skenario ke-16). Skenario ke-17 membuktikan hitung mundur tampilan berjalan setelah ujian dimulai; tidak ada auto-submit atau expiry (Q10). Skenario ke-18 membuktikan navigasi soal menjadi card sidebar dengan tiga status berlabel. Skenario ke-23 membuktikan keempat tipe jawaban bertahan setelah reload; audit aksesibilitas memperbaiki asosiasi label input dan menambah indikator fokus keyboard. Rincian ada di [laporan E2E](e2e-browser-28-11-2026.md).
 
@@ -241,7 +241,7 @@ Bukti tampilan ada di [lampiran](#8-lampiran-tampilan): `2026-12-04-login-cbt-ga
 
 ### Catatan pengambilan bukti
 
-`npm run lint` penuh **tidak** dipakai sebagai gate karena memiliki sekitar 103 kesalahan yang sudah ada sebelumnya di luar cakupan CBT. Untuk skripsi, sebutkan gate yang benar-benar dijalankan di atas, jangan menyatakan bahwa lint penuh lulus.
+`npm run lint` penuh **tidak** dipakai sebagai gate karena memiliki sekitar 103 kesalahan yang sudah ada sebelumnya di luar cakupan CBT. Sebutkan gate yang benar-benar dijalankan di atas, jangan menyatakan bahwa lint penuh lulus.
 
 ## 6. Keterbatasan yang diketahui
 

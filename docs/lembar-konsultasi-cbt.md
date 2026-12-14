@@ -4,7 +4,7 @@
 
 > **Catatan:** Kolom *Opsi usulan* hanya usulan penulis untuk memulai diskusi, **bukan keputusan dosen**. Jawaban dosen ditulis di kolom *Jawaban / catatan* beserta tanggalnya.
 
-**Perubahan arah — 4 Desember 2026:** skripsi sekarang membangun **CBT internal pengganti layanan/API CBT eksternal** yang diuji terpisah di `cbt-api` + `cbt-frontend`, tanpa mengubah `lms-backend`/`lms-frontend`/`lms-mobile`. Butir 12 lama (login/enrollment LMS masuk skripsi) **tidak lagi diajukan** dan diubah menjadi pertanyaan migrasi, bukan penghalang fase pengujian. Q01–Q11 tetap terbuka. Sumber perubahan arah: Irgi Febryansyah (penulis skripsi); Pak Fitrah tetap dosen pembimbing.
+**Perubahan arah — 4 Desember 2026:** proyek ini sekarang membangun **CBT internal pengganti layanan/API CBT eksternal** yang diuji terpisah di `cbt-api` + `cbt-frontend`, tanpa mengubah `lms-backend`/`lms-frontend`/`lms-mobile`. Butir 12 lama (login/enrollment LMS masuk lingkup proyek) **tidak lagi diajukan** dan diubah menjadi pertanyaan migrasi, bukan penghalang fase pengujian. Q01–Q11 tetap terbuka. Sumber perubahan arah: Irgi Febryansyah (pengembang); Pak Fitrah tetap dosen pembimbing.
 
 **Sudah diarahkan sebelumnya** (tidak perlu diputus ulang): empat tipe soal (pilihan tunggal, pilihan ganda, esai, unggah dokumen); bobot ditentukan pengajar dengan total maksimal 100; ujian memiliki pengaturan waktu; urutan soal diacak; jawaban disimpan otomatis tiap diisi dan attempt dapat dilanjutkan; proctoring dasar; soal yang sudah dipublikasikan tidak diubah.
 

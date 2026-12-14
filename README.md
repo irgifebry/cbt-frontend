@@ -2,10 +2,10 @@
 
 Frontend web untuk **CBT internal pengganti layanan/API CBT eksternal** U-Cademy. Sistemnya fully internal — tidak ada panggilan ke API CBT eksternal — dan berfokus pada penilaian, bukan platform kursus lengkap. Mesin ini **dibangun dan diuji terpisah** di `cbt-api` + `cbt-frontend` sebelum dipindahkan ke LMS saat migrasi kelak; fase ini **tidak mengubah** `lms-backend`, `lms-frontend`, atau `lms-mobile`. Repositori ini adalah media demonstrasi/pengujian, **bukan UI produksi**, dan belum menggantikan alur lama `link_cbt` / `token_cbt` / `nilai_cbt`.
 
-> **Arah 4 Desember 2026** (sumber: Irgi Febryansyah, penulis skripsi): `cbt-api` menjadi satu-satunya sumber identitas pada fase pengujian (akun internal, token `cbt_token`; mode `lms` hanya *seam* migrasi, belum diaktifkan). **Q01–Q11 tetap terbuka** dan usulannya bersifat **provisional, bukan keputusan Pak Fitrah**. **Q12 kini pertanyaan migrasi**, bukan penghalang fase pengujian. Pak Fitrah tetap dosen pembimbing.
+> **Arah 4 Desember 2026** (sumber: Irgi Febryansyah): `cbt-api` menjadi satu-satunya sumber identitas pada fase pengujian (akun internal, token `cbt_token`; mode `lms` hanya *seam* migrasi, belum diaktifkan). **Q01–Q11 tetap terbuka** dan usulannya bersifat **provisional, bukan keputusan Pak Fitrah**. **Q12 kini pertanyaan migrasi**, bukan penghalang fase pengujian. Pak Fitrah tetap dosen pembimbing.
 
 - Layanan API: [`cbt-api`](https://github.com/irgifebry/cbt-api)
-- Catatan untuk skripsi: [Catatan skripsi — antarmuka web CBT](docs/cbt-ui-catatan-skripsi.md)
+- Catatan antarmuka web CBT: [Catatan antarmuka web CBT](docs/cbt-ui-catatan.md)
 - Peta integrasi LMS produksi: [referensi migrasi aktif](docs/peta-integrasi-lms-cbt.md)
 - Kontrak migrasi LMS: [tabel pemetaan field/token/format dan urutan perubahan](docs/kontrak-migrasi-lms.md)
 - Kebutuhan dan batas: [`CBT-API.md`](CBT-API.md) · [matriks kebutuhan](docs/cbt-requirements-matrix.md) · [catatan konsultasi](docs/pertanyaan-konfirmasi-dosen-pembimbing-cbt.md) · [lembar konsultasi 1 halaman](docs/lembar-konsultasi-cbt.md) · [cakupan seluruh CBT](docs/cakupan-seluruh-cbt.md)
@@ -32,7 +32,7 @@ npm run dev -- --host 127.0.0.1
 
 Bagian ini mendokumentasikan antarmuka web di repositori ini untuk **pengujian dan demonstrasi CBT internal pengganti layanan eksternal**. Antarmuka ini **bukan produksi** dan **belum menggantikan** alur CBT lama di LMS (`link_cbt` / `token_cbt` / `nilai_cbt`); alur lama tetap utuh dan menjadi **acuan migrasi** setelah pengujian selesai. Satu-satunya jalur yang dibangun pada fase ini adalah UI → `cbt-api` (Pendekatan A); tidak ada proxy melalui `lms-backend`. Pekerjaan di repo ini tidak mengubah `lms-backend/`, `lms-frontend/`, `lms-mobile/`, maupun `cbt-api/`.
 
-Ringkasan untuk keperluan skripsi — batas cabang, keputusan arsitektur, status kebutuhan, bukti verifikasi, dan keterbatasan — ada di [Catatan skripsi — antarmuka web CBT](docs/cbt-ui-catatan-skripsi.md). Peta menyeluruh seluruh cakupan CBT (PRD, API, UI, integrasi LMS, dan keputusan yang masih menunggu dosen) ada di [Dokumen cakupan seluruh CBT](docs/cakupan-seluruh-cbt.md) dan [diagram cakupannya](docs/diagram-cakupan.html).
+Ringkasan proyek — batas cabang, keputusan arsitektur, status kebutuhan, bukti verifikasi, dan keterbatasan — ada di [Catatan antarmuka web CBT](docs/cbt-ui-catatan.md). Peta menyeluruh seluruh cakupan CBT (PRD, API, UI, integrasi LMS, dan keputusan yang masih menunggu dosen) ada di [Dokumen cakupan seluruh CBT](docs/cakupan-seluruh-cbt.md) dan [diagram cakupannya](docs/diagram-cakupan.html).
 
 ### Konfigurasi
 
@@ -47,7 +47,7 @@ Pintu masuk CBT adalah `/cbt/login` (`/` mengarah ke sana). Halaman ini memanggi
 
 Rute `/cbt/*` dan `/dosen/cbt/*` dijaga `ProtectedRouteCbt`: tanpa sesi diarahkan ke `/cbt/login`; peran yang tidak sesuai diarahkan ke halaman sesuai perannya. Kunci yang dipakai adalah `cbt_token` dan `cbt_peran` di `localStorage` — **bukan** `user_token`/`user_role` milik LMS. `src/config/api.js` (client LMS lama) tidak diubah.
 
-Autentikasi ini **hanya untuk pengujian internal**: `cbt-api` adalah satu-satunya sumber identitas pada fase ini dan mode `lms` belum aktif. Ini bukan autentikasi produksi dan tidak mengubah alur `link_cbt`/`token_cbt`/`nilai_cbt`. Batasan demo yang masih ada: respons profil/peran yang malformed menampilkan pesan koneksi generik; rute yang tidak dikenal masih dialihkan ke `/login-admin` (login LMS lama); layout instruktur masih memakai `ProfileProvider` LMS yang memanggil `/profile` dengan `user_token`, sehingga profil kosong pada sesi CBT murni. Rincian, skenario uji, dan bukti tampilan ada di [catatan skripsi](docs/cbt-ui-catatan-skripsi.md) dan [bukti verifikasi](docs/bukti-verifikasi-cbt-ui.md).
+Autentikasi ini **hanya untuk pengujian internal**: `cbt-api` adalah satu-satunya sumber identitas pada fase ini dan mode `lms` belum aktif. Ini bukan autentikasi produksi dan tidak mengubah alur `link_cbt`/`token_cbt`/`nilai_cbt`. Batasan demo yang masih ada: respons profil/peran yang malformed menampilkan pesan koneksi generik; rute yang tidak dikenal masih dialihkan ke `/login-admin` (login LMS lama); layout instruktur masih memakai `ProfileProvider` LMS yang memanggil `/profile` dengan `user_token`, sehingga profil kosong pada sesi CBT murni. Rincian, skenario uji, dan bukti tampilan ada di [catatan antarmuka web CBT](docs/cbt-ui-catatan.md) dan [bukti verifikasi](docs/bukti-verifikasi-cbt-ui.md).
 
 ### Adapter data dan rute
 
@@ -73,7 +73,7 @@ Jawaban disimpan dengan debounce 800 ms per soal. Tombol **Kumpulkan** mengosong
 
 ### Verifikasi lokal
 
-Laporan uji end-to-end browser: [24 skenario 28 November–9 Desember 2026](docs/e2e-browser-28-11-2026.md). Data contoh: 10 soal campuran empat tipe; state lama 3 soal di sessionStorage otomatis dimigrasikan. Navigasi soal berupa card sidebar dengan penanda aktif hijau, sudah dijawab hijau muda, belum dijawab kuning; tombol **Kumpulkan** hanya muncul pada soal terakhir. Sisa waktu hanya dihitung mundur untuk tampilan; tidak ada auto-submit atau expiry (Q10). Untuk alur login/guard, jalankan `cbt-api` terlebih dahulu; bukti login gagal, login peserta sukses, dan login instruktur ada di [lampiran catatan skripsi](docs/cbt-ui-catatan-skripsi.md#8-lampiran-tampilan) serta [bukti verifikasi](docs/bukti-verifikasi-cbt-ui.md).
+Laporan uji end-to-end browser: [24 skenario 28 November–9 Desember 2026](docs/e2e-browser-28-11-2026.md). Data contoh: 10 soal campuran empat tipe; state lama 3 soal di sessionStorage otomatis dimigrasikan. Navigasi soal berupa card sidebar dengan penanda aktif hijau, sudah dijawab hijau muda, belum dijawab kuning; tombol **Kumpulkan** hanya muncul pada soal terakhir. Sisa waktu hanya dihitung mundur untuk tampilan; tidak ada auto-submit atau expiry (Q10). Untuk alur login/guard, jalankan `cbt-api` terlebih dahulu; bukti login gagal, login peserta sukses, dan login instruktur ada di [lampiran catatan antarmuka](docs/cbt-ui-catatan.md#8-lampiran-tampilan) serta [bukti verifikasi](docs/bukti-verifikasi-cbt-ui.md).
 
 Jalankan dari direktori `cbt-frontend/`:
 

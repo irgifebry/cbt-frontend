@@ -624,7 +624,7 @@ Peringatan `[plugin builtin:vite-reporter] Some chunks are larger than 500 kB` s
 | Login CBT — peserta sukses | [2026-12-04-login-cbt-sukses.png](screenshots/2026-12-04-login-cbt-sukses.png) |
 | Login CBT — instruktur sukses | [2026-12-04-login-cbt-instruktur.png](screenshots/2026-12-04-login-cbt-instruktur.png) |
 
-Ketiga berkas juga dirujuk di [lampiran catatan skripsi](cbt-ui-catatan-skripsi.md#8-lampiran-tampilan).
+Ketiga berkas juga dirujuk di [lampiran catatan antarmuka](cbt-ui-catatan.md#8-lampiran-tampilan).
 
 ### Keterbatasan yang diketahui (bukan diperbaiki di Task 3)
 

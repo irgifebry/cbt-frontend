@@ -1,6 +1,6 @@
 # Peta Integrasi LMS Produksi → CBT Mandiri
 
-> **REFERENSI MIGRASI AKTIF — dipakai untuk memindahkan CBT internal ke LMS setelah pengujian.** Sejak 4 Desember 2026 dokumen ini bukan lagi analisis pasif: ia adalah acuan migrasi yang dipakai setelah mesin internal di `cbt-api` + `cbt-frontend` selesai diuji. Fase pengujian **tidak mengubah** `lms-backend`, `lms-frontend`, atau `lms-mobile`; jalur lama `link_cbt` / `token_cbt` / `nilai_cbt` tetap utuh. Sumber perubahan arah: Irgi Febryansyah (penulis skripsi); Pak Fitrah tetap dosen pembimbing. Q01–Q11 terbuka dengan usulan provisional; **Q12 adalah pertanyaan migrasi, bukan penghalang fase pengujian**.
+> **REFERENSI MIGRASI AKTIF — dipakai untuk memindahkan CBT internal ke LMS setelah pengujian.** Sejak 4 Desember 2026 dokumen ini bukan lagi analisis pasif: ia adalah acuan migrasi yang dipakai setelah mesin internal di `cbt-api` + `cbt-frontend` selesai diuji. Fase pengujian **tidak mengubah** `lms-backend`, `lms-frontend`, atau `lms-mobile`; jalur lama `link_cbt` / `token_cbt` / `nilai_cbt` tetap utuh. Sumber perubahan arah: Irgi Febryansyah (pengembang); Pak Fitrah tetap dosen pembimbing. Q01–Q11 terbuka dengan usulan provisional; **Q12 adalah pertanyaan migrasi, bukan penghalang fase pengujian**.
 
 **Tanggal:** 28 November 2026 · **Diperbarui:** 4 Desember 2026
 **Status:** Referensi migrasi aktif — analisis teknis penulis, **bukan keputusan pembimbing**. Tidak mengubah status Q01–Q11, tidak memodifikasi repo LMS, dan tidak dipakai sebagai jalur yang dibangun pada fase pengujian.

@@ -5,7 +5,7 @@
 **Versi:** 1.2  
 **Status:** Draf revisi arah 4 Desember 2026 — CBT internal pengganti API eksternal; Q01–Q11 masih terbuka dan usulan bersifat provisional, bukan keputusan Pak Fitrah. Q12 lama diubah menjadi pertanyaan migrasi.  
 **Tanggal pembaruan:** 4 Desember 2026  
-**Penanggung Jawab:** Irgi Febryansyah (penulis skripsi)  
+**Penanggung Jawab:** Irgi Febryansyah (pengembang)  
 **Dosen pembimbing:** Pak Fitrah  
 **Jenis Pengembangan:** Pengembangan mesin CBT internal (fase pengujian terpisah, bukan platform kursus lengkap)  
 **Platform rencana:** Laravel 13 / PHP 8.3 di `cbt-api`; klien web React 19 + Vite di `cbt-frontend`  
@@ -19,7 +19,7 @@
 
 ## 1.1 Latar Belakang
 
-Tugas skripsi ini adalah menggantikan layanan/API CBT eksternal yang dipakai sistem lama U-Cademy dengan **mesin CBT buatan penulis**. Sistem yang dihasilkan bersifat **fully internal**: tidak ada panggilan ke API CBT eksternal. Fokusnya tetap CBT sebagai sarana penilaian, bukan platform kursus lengkap (video, materi, sertifikat, pembayaran, gamifikasi).
+Proyek ini bertujuan menggantikan layanan/API CBT eksternal yang dipakai sistem lama U-Cademy dengan **mesin CBT buatan penulis**. Sistem yang dihasilkan bersifat **fully internal**: tidak ada panggilan ke API CBT eksternal. Fokusnya tetap CBT sebagai sarana penilaian, bukan platform kursus lengkap (video, materi, sertifikat, pembayaran, gamifikasi).
 
 Karena sistem lama belum boleh diubah, pengembangan dan pengujian dilakukan lebih dulu di dua repositori terpisah: `cbt-api` (REST API dan basis data) dan `cbt-frontend` (klien web untuk demonstrasi). **Fase ini tidak mengubah `lms-backend`, `lms-frontend`, atau `lms-mobile`.** Jalur lama `link_cbt` / `token_cbt` / `nilai_cbt` tetap utuh dan menjadi acuan saat migrasi ke LMS kelak, setelah perubahan LMS diizinkan secara eksplisit.
 
@@ -1024,7 +1024,7 @@ Butir di bawah tetap terbuka. Jangan menetapkan nilai bawaan atau mengimplementa
 | 10  | Kapan pewaktu dimulai, kapan sesi pengerjaan berakhir, dan bagaimana pengumpulan otomatis bekerja? | Timer dan pengumpulan                  |
 | 11  | Apakah opsi jawaban ikut diacak, dan bagaimana urutan dipertahankan saat melanjutkan? | Penyajian soal dan melanjutkan             |
 
-**Catatan:** Q01–Q11 masih terbuka; seluruh usulan dalam PRD ini dan catatan konsultasi bersifat **provisional**, bukan keputusan Pak Fitrah. Butir 12 lama tentang login/enrollment LMS **tidak lagi diajukan** — ia diubah menjadi pertanyaan migrasi pada 4 Desember 2026 (sumber: penulis skripsi), bukan penghalang fase pengujian. Lihat [`docs/cbt-requirements-matrix.md`](docs/cbt-requirements-matrix.md).
+**Catatan:** Q01–Q11 masih terbuka; seluruh usulan dalam PRD ini dan catatan konsultasi bersifat **provisional**, bukan keputusan Pak Fitrah. Butir 12 lama tentang login/enrollment LMS **tidak lagi diajukan** — ia diubah menjadi pertanyaan migrasi pada 4 Desember 2026 (sumber: Irgi Febryansyah), bukan penghalang fase pengujian. Lihat [`docs/cbt-requirements-matrix.md`](docs/cbt-requirements-matrix.md).
 
 ---
 
@@ -1047,4 +1047,4 @@ Dengan tercapainya target tersebut, CBT internal dinyatakan siap diuji lebih lan
 
 ---
 
-**Dokumen ini merupakan PRD pengembangan REST API CBT internal pengganti layanan eksternal oleh Irgi Febryansyah sebagai bagian dari penelitian skripsi. Seluruh implementasi fase pengujian mengacu pada kebutuhan yang telah dikonfirmasi; audit kode produksi LMS dipakai hanya sebagai acuan kontrak migrasi, bukan untuk mengubah repositori LMS pada fase ini.**
+**Dokumen ini merupakan PRD pengembangan REST API CBT internal pengganti layanan eksternal oleh Irgi Febryansyah . Seluruh implementasi fase pengujian mengacu pada kebutuhan yang telah dikonfirmasi; audit kode produksi LMS dipakai hanya sebagai acuan kontrak migrasi, bukan untuk mengubah repositori LMS pada fase ini.**

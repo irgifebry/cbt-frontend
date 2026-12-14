@@ -6,7 +6,7 @@
 
 Dokumen ini menjawab satu pertanyaan: **"Apa saja yang termasuk CBT, apa yang sudah dibuat, apa yang belum, dan apa yang masih menunggu keputusan dosen?"** Untuk rincian teknis per komponen, rujuk tautan di bagian 10.
 
-> **Perubahan arah — 4 Desember 2026** (sumber: Irgi Febryansyah, penulis skripsi): skripsi membangun **CBT internal pengganti layanan/API CBT eksternal** — fully internal, tanpa panggilan ke API eksternal, dan berfokus pada CBT, bukan platform kursus lengkap. Fase pengujian dibangun terpisah di `cbt-api` + `cbt-frontend` dan **tidak mengubah** `lms-backend`, `lms-frontend`, atau `lms-mobile`. Jalur `link_cbt` / `token_cbt` / `nilai_cbt` tetap utuh sebagai **acuan migrasi**. `cbt-api` adalah satu-satunya sumber identitas pada fase ini (akun internal, token `cbt_token`); mode `lms` disiapkan sebagai *seam* migrasi, belum diaktifkan. **Q01–Q11 tetap terbuka**; seluruh usulan bersifat **provisional, bukan keputusan Pak Fitrah**. **Q12 diubah menjadi pertanyaan migrasi**, bukan penghalang fase pengujian. Pak Fitrah tetap dosen pembimbing.
+> **Perubahan arah — 4 Desember 2026** (sumber: Irgi Febryansyah): proyek ini membangun **CBT internal pengganti layanan/API CBT eksternal** — fully internal, tanpa panggilan ke API eksternal, dan berfokus pada CBT, bukan platform kursus lengkap. Fase pengujian dibangun terpisah di `cbt-api` + `cbt-frontend` dan **tidak mengubah** `lms-backend`, `lms-frontend`, atau `lms-mobile`. Jalur `link_cbt` / `token_cbt` / `nilai_cbt` tetap utuh sebagai **acuan migrasi**. `cbt-api` adalah satu-satunya sumber identitas pada fase ini (akun internal, token `cbt_token`); mode `lms` disiapkan sebagai *seam* migrasi, belum diaktifkan. **Q01–Q11 tetap terbuka**; seluruh usulan bersifat **provisional, bukan keputusan Pak Fitrah**. **Q12 diubah menjadi pertanyaan migrasi**, bukan penghalang fase pengujian. Pak Fitrah tetap dosen pembimbing.
 
 ---
 
@@ -175,7 +175,7 @@ Skema fisik `cbt-api` sudah dibuat sebagai *skeleton*: kolom yang berkaitan deng
 | Q09 | Perilaku keluar fullscreen | Status sesi |
 | Q10 | Awal timer, akhir sesi, pengumpulan otomatis | Validasi server & expiry |
 | Q11 | Opsi ikut diacak atau tidak; konsistensi resume | Penyajian soal |
-| Q12 | **Pertanyaan migrasi (4 Des 2026, sumber: penulis skripsi):** bagaimana identitas dan kursus internal dipetakan ke struktur LMS saat migrasi kelak? | **Bukan penghalang fase pengujian**; dijawab setelah pengujian selesai dan perubahan LMS diizinkan |
+| Q12 | **Pertanyaan migrasi (4 Des 2026, sumber: Irgi Febryansyah):** bagaimana identitas dan kursus internal dipetakan ke struktur LMS saat migrasi kelak? | **Bukan penghalang fase pengujian**; dijawab setelah pengujian selesai dan perubahan LMS diizinkan |
 
 **Sudah ada arahan** (sumber: bagian "Arahan dosen yang sudah ada" pada catatan konsultasi): keempat tipe soal, bobot per soal dengan total maksimal 100, timer, pengacakan soal, autosave tiap jawaban + lanjut attempt, proctoring dasar, dan soal tidak boleh diubah setelah publikasi (No. 9). UI belum menjadi fokus PRD awal. Semua turunan yang belum dijelaskan tetap **provisional**.
 
@@ -231,7 +231,7 @@ PRD menargetkan mesin CBT internal yang dapat diuji secara terpisah melalui REST
 | Fase pengujian mengubah repositori LMS | **Tidak** — `lms-backend`, `lms-frontend`, `lms-mobile` tidak disentuh |
 | Semua fitur PRD sudah dibuat | **Tidak** — baru fondasi API + demo UI |
 | Q01–Q11 sudah diputuskan dosen | **Tidak** — masih terbuka; usulan provisional, bukan keputusan Pak Fitrah |
-| Q12 adalah penghalang fase pengujian | **Tidak** — sejak 4 Desember 2026 menjadi pertanyaan migrasi (sumber: penulis skripsi) |
+| Q12 adalah penghalang fase pengujian | **Tidak** — sejak 4 Desember 2026 menjadi pertanyaan migrasi (sumber: Irgi Febryansyah) |
 | Skema fisik mengunci aturan Q01–Q11 | **Tidak** — kolom terkait nullable tanpa default; diuji oleh `CbtSchemaSkeletonTest` |
 | Web sudah dikonfirmasi pembimbing | **Tidak** — web-first adalah keputusan penulis; Q05 masih menunggu konfirmasi |
 
@@ -246,7 +246,7 @@ PRD menargetkan mesin CBT internal yang dapat diuji secara terpisah melalui REST
 - [Lembar konsultasi satu halaman](lembar-konsultasi-cbt.md) — Q01–Q11 dengan ruang jawaban dan tanggal.
 - [Desain antarmuka web](superpowers/specs/2026-11-25-cbt-web-ui-design.md) — keputusan arsitektur UI (Pendekatan A; Pendekatan B kini dihapus dari fase ini).
 - [Rencana peserta](superpowers/plans/2026-11-25-cbt-web-ui-peserta.md) dan [rencana instruktur](superpowers/plans/2026-11-25-cbt-web-ui-instruktur.md).
-- [Catatan skripsi](cbt-ui-catatan-skripsi.md) — ringkasan, batas, bukti verifikasi, perubahan arah 4 Des 2026, dan [lampiran tampilan](screenshots/).
+- [Catatan antarmuka web CBT](cbt-ui-catatan.md) — ringkasan, batas, bukti verifikasi, perubahan arah 4 Des 2026, dan [lampiran tampilan](screenshots/).
 - [Bukti verifikasi](bukti-verifikasi-cbt-ui.md) — laporan uji/build/skenario browser.
 - [Uji E2E browser](e2e-browser-28-11-2026.md) — 24 skenario peserta/instruktur, semua lulus.
 - [Peta integrasi LMS–CBT](peta-integrasi-lms-cbt.md) — **referensi migrasi aktif**; dipakai setelah pengujian untuk memindahkan CBT internal ke LMS, bukan keputusan pembimbing.

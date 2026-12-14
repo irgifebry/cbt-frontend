@@ -3,7 +3,7 @@
 **Tanggal:** 4 Desember 2026
 **Status:** Analisis teknis penulis untuk keperluan migrasi — **bukan keputusan pembimbing**. Dipakai **setelah** pengujian internal selesai dan perubahan LMS diminta serta diizinkan secara eksplisit. Dokumen ini **tidak mengubah** `lms-backend/`, `lms-frontend/`, atau `lms-mobile/` pada fase pengujian.
 **Sumber:** [peta integrasi LMS–CBT — referensi migrasi aktif](peta-integrasi-lms-cbt.md) (audit alur/kontrak produksi) dan desain Bab 8.2–8.5 (`docs/superpowers/specs/2026-12-04-cbt-independen-design.md` di workspace).
-**Pemilik arah:** Irgi Febryansyah, penulis skripsi. **Pak Fitrah tetap dosen pembimbing.** Q01–Q11 tetap terbuka; seluruh usulannya **provisional, bukan keputusan beliau**. **Q12 adalah pertanyaan migrasi**, bukan penghalang fase pengujian.
+**Pemilik arah:** Irgi Febryansyah. **Pak Fitrah tetap dosen pembimbing.** Q01–Q11 tetap terbuka; seluruh usulannya **provisional, bukan keputusan beliau**. **Q12 adalah pertanyaan migrasi**, bukan penghalang fase pengujian.
 
 Dokumen ini menjawab: *"Field, token, dan format respons apa yang harus diterjemahkan adapter LMS kelak, dan dalam urutan apa LMS diubah?"* Ia melengkapi peta integrasi dengan tabel pemetaan yang dipakai saat LMS akhirnya diubah — bukan kontrak yang dijalankan sekarang.
 

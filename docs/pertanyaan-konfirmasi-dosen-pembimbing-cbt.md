@@ -1,16 +1,16 @@
 # Catatan dan Pertanyaan untuk Konsultasi CBT
 
-## Topik skripsi: API CBT untuk U-Cademy
+## Topik proyek: API CBT untuk U-Cademy
 
 **Nama:** __________________________  **Tanggal konsultasi:** ______________
 
 ---
 
-> **Catatan pembuka — 4 Desember 2026:** Arah skripsi sudah berubah menjadi **CBT internal pengganti layanan/API CBT eksternal**, dibangun dan diuji terpisah di `cbt-api` + `cbt-frontend` tanpa mengubah `lms-backend`, `lms-frontend`, atau `lms-mobile`. Karena itu, **butir lama nomor 12 dalam matriks kebutuhan / `CBT-API.md` Bab 17 (tentang login/enrollment LMS masuk skripsi) tidak lagi diajukan**; ia diubah menjadi pertanyaan migrasi dan bukan penghalang fase pengujian. Q01–Q11 tetap terbuka, dan seluruh contoh jawaban di bawah adalah usulan penulis, bukan keputusan Pak Fitrah. Penomoran 1–14 pada dokumen ini adalah daftar topik konsultasi, bukan nomor Q pada matriks.
+> **Catatan pembuka — 4 Desember 2026:** Arah proyek sudah berubah menjadi **CBT internal pengganti layanan/API CBT eksternal**, dibangun dan diuji terpisah di `cbt-api` + `cbt-frontend` tanpa mengubah `lms-backend`, `lms-frontend`, atau `lms-mobile`. Karena itu, **butir lama nomor 12 dalam matriks kebutuhan / `CBT-API.md` Bab 17 (tentang login/enrollment LMS masuk lingkup proyek) tidak lagi diajukan**; ia diubah menjadi pertanyaan migrasi dan bukan penghalang fase pengujian. Q01–Q11 tetap terbuka, dan seluruh contoh jawaban di bawah adalah usulan penulis, bukan keputusan Pak Fitrah. Penomoran 1–14 pada dokumen ini adalah daftar topik konsultasi, bukan nomor Q pada matriks.
 
 ## Arahan dosen yang sudah ada
 
-- Fokus skripsi: **CBT untuk ujian/penilaian peserta U-Cademy**.
+- Fokus proyek: **CBT untuk ujian/penilaian peserta U-Cademy**.
 - Satu ujian boleh memuat campuran soal pilihan ganda, pilihan ganda dengan banyak jawaban, esai, dan unggah dokumen.
 - Setiap soal memiliki bobot tersendiri. Dosen menentukan bobotnya.
 - Soal dibuat secara manual oleh pengajar, dan pengajar menentukan bobot setiap soal.
@@ -36,9 +36,9 @@ Saya berencana membuat API CBT di aplikasi dan database terpisah terlebih dahulu
 
 ### 1. Apakah API CBT boleh dibuat terpisah terlebih dahulu dan diuji dengan data contoh?
 
-Saya ingin memastikan batas skripsi: apakah cukup membuat dan menguji API secara mandiri, lalu integrasi login dan data U-Cademy menjadi pekerjaan berikutnya?
+Saya ingin memastikan batas proyek ini: apakah cukup membuat dan menguji API secara mandiri, lalu integrasi login dan data U-Cademy menjadi pekerjaan berikutnya?
 
-**Contoh yang bisa saya sampaikan:** “Pak/Bu, saya berencana membuat API CBT dan databasenya secara terpisah terlebih dahulu agar fitur ujian dapat dikembangkan dan diuji. Pada tahap awal saya menggunakan data contoh. Integrasi ke akun dan data U-Cademy akan saya dokumentasikan sebagai tahap berikutnya. Apakah pendekatan ini boleh untuk skripsi saya?”
+**Contoh yang bisa saya sampaikan:** “Pak/Bu, saya berencana membuat API CBT dan databasenya secara terpisah terlebih dahulu agar fitur ujian dapat dikembangkan dan diuji. Pada tahap awal saya menggunakan data contoh. Integrasi ke akun dan data U-Cademy akan saya dokumentasikan sebagai tahap berikutnya. Apakah pendekatan ini boleh untuk proyek ini?”
 
 **Jawaban/catatan dosen:** _____________________________________
 
@@ -50,11 +50,11 @@ Di U-Cademy terdapat data kursus dan jadwal pelaksanaan kursus. Untuk API CBT ma
 
 **Jawaban/catatan dosen:** _____________________________________
 
-### 3. Apakah skripsi cukup sampai API saja, atau perlu menyertakan tampilan ujian?
+### 3. Apakah proyek ini cukup sampai API saja, atau perlu menyertakan tampilan ujian?
 
 Saya juga perlu memastikan apakah ujian nantinya ditujukan untuk situs web, perangkat seluler, atau keduanya. Catatan sebelumnya menyebutkan bahwa hal ini perlu ditanyakan kepada Pak Fitrah.
 
-**Contoh yang bisa saya sampaikan:** “Dalam PRD, fokus saya adalah membuat REST API, belum UI ujian. Saya dapat menunjukkan alurnya melalui Postman dan dokumentasi API. Apakah itu cukup untuk skripsi, dan apakah CBT nantinya lebih diarahkan untuk situs web, perangkat seluler, atau keduanya?”
+**Contoh yang bisa saya sampaikan:** “Dalam PRD, fokus saya adalah membuat REST API, belum UI ujian. Saya dapat menunjukkan alurnya melalui Postman dan dokumentasi API. Apakah itu cukup untuk proyek ini, dan apakah CBT nantinya lebih diarahkan untuk situs web, perangkat seluler, atau keduanya?”
 
 **Jawaban/catatan dosen:** _____________________________________
 
@@ -135,7 +135,7 @@ Contohnya: berpindah tab, keluar dari mode layar penuh, atau jendela kehilangan 
 - [ ] Ujian otomatis dihentikan/dikumpulkan
 - [ ] Lainnya: _________________________________________________
 
-### 13. Pengujian apa yang perlu saya tunjukkan dalam skripsi?
+### 13. Pengujian apa yang perlu saya tunjukkan dalam proyek ini?
 
 **Contoh yang bisa saya sampaikan:** “Saya mengusulkan untuk menguji proses membuat dan memublikasikan ujian, menyimpan jawaban, mengumpulkan ujian, penilaian, timer, dan hasil. Saya juga akan menguji agar kunci jawaban tidak terlihat oleh peserta dan file unggahan divalidasi. Apakah perlu dilakukan uji beban atau integrasi dengan LMS juga?”
 

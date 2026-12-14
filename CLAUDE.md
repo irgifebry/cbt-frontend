@@ -5,16 +5,17 @@ Panduan untuk Claude Code saat bekerja di repositori `cbt-frontend` (antarmuka w
 ## Konteks singkat
 
 - Repo: `github.com/irgifebry/cbt-frontend`, dibuat 26 November 2026 dari salinan aplikasi `lms-frontend` + fitur CBT.
-- Tujuan: **media demonstrasi skripsi**, bukan produksi. Memakai mock adapter, ID contoh, dan `sessionStorage`.
+- Tujuan: **media demonstrasi dan pengujian internal**, bukan produksi. Memakai mock adapter, ID contoh, dan `sessionStorage`.
 - Backend `cbt-api` adalah repo terpisah: `GET /api/health` dan endpoint auth internal `/register`, `/login`, `/logout`, `/me` untuk pengujian; endpoint bisnis ujian belum ada.
 - **Identitas alur CBT** berasal dari akun internal `cbt-api` lewat `/cbt/login`. Kunci sesi `cbt_token`/`cbt_peran` (`src/lib/sesiCbt.js`) disimpan di `localStorage`; **`user_token`/`user_role` LMS tidak dipakai** alur CBT. `VITE_CBT_AUTH_MODE=internal` adalah default; cabang `lms` hanya *seam* migrasi, **belum diaktifkan/diuji**. Autentikasi ini **hanya untuk pengujian**, bukan produksi.
-- **Arah 4 Desember 2026** (sumber: penulis skripsi): CBT internal **pengganti layanan/API CBT eksternal**, fully internal, dibangun dan diuji terpisah di `cbt-api` + `cbt-frontend`; bukan platform kursus lengkap. Q01–Q11 tetap terbuka dan usulannya **provisional**. **Q12 adalah pertanyaan migrasi** ke LMS setelah pengujian, bukan penghalang fase ini.
+- **Arah 4 Desember 2026** (sumber: Irgi Febryansyah): CBT internal **pengganti layanan/API CBT eksternal**, fully internal, dibangun dan diuji terpisah di `cbt-api` + `cbt-frontend`; bukan platform kursus lengkap. Q01–Q11 tetap terbuka dan usulannya **provisional**. **Q12 adalah pertanyaan migrasi** ke LMS setelah pengujian, bukan penghalang fase ini.
 - **Pak Fitrah adalah dosen pembimbing.** Jangan menulis usulan catatan konsultasi sebagai keputusan beliau.
+- Posisikan repo ini sebagai proyek internal U-Cademy dalam dokumentasi dan metadata publik: jangan bawa konteks akademik personal penulis ke teks, nama file, atau metadata repo.
 - Alur lama `link_cbt` / `token_cbt` / `nilai_cbt` di LMS tetap berfungsi; UI ini **tidak** menggantikannya.
 
 ## Aturan kerja
 
-1. Sebelum mengubah cakupan atau arsitektur, baca `docs/cakupan-seluruh-cbt.md`; untuk menyiapkan pertemuan dengan pembimbing pakai `docs/lembar-konsultasi-cbt.md`. Untuk acuan integrasi LMS produksi baca `docs/peta-integrasi-lms-cbt.md` (analisis, bukan keputusan Q12); untuk tabel pemetaan field/token/format dan urutan perubahan LMS kelak baca `docs/kontrak-migrasi-lms.md` (analisis penulis, bukan keputusan pembimbing). Untuk ringkasan skripsi baca `docs/cbt-ui-catatan-skripsi.md`; untuk status keputusan baca `docs/cbt-requirements-matrix.md`.
+1. Sebelum mengubah cakupan atau arsitektur, baca `docs/cakupan-seluruh-cbt.md`; untuk menyiapkan pertemuan dengan pembimbing pakai `docs/lembar-konsultasi-cbt.md`. Untuk acuan integrasi LMS produksi baca `docs/peta-integrasi-lms-cbt.md` (analisis, bukan keputusan Q12); untuk tabel pemetaan field/token/format dan urutan perubahan LMS kelak baca `docs/kontrak-migrasi-lms.md` (analisis penulis, bukan keputusan pembimbing). Untuk ringkasan antarmuka baca `docs/cbt-ui-catatan.md`; untuk status keputusan baca `docs/cbt-requirements-matrix.md`.
 2. Setiap perubahan kode harus disertai pembaruan dokumentasi yang sama (CBT-R12): README, OpenAPI/ERD bila relevan, contoh request/response, dan langkah verifikasi.
 3. Jangan menambah dependency npm tanpa kebutuhan nyata. Test memakai `node --test` bawaan Node.
 4. `npm run lint` penuh gagal karena ~103 error lama di luar CBT; gate yang benar adalah `npx eslint <berkas yang diubah>` + `npm run build`.
@@ -48,7 +49,7 @@ npx eslint src/lib src/services/cbt src/pages/peserta src/pages/dosen/cbt src/co
 
 ## Verifikasi terakhir
 
-64/64 test murni lulus, build lulus, uji end-to-end Orca CLI/`agent-browser` berhasil, dan 24 skenario browser 28 Nov–9 Des semua lulus (termasuk resume empat tipe soal dan audit fokus); tombol Selanjutnya hijau sebagai aksi utama; navigasi 10 soal memakai grid 4 kolom; 10 soal contoh campuran empat tipe; navigasi sidebar berstatus, tombol Kumpulkan hanya di soal terakhir, sisa waktu dihitung mundur sebagai tampilan (lihat `docs/e2e-browser-28-11-2026.md`). E2E login internal: login gagal tidak menyimpan `cbt_token`; peserta dialihkan dari rute instruktur; instruktur masuk ke `/dosen/cbt/ujian` dengan `cbt_peran = instruktur`; `user_token` tetap null. Bukti: `docs/bukti-verifikasi-cbt-ui.md`, `docs/cbt-ui-catatan-skripsi.md` (lampiran tiga screenshot login), dan `docs/screenshots/`.
+64/64 test murni lulus, build lulus, uji end-to-end Orca CLI/`agent-browser` berhasil, dan 24 skenario browser 28 Nov–9 Des semua lulus (termasuk resume empat tipe soal dan audit fokus); tombol Selanjutnya hijau sebagai aksi utama; navigasi 10 soal memakai grid 4 kolom; 10 soal contoh campuran empat tipe; navigasi sidebar berstatus, tombol Kumpulkan hanya di soal terakhir, sisa waktu dihitung mundur sebagai tampilan (lihat `docs/e2e-browser-28-11-2026.md`). E2E login internal: login gagal tidak menyimpan `cbt_token`; peserta dialihkan dari rute instruktur; instruktur masuk ke `/dosen/cbt/ujian` dengan `cbt_peran = instruktur`; `user_token` tetap null. Bukti: `docs/bukti-verifikasi-cbt-ui.md`, `docs/cbt-ui-catatan.md` (lampiran tiga screenshot login), dan `docs/screenshots/`.
 
 Batasan demo autentikasi (sengaja tidak diperbaiki): respons profil/peran malformed memakai pesan koneksi generik; catch-all masih ke `/login-admin`; layout instruktur memakai `ProfileProvider` LMS yang memanggil `/profile` dengan `user_token`, sehingga profil kosong pada sesi CBT murni.
 
@@ -56,10 +57,10 @@ Batasan demo autentikasi (sengaja tidak diperbaiki): respons profil/peran malfor
 
 Setiap perubahan pada CBT — kode, dokumentasi, atau konfigurasi — wajib diikuti pembaruan yang sesuai agar tidak ada yang tertinggal:
 
-1. **Dokumentasi:** README, `docs/cakupan-seluruh-cbt.md`, `docs/cbt-ui-catatan-skripsi.md`, OpenAPI/ERD bila kontrak atau skema berubah, contoh request/response, dan langkah verifikasi (CBT-R12).
+1. **Dokumentasi:** README, `docs/cakupan-seluruh-cbt.md`, `docs/cbt-ui-catatan.md`, OpenAPI/ERD bila kontrak atau skema berubah, contoh request/response, dan langkah verifikasi (CBT-R12).
 2. **Diagram:** bila cakupan, arsitektur, atau status keputusan berubah, perbarui diagram cakupan memakai skill `diagram-design`. Diagram cakupan tersedia di `docs/diagram-cakupan.html`, dengan `diagram-cakupan.png` dan `diagram-cakupan.svg` di folder yang sama; perbarui bila cakupan atau arsitektur berubah.
 3. **Repository:** jaga metadata GitHub (deskripsi About, homepage, topics), status branch, dan sinkronisasi remote agar tetap rapi.
 4. **Memori AI:** perbarui `AGENTS.md` dan `CLAUDE.md` (root serta repo terkait) bila aturan, status, atau keputusan berubah, supaya agen baru otomatis mengikuti keadaan terbaru.
-5. **Screenshot UI:** setiap perubahan tampilan wajib diambil screenshot terbaru (memakai `agent-browser` atau Orca), disimpan di `cbt-frontend/docs/screenshots/`, lalu diperbarui pada lampiran `docs/cbt-ui-catatan-skripsi.md`. Jangan membiarkan screenshot lama menggambarkan UI yang sudah berubah.
+5. **Screenshot UI:** setiap perubahan tampilan wajib diambil screenshot terbaru (memakai `agent-browser` atau Orca), disimpan di `cbt-frontend/docs/screenshots/`, lalu diperbarui pada lampiran `docs/cbt-ui-catatan.md`. Jangan membiarkan screenshot lama menggambarkan UI yang sudah berubah.
 
 Jangan menganggap pekerjaan selesai sebelum kelima hal di atas dicek.
