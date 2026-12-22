@@ -2,7 +2,7 @@
 
 **Pemilik/penanggung jawab produk:** __________________________  **Tanggal:** ______________
 
-> CBT ini diarahkan sebagai bagian dari layanan belajar online mandiri, bukan sistem kampus. Pertanyaan berikut adalah aturan produk yang masih perlu diputuskan. Pilihan yang disebutkan hanya contoh; belum ada yang otomatis menjadi keputusan.
+> Produk ini adalah platform kursus online mandiri, bukan sistem kampus. CBT menjadi bagian penilaiannya. Pertanyaan berikut adalah aturan CBT yang masih perlu diputuskan; pilihan yang disebut hanya contoh, bukan keputusan.
 
 **Garis besar CBT yang sudah dirancang:** soal pilihan tunggal, pilihan ganda, esai, dan unggah dokumen; total bobot soal maksimal 100; ujian memiliki batas waktu; urutan soal diacak; jawaban tersimpan otomatis dan ujian bisa dilanjutkan; ada pemantauan dasar; soal yang sudah diterbitkan tidak diedit. Aturan detail di bawah masih terbuka.
 
