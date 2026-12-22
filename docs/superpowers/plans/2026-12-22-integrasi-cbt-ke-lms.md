@@ -1,5 +1,7 @@
 # Integrasi CBT Internal ke LMS U-Cademy Implementation Plan
 
+> **Status: superseded (22 Desember 2026).** Arah produk terbaru adalah layanan belajar online mandiri, bukan layanan kampus. Jangan jalankan fase migrasi LMS atau buka PR ke repo LMS berdasarkan rencana ini kecuali pemilik memintanya secara eksplisit. Dokumen dipertahankan sebagai catatan historis.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Memindahkan mesin CBT internal (`cbt-api` + `cbt-frontend`) ke LMS produksi secara bertahap, tanpa merusak alur lama `link_cbt` / `token_cbt` / `nilai_cbt`.
