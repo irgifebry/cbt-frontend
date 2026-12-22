@@ -1,36 +1,26 @@
-# Lembar Konsultasi CBT U-Cademy — 1 Halaman
+# Lembar Konsultasi CBT U-Cademy
 
 **Nama:** __________________________  **Tanggal:** ______________  **Dosen pembimbing:** Pak Fitrah
 
-> **Catatan:** Pertanyaan di bawah memakai bahasa sehari-hari dan contoh konkret. Jawaban dosen ditulis di kolom *Jawaban / catatan* beserta tanggalnya. Usulan penulis tidak ditampilkan agar tidak tercampur dengan jawaban.
+> Pak, saya sedang menyiapkan sistem ujian online untuk U-Cademy. Saya ingin memastikan aturan ujiannya sesuai arahan Bapak. Mohon bantu jawab pertanyaan berikut. Kalau belum ada keputusan, boleh ditulis “belum ditentukan”.
 
-**Perubahan arah — 4 Desember 2026:** proyek ini sekarang membangun **CBT internal pengganti layanan/API CBT eksternal** yang diuji terpisah di `cbt-api` + `cbt-frontend`, tanpa mengubah `lms-backend`/`lms-frontend`/`lms-mobile`. Butir 12 lama (login/enrollment LMS masuk lingkup proyek) **tidak lagi diajukan** dan diubah menjadi pertanyaan migrasi, bukan penghalang fase pengujian. Q01–Q11 tetap terbuka. Sumber perubahan arah: Irgi Febryansyah (pengembang); Pak Fitrah tetap dosen pembimbing.
+**Hal yang sudah menjadi arahan sebelumnya:** tersedia soal pilihan tunggal, pilihan ganda, esai, dan unggah dokumen; total bobot soal maksimal 100; ujian memiliki batas waktu; urutan soal diacak; jawaban tersimpan otomatis dan ujian bisa dilanjutkan; ada pemantauan dasar saat ujian; soal yang sudah diterbitkan tidak diedit.
 
-**Sudah diarahkan sebelumnya** (tidak perlu diputus ulang): empat tipe soal (pilihan tunggal, pilihan ganda, esai, unggah dokumen); bobot ditentukan pengajar dengan total maksimal 100; ujian memiliki pengaturan waktu; urutan soal diacak; jawaban disimpan otomatis tiap diisi dan pengerjaan dapat dilanjutkan; pemantauan dasar saat ujian; soal yang sudah dipublikasikan tidak diubah.
-
-| Q | Pertanyaan | Jawaban / catatan dosen | Tgl |
+| Q | Pertanyaan | Jawaban / catatan dosen | Tanggal |
 |---|---|---|---|
-| Q01 | Kalau satu soal punya beberapa jawaban benar dan peserta memilih sebagian benar + satu pilihan salah, soalnya dianggap salah total (nilai 0) atau dapat nilai sebagian? | | |
-| Q02 | Misalnya total bobot soal hanya 80 dan peserta mendapat 60 poin. Nilai akhirnya ditulis 60, atau dikonversi ke skala 100 menjadi 75? | | |
-| Q03 | Peserta boleh mengerjakan ujian yang sama berapa kali? | | |
-| Q04 | Setelah peserta selesai, kapan hasilnya boleh dilihat? Langsung, setelah dosen menilai, atau setelah dosen mempublikasikan? Apakah peserta boleh melihat nilai tiap soal, komentar, atau kunci jawaban? | | |
-| Q05 | Ujian dikerjakan lewat web di laptop/PC, lewat aplikasi HP, atau dua-duanya? | | |
-| Q06 | Untuk jawaban yang diunggah: boleh format apa (PDF, foto, Word)? Maksimal berapa MB? Satu soal boleh lebih dari satu berkas? | | |
-| Q07 | Kalau ujian sudah terbit tapi ada soal yang salah, apa yang sebaiknya dilakukan pengajar? Tarik ujiannya, batalkan soal itu saja, atau terbitkan ujian versi baru yang sudah diperbaiki? | | |
-| Q08 | Selama ujian, aktivitas apa yang ingin dicatat? Misalnya pindah tab, keluar layar penuh, atau jendela ujian tidak aktif. Catatan itu hanya untuk laporan dosen, atau bisa memengaruhi status ujian peserta? | | |
-| Q09 | Kalau peserta keluar dari layar penuh, sistem cukup mencatat, memberi peringatan, atau langsung menghentikan ujian? | | |
-| Q10 | Timer mulai kapan: saat jadwal ujian dimulai atau saat peserta membuka soal pertama? Kalau waktu habis, jawaban otomatis dikumpulkan? Apakah jadwal (misalnya 09.00–10.00) berbeda dari durasi pengerjaan (misalnya 60 menit)? | | |
-| Q11 | Soal diacak. Apakah pilihan jawaban A–D juga ikut diacak? Kalau peserta keluar lalu masuk lagi, urutan soal dan pilihan harus tetap sama atau boleh berbeda? | | |
+| Q01 | Untuk soal yang punya beberapa jawaban benar, apakah peserta harus memilih semua jawaban benar dan tidak memilih jawaban salah agar mendapat nilai penuh? Kalau jawabannya hanya sebagian benar, apakah tetap mendapat sebagian nilai atau nilainya 0? | | |
+| Q02 | Contoh: total bobot semua soal 80. Seorang peserta mendapat 60 poin. Nilai akhirnya tetap 60, atau diubah menjadi 75 dari 100? | | |
+| Q03 | Dalam satu ujian, peserta hanya boleh mengerjakan sekali atau boleh mengulang? Kalau boleh, berapa kali? | | |
+| Q04 | Setelah peserta mengirim jawaban, kapan hasilnya boleh dilihat—langsung, setelah dosen memeriksa, atau setelah dosen membuka hasil? Saat hasil dibuka, apakah peserta melihat nilai akhir saja atau juga nilai tiap soal, komentar, dan jawaban yang benar? | | |
+| Q05 | Peserta akan mengerjakan lewat komputer, HP, atau keduanya? Kalau lewat HP, cukup lewat browser atau perlu aplikasi khusus? | | |
+| Q06 | Kalau peserta diminta mengirim file sebagai jawaban, jenis file apa yang boleh dikirim—misalnya PDF, Word, atau foto? Berapa ukuran maksimalnya, dan bolehkah satu jawaban berisi lebih dari satu file? | | |
+| Q07 | Kalau setelah ujian dibuka untuk peserta ternyata ada soal yang salah, apa yang sebaiknya dilakukan? Batalkan nilai soal itu, batalkan seluruh ujian, atau buat ujian pengganti? | | |
+| Q08 | Selama ujian, informasi apa yang perlu dicatat untuk dosen? Misalnya kapan peserta mulai dan selesai, atau apakah peserta meninggalkan halaman ujian. Apakah catatan ini hanya untuk laporan atau boleh memengaruhi status ujian peserta? | | |
+| Q09 | Kalau peserta keluar dari layar penuh saat ujian, apa yang sebaiknya dilakukan sistem: mencatat kejadian itu saja, memberi peringatan, atau menghentikan ujian? | | |
+| Q10 | Misalnya ujian tersedia pukul 09.00–10.00 dan waktu pengerjaannya 60 menit. Peserta mulai pukul 09.15: boleh menyelesaikan sampai 10.15, atau harus berhenti pukul 10.00? Kalau waktunya habis, apakah jawaban langsung dikumpulkan? | | |
+| Q11 | Urutan soal akan diacak. Apakah pilihan jawabannya juga perlu diacak? Kalau peserta keluar lalu kembali, apakah susunan soal dan pilihan yang sama harus muncul lagi? | | |
 
-**Ruang jawaban Q01–Q11** (isi sesuai ID; kosong berarti belum dijawab; dua kolom terakhir pada tabel di atas juga dipakai untuk catatan dan tanggal):
-
-Q01: __________________  Q02: __________________  Q03: __________________  Q04: __________________
-Q05: __________________  Q06: __________________  Q07: __________________  Q08: __________________
-Q09: __________________  Q10: __________________  Q11: __________________
-
-**Pertanyaan migrasi** (dibahas saat migrasi ke LMS, bukan penghalang fase pengujian):
-
-Q12: Saat nanti dihubungkan ke LMS: kelas diambil dari data mata kuliah (`id_mk`) atau jadwal (`id_jadwal`)? Tugas LMS dipasangkan ke ujian CBT lewat apa? Peserta dikenali dari akun LMS-nya bagaimana? Token dari LMS dicek langsung oleh `cbt-api` atau lewat gateway?
+**Catatan untuk tim (bukan pertanyaan konsultasi):** Q12 membahas cara menghubungkan data CBT dengan LMS saat tahap integrasi dimulai. Belum perlu diputuskan untuk pengujian CBT internal.
 
 **Keputusan utama hasil konsultasi:**
 
@@ -47,4 +37,4 @@ Tanda tangan dosen: ______________________________  Tanggal: ______________
 
 ---
 
-Sumber butir: `CBT-API.md` Bab 17 dan `docs/cbt-requirements-matrix.md` bagian B dan C. Nomor Q mengikuti matriks kebutuhan; Q12 adalah pertanyaan migrasi.
+Sumber butir: `CBT-API.md` Bab 17 dan `docs/cbt-requirements-matrix.md` bagian B dan C. Q01–Q11 tetap terbuka sampai ada jawaban; usulan awal tidak ditampilkan di lembar ini.
